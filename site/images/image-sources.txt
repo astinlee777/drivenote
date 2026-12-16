@@ -21,3 +21,5 @@ images/hyundai-grandeur.jpg | 글 id 4 | 현대자동차 공식 | 원본: https:
 images/kia-ev6.jpg | 글 id 3 | 기아 공식 | 원본: https://www.kia.com/content/dam/kia2/in/en/our-vehicles/showroom/ev6/meet/sec3/Se7-b.jpg
 images/kia-morning.jpg | 글 id 2 | 기아 공식 | 원본: https://www.kia.com/content/dam/kwp/kr/ko/vehicles/morning/my/morning_feature_pc_bg.jpg | 번호판 픽셀화+블러 | 2026-12-16 교체 (컷아웃→배경 사진)
 images/genesis-gv80.jpg | 글 id 1 | 제네시스 공식 | 원본: https://p-www.genesis.com/content/dam/genesis-p2/au/assets/genesis/the-brand/the-brand-overview/images/GV80-FL_03_front-quarter_r__1920x960.jpg | 2026-12-16 교체 (컷아웃→배경 사진)
+
+2026-12-17 본문 사진 추가: 각 글 본문 중간 사진 2장은 위 기존 제조사 공식 사진 파일을 재사용함 (신규 수집 없음, 번호판 처리 상태 동일, 글마다 출처 캡션 표기). 글별 배치는 posts.js의 [사진: ...] 마커 참조.
