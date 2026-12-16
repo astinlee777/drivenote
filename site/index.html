@@ -53,7 +53,7 @@ html[data-theme="dark"] nav button.active{background:#eef2f7;color:#0b1220}
 .hero-credit{position:absolute;left:24px;bottom:16px;font-size:11px;color:rgba(255,255,255,.72);background:rgba(0,0,0,.38);padding:3px 9px;border-radius:7px}
 .hero-latest{display:flex;flex-direction:column;gap:14px}
 .hero-latest-card{background:rgba(8,13,22,.68);border:1px solid rgba(255,255,255,.18);border-radius:18px;overflow:hidden;cursor:pointer;backdrop-filter:blur(14px);transition:border-color .5s ease}
-.hero-latest-card:hover{border-color:rgba(255,255,255,.28)}
+.hero-latest-card:hover{border-color:rgba(255,255,255,.18)}
 .hero-latest-card .ph{border-radius:0;aspect-ratio:16/7.6}.hl-body{padding:15px 17px 17px}.hl-body h4{font-size:17px;line-height:1.42;margin-top:8px}
 .hero .cat-badge{color:#a9c8ff;background:rgba(37,99,235,.2);border:1px solid rgba(147,183,255,.28)}.hero .meta{color:rgba(255,255,255,.62)}
 section{padding:38px 0 8px}.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
@@ -98,10 +98,11 @@ a.latest-item{display:flex}
 
 /* 프리미엄 글 카드: 사진 하단 페이드 + 검은 본문 영역 */
 .lux-card{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;background:#000;color:#fff;border:1px solid rgba(255,255,255,.09);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.28);transition:border-color .5s ease}
-.lux-card:hover,.lux-card:focus-visible{border-color:rgba(255,255,255,.18);outline:none}
-.lux-card .ph{border-radius:0;aspect-ratio:4/3;flex:none}
-.lux-card .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:54%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0),#000 90%)}
-.lux-card .ph img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.lux-card:hover,.lux-card:focus-visible{border-color:rgba(255,255,255,.09);outline:none;text-decoration:none}
+.lux-card:hover *,.lux-card:focus-visible *{text-decoration-color:rgba(255,255,255,.62)}
+.lux-card .ph{border-radius:0;aspect-ratio:4/3;flex:none;background:#000;margin-bottom:-1px}
+.lux-card .ph::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:calc(54% + 1px);z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0),#000 90%)}
+.lux-card .ph img{display:block;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .lux-card:hover .ph img,.lux-card:focus-visible .ph img{transform:scale(1.04)}
 .lux-card .ph .cap{top:12px;bottom:auto;left:12px;background:rgba(0,0,0,.46);backdrop-filter:blur(6px)}
 .card-body{display:flex;flex-direction:column;flex:1;padding:24px 26px 28px}
@@ -114,14 +115,14 @@ a.latest-item{display:flex}
 .card-btn{display:inline-flex;align-items:center;justify-content:center;background:#0078d6;color:#fff;font-size:14.5px;font-weight:800;line-height:1;padding:13px 24px;border-radius:99px;transition:background .5s ease}
 .lux-card:hover .card-btn,.lux-card:focus-visible .card-btn{background:#0066b3}
 .card-link{font-size:14.5px;font-weight:750;color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.62);transition:text-decoration-color .5s ease}
-.lux-card:hover .card-link,.lux-card:focus-visible .card-link{text-decoration-color:rgba(255,255,255,.82)}
+.lux-card:hover .card-link,.lux-card:focus-visible .card-link{text-decoration-color:rgba(255,255,255,.62)}
 a.card.lux-card{display:flex;height:100%}
 .feat-card.lux-card .ph{aspect-ratio:16/9.6}
 .feat-card.lux-card .card-body{padding:30px 34px 34px}
 .feat-card.lux-card h3{font-size:30px;line-height:1.32}
 .feat-card.lux-card .card-summary{font-size:15.5px;-webkit-line-clamp:3}
 .latest-item.lux-card{flex-direction:row;align-items:stretch}
-.latest-item.lux-card .ph{width:136px;aspect-ratio:auto;align-self:stretch}
+.latest-item.lux-card .ph{width:136px;aspect-ratio:auto;align-self:stretch;margin-bottom:0;margin-right:-1px}
 .latest-item.lux-card .ph::after{inset:0;height:auto;background:linear-gradient(90deg,rgba(0,0,0,0) 30%,#000 97%)}
 .latest-item.lux-card .card-body{padding:19px 21px 19px 6px;justify-content:center}
 .latest-item.lux-card .card-topline{margin-bottom:9px}
