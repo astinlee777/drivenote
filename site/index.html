@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIVENOTE 블로그 — 좋은 차보다, 나에게 맞는 차를 고르는 법</title>
+<meta name="description" content="수입차·국산차 신차 소식부터 신차 구매 가이드, 자동차정보, 중고차 시세와 감가까지. 드라이브노트가 판단 기준을 정리합니다.">
+<link rel="canonical" href="https://car.grepmoney.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DRIVENOTE 블로그">
+<meta property="og:description" content="좋은 차보다, 나에게 맞는 차를 고르는 법">
+<meta property="og:url" content="https://car.grepmoney.com/">
+<!-- 애드센스: 색인 확인 + 정책 페이지 공개 후 광고 코드를 여기에 삽입하세요. (승인된 grepmoney.com 계정 코드 사용) -->
+<style>
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --surface2:#eef1f5; --text:#16181d; --muted:#5c6470;
+  --border:#e2e6ec; --accent:#2563eb; --accent-soft:#e3ecfd; --shadow:0 6px 24px rgba(20,30,60,.08);
+}
+html[data-theme="dark"]{
+  --bg:#101216; --surface:#191c22; --surface2:#22262f; --text:#eceef2; --muted:#9aa3b2;
+  --border:#2a2f3a; --accent:#6ea8fe; --accent-soft:#1d2c4d; --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* 헤더 */
+header{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--border)}
+.header-in{display:flex;align-items:center;gap:18px;padding:14px 20px;max-width:1160px;margin:0 auto}
+.logo{font-weight:900;font-size:22px;letter-spacing:.5px;white-space:nowrap}
+.logo .badge{background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:6px}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{padding:7px 12px;border-radius:99px;font-size:14.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+nav button:hover{color:var(--text);background:var(--surface2)}
+nav button.active{color:#fff;background:var(--accent)}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font-size:17px;flex:none}
+.about-btn{flex:none;font-size:13.5px;font-weight:700;border:1px solid var(--border);padding:8px 14px;border-radius:99px}
+.searchbar{display:none;padding:0 20px 14px;max-width:1160px;margin:0 auto}
+.searchbar.open{display:block}
+.searchbar input{width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);font-size:15px;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+
+/* 히어로 */
+.hero{padding:52px 0 8px;text-align:left}
+.hero .kicker{color:var(--accent);font-weight:800;font-size:13px;letter-spacing:2px}
+.hero h1{font-size:clamp(28px,4.5vw,44px);line-height:1.25;margin:10px 0 12px;font-weight:900}
+.hero p{color:var(--muted);max-width:640px;font-size:16px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 20px;min-width:128px}
+.stat b{font-size:22px;display:block}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* 섹션 공통 */
+section{padding:34px 0 6px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sec-head .en{color:var(--accent);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.sec-head h2{font-size:23px;font-weight:850}
+.sec-head .more{margin-left:auto;font-size:13.5px;color:var(--muted);font-weight:600}
+
+/* 사진 플레이스홀더 */
+.ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;color:rgba(255,255,255,.92);font-size:34px}
+.ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.35),transparent 45%)}
+.ph .cap{position:absolute;left:10px;bottom:8px;z-index:2;font-size:11px;background:rgba(0,0,0,.45);color:#fff;padding:2px 8px;border-radius:6px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* 대표 글 + 최신 */
+.featured{display:grid;grid-template-columns:1.65fr 1fr;gap:22px}
+.feat-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow);cursor:pointer}
+.feat-card h3{font-size:23px;line-height:1.35;margin:14px 2px 8px}
+.feat-card p{color:var(--muted);font-size:14.5px;margin:0 2px}
+.latest{display:flex;flex-direction:column;gap:12px}
+.latest-item{display:flex;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;cursor:pointer;align-items:center}
+.latest-item .ph{width:112px;flex:none;aspect-ratio:16/10;font-size:20px;border-radius:10px}
+.latest-item h4{font-size:15px;line-height:1.4}
+.meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+.cat-badge{display:inline-block;font-size:11.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:99px}
+
+/* 카드 그리드 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card h3{font-size:17px;line-height:1.42;margin:12px 2px 7px}
+.card p{color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 2px}
+.card .meta{margin:10px 2px 2px}
+.load-wrap{text-align:center;padding:26px 0 4px}
+.load-btn{border:1px solid var(--border);background:var(--surface);padding:11px 30px;border-radius:99px;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 0}
+
+/* 분야 카드 / 크루 / 원칙 */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:left;cursor:pointer}
+.cat-card:hover{border-color:var(--accent)}
+.cat-card .ic{font-size:26px}
+.cat-card h3{font-size:17px;margin:8px 0 5px}
+.cat-card p{color:var(--muted);font-size:13.5px}
+.cat-card .cnt{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent)}
+.crew-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.crew-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;cursor:pointer}
+.avatar{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:30px;color:#fff}
+.crew-card h3{font-size:16.5px}
+.crew-card .role{color:var(--accent);font-size:12.5px;font-weight:700;margin:2px 0 8px}
+.crew-card p{color:var(--muted);font-size:13px}
+.note{color:var(--muted);font-size:12.5px;margin-top:12px}
+.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.principle{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
+.principle .num{color:var(--accent);font-weight:900;font-size:13px}
+.principle h3{font-size:16.5px;margin:6px 0}
+.principle p{color:var(--muted);font-size:13.5px}
+
+/* 글감 제안 */
+.suggest{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--border);border-radius:99px;padding:6px 14px;font-size:13px;background:var(--surface2)}
+.suggest-row{display:flex;gap:10px;flex-wrap:wrap}
+.suggest input{flex:1;min-width:220px;padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);font-size:14.5px;outline:none}
+.copy-btn{background:var(--accent);color:#fff;font-weight:700;padding:12px 22px;border-radius:12px}
+.copy-msg{font-size:13px;color:var(--accent);margin-top:10px;min-height:18px}
+
+/* 푸터 */
+footer{margin-top:56px;border-top:1px solid var(--border);background:var(--surface)}
+.footer-in{max-width:1160px;margin:0 auto;padding:34px 20px;display:flex;gap:30px;flex-wrap:wrap}
+.footer-in .col{min-width:150px}
+.footer-in h4{font-size:14px;margin-bottom:10px}
+.footer-in button,.footer-in a{display:block;color:var(--muted);font-size:13.5px;padding:3px 0;text-align:left}
+.footer-bottom{max-width:1160px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:12.5px}
+
+/* 모달 */
+.overlay{position:fixed;inset:0;background:rgba(10,12,18,.55);z-index:100;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:28px 16px}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:20px;max-width:760px;width:100%;padding:30px;position:relative}
+.modal .close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:var(--surface2);font-size:16px}
+.modal h2{font-size:26px;line-height:1.35;margin:12px 40px 8px 0}
+.modal .body p{margin:14px 0;font-size:15.5px}
+.modal .ph{margin:18px 0 6px}
+.src-line{font-size:12px;color:var(--muted);text-align:right}
+.related{margin-top:28px;border-top:1px solid var(--border);padding-top:18px}
+.related h3{font-size:16px;margin-bottom:12px}
+.related-item{display:flex;justify-content:space-between;gap:14px;padding:10px 4px;border-bottom:1px solid var(--border);cursor:pointer;font-size:14.5px}
+.related-item span{color:var(--muted);font-size:12.5px;white-space:nowrap}
+
+@media(max-width:900px){
+  .featured{grid-template-columns:1fr}
+  .grid,.cat-grid{grid-template-columns:repeat(2,1fr)}
+  .crew-grid{grid-template-columns:repeat(2,1fr)}
+  .about-btn{display:none}
+}
+@media(max-width:560px){
+  .grid,.cat-grid,.principles{grid-template-columns:1fr}
+  .modal{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="#" onclick="setFilter('전체');return false;">DRIVENOTE<span class="badge">블로그</span></a>
+    <nav id="nav"></nav>
+    <button class="icon-btn" id="searchToggle" aria-label="검색">🔍</button>
+    <button class="icon-btn" id="themeToggle" aria-label="다크 모드 전환">🌙</button>
+    <button class="about-btn" onclick="openPage('about')">블로그 소개</button>
+  </div>
+  <div class="searchbar" id="searchbar">
+    <input id="searchInput" type="search" placeholder="글 제목·내용으로 검색하세요 (예: 감가, 출고, 배터리)">
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 히어로 -->
+  <div class="hero">
+    <div class="kicker">DRIVE · NOTE</div>
+    <h1>좋은 차보다,<br>나에게 맞는 차를 고르는 법</h1>
+    <p>신차 소식부터 중고차 시세까지, 광고 문구가 아니라 판단 기준을 정리합니다. 숫자는 공식 자료로 확인할 수 있을 때만 단정합니다.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <!-- 대표 글 + 최신 글 -->
+  <section id="featuredSec">
+    <div class="featured">
+      <article class="feat-card" id="featCard"></article>
+      <div class="latest" id="latestList"></div>
+    </div>
+  </section>
+
+  <!-- Editor's Pick -->
+  <section id="pickSec">
+    <div class="sec-head"><span class="en">Editor's Pick</span><h2>먼저 읽으면 좋은 글</h2></div>
+    <div class="grid" id="pickGrid"></div>
+  </section>
+
+  <!-- 전체 글 -->
+  <section id="postsSec">
+    <div class="sec-head"><span class="en">Articles</span><h2 id="postsTitle">전체 글</h2><span class="more" id="postsCount"></span></div>
+    <div class="grid" id="postGrid"></div>
+    <div class="load-wrap"><button class="load-btn" id="loadMore">더 보기</button></div>
+  </section>
+
+  <!-- 분야별 탐색 -->
+  <section>
+    <div class="sec-head"><span class="en">Categories</span><h2>분야별로 둘러보기</h2></div>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <!-- 안내 캐릭터 -->
+  <section>
+    <div class="sec-head"><span class="en">Guides</span><h2>분야마다 안내하는 얼굴이 있습니다</h2></div>
+    <div class="crew-grid" id="crewGrid"></div>
+    <p class="note">안내 캐릭터는 AI로 만든 가상 캐릭터입니다. 실존 인물이 아니며, 글은 드라이브노트 편집팀이 공식 자료를 확인해 씁니다.</p>
+  </section>
+
+  <!-- 편집 원칙 -->
+  <section>
+    <div class="sec-head"><span class="en">Principles</span><h2>편집 원칙</h2></div>
+    <div class="principles">
+      <div class="principle"><div class="num">01</div><h3>공식 자료가 기준</h3><p>가격·제원·출시 일정은 제조사 공식 발표와 공공기관 안내를 기준으로 쓰고, 확인한 시점을 함께 적습니다.</p></div>
+      <div class="principle"><div class="num">02</div><h3>숫자는 확실할 때만</h3><p>시세·할인처럼 시점마다 달라지는 숫자는 단정하지 않습니다. 대신 내 상황에서 판단하는 기준과 확인 순서를 알려드립니다.</p></div>
+      <div class="principle"><div class="num">03</div><h3>브랜드 편들지 않기</h3><p>특정 제조사나 업체를 띄우거나 깎아내리지 않습니다. 차급·방식·조건으로 비교해 어떤 차를 타든 쓸 수 있게 씁니다.</p></div>
+      <div class="principle"><div class="num">04</div><h3>사진 출처 규칙</h3><p>사진은 제조사 공식 이미지만 사용하고, 기자가 촬영한 사진은 사용하지 않습니다. 번호판이 보이는 사진은 가리고, 모든 사진에 출처를 표기합니다.</p></div>
+    </div>
+  </section>
+
+  <!-- 글감 제안 -->
+  <section id="suggestSec">
+    <div class="sec-head"><span class="en">Suggest</span><h2>궁금한 주제가 있으면 알려주세요</h2></div>
+    <div class="suggest">
+      <p style="color:var(--muted);font-size:14.5px">다음 글감으로 검토합니다. 주제를 입력하고 복사한 뒤, 블로그 댓글에 붙여넣어 주세요.</p>
+      <div class="chips" id="chips"></div>
+      <div class="suggest-row">
+        <input id="suggestInput" type="text" placeholder="예: 하이브리드 vs 전기차 유지비 비교">
+        <button class="copy-btn" id="copyBtn">제안 문구 복사</button>
+      </div>
+      <div class="copy-msg" id="copyMsg"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-in">
+    <div class="col" style="flex:1;min-width:220px">
+      <div class="logo" style="font-size:19px">DRIVENOTE<span class="badge">블로그</span></div>
+      <p style="color:var(--muted);font-size:13.5px;margin-top:10px">좋은 차보다, 나에게 맞는 차를 고르는 법.<br>신차·중고차 판단 기준을 정리합니다.</p>
+    </div>
+    <div class="col"><h4>메뉴</h4><div id="footerCats"></div></div>
+    <div class="col"><h4>안내</h4>
+      <button onclick="openPage('about')">블로그 소개</button>
+      <button onclick="openPage('contact')">문의</button>
+      <button onclick="openPage('privacy')">개인정보처리방침</button>
+      <button onclick="document.getElementById('suggestSec').scrollIntoView({behavior:'smooth'})">글감 제안</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    사진은 제조사 공식 이미지만 사용하며, 기자 촬영 사진은 사용하지 않습니다. 번호판이 보이는 사진은 가리고 모든 사진에 출처를 표기합니다.<br>
+    © 2026 DRIVENOTE · car.grepmoney.com
+  </div>
+</footer>
+
+<!-- 글/페이지 모달 -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close" onclick="closeModal()" aria-label="닫기">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="posts.js"></script>
+<script>
+const PAGE_SIZE = 9;
+let filter = "전체", query = "", shown = PAGE_SIZE;
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sorted = [...POSTS].sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id);
+
+function phHTML(post){
+  const cap = post.src || "사진: 제조사 공식 이미지로 교체 예정";
+  const img = post.img ? `<img src="${esc(post.img)}" alt="${esc(post.title)}" loading="lazy">` : "🚗";
+  return `<div class="ph" style="background:linear-gradient(135deg,hsl(${post.hue},55%,42%),hsl(${(post.hue+45)%360},60%,26%))">${img}<span class="cap">${esc(cap)}</span></div>`;
+}
+function metaHTML(p){ return `<div class="meta">${p.date} · ${p.read}분 읽기</div>`; }
+function cardHTML(p){
+  return `<article class="card" onclick="openPost(${p.id})">${phHTML(p)}
+    <div style="margin-top:12px"><span class="cat-badge">${esc(p.cat)}</span></div>
+    <h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${metaHTML(p)}</article>`;
+}
+
+/* 네비게이션 */
+function renderNav(){
+  const cats = ["전체", ...CATEGORIES.map(c => c.name)];
+  $("#nav").innerHTML = cats.map(c =>
+    `<button class="${c===filter?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join("");
+  $("#footerCats").innerHTML = CATEGORIES.map(c =>
+    `<button onclick="setFilter('${c.name}')">${c.name}</button>`).join("");
+}
+function setFilter(cat){
+  filter = cat; shown = PAGE_SIZE; renderNav(); renderPosts();
+  document.getElementById("postsSec").scrollIntoView({behavior:"smooth"});
+}
+
+/* 히어로 통계 */
+function renderStats(){
+  const avg = Math.round(POSTS.reduce((s,p)=>s+p.read,0)/POSTS.length);
+  const items = [
+    [POSTS.length+"편","실전 가이드"],
+    [CATEGORIES.length+"개","다루는 분야"],
+    ["약 "+avg+"분","글 한 편 평균"],
+    ["제조사 공식","사진 출처 원칙"]
+  ];
+  $("#stats").innerHTML = items.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+}
+
+/* 대표 글 + 최신 */
+function renderFeatured(){
+  const feat = sorted[0];
+  $("#featCard").innerHTML = `${phHTML(feat)}
+    <div style="margin-top:14px"><span class="cat-badge">${esc(feat.cat)}</span></div>
+    <h3>${esc(feat.title)}</h3><p>${esc(feat.summary)}</p>${metaHTML(feat)}`;
+  $("#featCard").onclick = () => openPost(feat.id);
+  $("#latestList").innerHTML = sorted.slice(1,4).map(p => `
+    <article class="latest-item" onclick="openPost(${p.id})">${phHTML(p)}
+      <div><span class="cat-badge">${esc(p.cat)}</span><h4>${esc(p.title)}</h4>${metaHTML(p)}</div>
+    </article>`).join("");
+}
+
+/* Editor's Pick */
+function renderPicks(){
+  $("#pickGrid").innerHTML = sorted.filter(p=>p.pick).slice(0,3).map(cardHTML).join("");
+}
+
+/* 글 목록 (필터+검색) */
+function filtered(){
+  return sorted.filter(p =>
+    (filter==="전체" || p.cat===filter) &&
+    (!query || (p.title+p.summary+p.cat+p.body.join(" ")).toLowerCase().includes(query)));
+}
+function renderPosts(){
+  const list = filtered();
+  $("#postsTitle").textContent = query ? `검색 결과` : (filter==="전체" ? "전체 글" : filter);
+  $("#postsCount").textContent = list.length + "편";
+  $("#postGrid").innerHTML = list.length
+    ? list.slice(0,shown).map(cardHTML).join("")
+    : `<div class="empty">조건에 맞는 글이 없습니다. 검색어나 카테고리를 바꿔보세요.</div>`;
+  $("#loadMore").style.display = list.length > shown ? "" : "none";
+}
+$("#loadMore").onclick = () => { shown += PAGE_SIZE; renderPosts(); };
+
+/* 검색 */
+$("#searchToggle").onclick = () => {
+  const bar = $("#searchbar"); bar.classList.toggle("open");
+  if(bar.classList.contains("open")) $("#searchInput").focus();
+};
+$("#searchInput").addEventListener("input", e => {
+  query = e.target.value.trim().toLowerCase(); shown = PAGE_SIZE; renderPosts();
+});
+
+/* 분야 카드 */
+function renderCats(){
+  $("#catGrid").innerHTML = CATEGORIES.map(c => {
+    const n = POSTS.filter(p=>p.cat===c.name).length;
+    return `<button class="cat-card" onclick="setFilter('${c.name}')">
+      <div class="ic">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p>
+      <div class="cnt">글 ${n}편 보기 →</div></button>`;
+  }).join("");
+}
+
+/* 안내 캐릭터 */
+function renderCrew(){
+  $("#crewGrid").innerHTML = CREW.map(m => `
+    <article class="crew-card" onclick="setFilter('${m.cat}')">
+      <div class="avatar" style="background:linear-gradient(135deg,hsl(${m.hue},55%,45%),hsl(${(m.hue+45)%360},60%,30%))">🧑</div>
+      <h3>${m.name}</h3><div class="role">${m.role}</div><p>${m.desc}</p>
+    </article>`).join("");
+}
+
+/* 글감 제안 */
+const TOPICS = ["하이브리드 vs 전기차 유지비","첫차 보험료 줄이는 법","겨울 타이어 교체 시기","중고차 성능점검표 읽는 법","신차 할인 조건 비교"];
+function renderSuggest(){
+  $("#chips").innerHTML = TOPICS.map(t =>
+    `<button class="chip" onclick="document.getElementById('suggestInput').value='${t}'">${t}</button>`).join("");
+}
+$("#copyBtn").onclick = async () => {
+  const v = $("#suggestInput").value.trim();
+  const msg = $("#copyMsg");
+  if(!v){ msg.textContent = "주제를 먼저 입력해 주세요."; return; }
+  const text = `[글감 제안] ${v} — 드라이브노트에서 다뤄주세요!`;
+  try{ await navigator.clipboard.writeText(text); msg.textContent = "복사됐어요. 블로그 댓글에 붙여넣어 주세요."; }
+  catch(e){ msg.textContent = "복사에 실패했어요. 직접 복사해 주세요: " + text; }
+};
+
+/* 모달 */
+function openModal(html){
+  $("#modalContent").innerHTML = html;
+  $("#overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  $("#overlay").scrollTop = 0;
+}
+function closeModal(){
+  $("#overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+$("#overlay").addEventListener("click", e => { if(e.target.id==="overlay") closeModal(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeModal(); });
+
+function openPost(id){
+  const p = POSTS.find(x=>x.id===id); if(!p) return;
+  const related = sorted.filter(x=>x.id!==id)
+    .sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,3);
+  openModal(`
+    <span class="cat-badge">${esc(p.cat)}</span>
+    <h2>${esc(p.title)}</h2>
+    ${metaHTML(p)}
+    ${phHTML(p)}
+    <div class="src-line">${esc(p.src || "사진: 제조사 공식 이미지로 교체 예정")}</div>
+    <div class="body">${p.body.map(t=>`<p>${esc(t)}</p>`).join("")}</div>
+    <div class="related"><h3>함께 읽으면 좋은 글</h3>
+      ${related.map(r=>`<div class="related-item" onclick="openPost(${r.id})"><div>${esc(r.title)}</div><span>${esc(r.cat)}</span></div>`).join("")}
+    </div>`);
+}
+
+const PAGES = {
+  about: { title:"블로그 소개", html:`
+    <p>드라이브노트는 수입차·국산차 신차 소식부터 신차 구매 가이드, 자동차정보, 중고차 시세와 감가까지, 차를 고르는 순간에 필요한 판단 기준을 정리하는 블로그입니다.</p>
+    <p><b>운영 원칙</b></p>
+    <p>· 가격·제원·출시 일정은 제조사 공식 발표와 공공기관 안내를 기준으로 쓰고, 확인한 시점을 함께 적습니다.<br>
+    · 시세·할인처럼 시점마다 달라지는 숫자는 단정하지 않고, 판단 기준과 확인 순서를 알려드립니다.<br>
+    · 특정 제조사나 업체를 편들지 않고 차급·방식·조건으로 비교합니다.</p>
+    <p><b>사진 출처 규칙</b></p>
+    <p>사진은 제조사 공식 이미지만 사용하고, 기자가 촬영한 사진은 사용하지 않습니다. 번호판이 보이는 사진은 가리고, 모든 사진에 출처를 표기합니다.</p>
+    <p>안내 캐릭터는 AI로 만든 가상 캐릭터이며 실존 인물이 아닙니다.</p>` },
+  contact: { title:"문의", html:`
+    <p>정정 요청, 출처 문의, 글감 제안은 블로그 댓글로 남겨 주세요. 확인이 필요한 내용은 공식 자료를 다시 확인한 뒤 반영합니다.</p>
+    <p>글감 제안은 아래 버튼으로 제안 문구를 복사해 댓글에 붙여넣어 주세요.</p>
+    <p><button class="copy-btn" onclick="closeModal();document.getElementById('suggestSec').scrollIntoView({behavior:'smooth'})">글감 제안하러 가기</button></p>
+    <p style="color:var(--muted);font-size:13.5px">별도 문의 접수 채널은 준비 중입니다. 준비되는 대로 이 페이지에 안내하겠습니다.</p>` },
+  privacy: { title:"개인정보처리방침", html:`
+    <p>드라이브노트(car.grepmoney.com)는 방문자의 개인정보를 직접 수집하지 않습니다. 회원 가입, 댓글 계정, 문의 폼을 통한 개인정보 수집이 없습니다.</p>
+    <p><b>쿠키와 광고</b></p>
+    <p>이 사이트는 다크 모드 설정 같은 화면 표시 설정을 방문자 브라우저에 저장할 수 있습니다. 향후 Google AdSense 등 제3자 광고가 도입되면, 광고 사업자가 쿠키를 사용해 맞춤형 광고를 제공할 수 있습니다. 쿠키 사용 여부는 브라우저 설정에서 변경할 수 있습니다.</p>
+    <p><b>외부 링크</b></p>
+    <p>글에 포함된 외부 사이트 링크의 개인정보 처리는 해당 사이트의 방침을 따릅니다.</p>
+    <p style="color:var(--muted);font-size:13.5px">이 방침은 2026년 12월 16일부터 적용되며, 내용이 바뀌면 이 페이지에 공지합니다.</p>` }
+};
+function openPage(key){
+  const pg = PAGES[key]; if(!pg) return;
+  openModal(`<h2>${pg.title}</h2><div class="body">${pg.html}</div>`);
+}
+
+/* 다크 모드 */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  $("#themeToggle").textContent = t==="dark" ? "☀️" : "🌙";
+  try{ localStorage.setItem("drivenote-theme", t); }catch(e){}
+}
+$("#themeToggle").onclick = () =>
+  applyTheme(document.documentElement.dataset.theme==="dark" ? "light" : "dark");
+(function(){
+  let saved = null;
+  try{ saved = localStorage.getItem("drivenote-theme"); }catch(e){}
+  applyTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+})();
+
+renderNav(); renderStats(); renderFeatured(); renderPicks();
+renderPosts(); renderCats(); renderCrew(); renderSuggest();
+</script>
+</body>
+</html>
