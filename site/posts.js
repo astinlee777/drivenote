@@ -14,7 +14,7 @@ const CATEGORIES = [
 
 const POSTS = [
   {
-    id: 19, cat: "국산차소식", date: "2026-12-16", read: 4, pick: true, hue: 210,
+    id: 19, cat: "국산차소식", date: "2026-12-16", read: 4, pick: true, hue: 210, img: "images/hyundai-santafe.jpg", src: "사진: 현대자동차 공식",
     title: "더 뉴 싼타페 공개, 디자인보다 먼저 확인할 세 가지",
     summary: "부분변경 싼타페가 공개됐습니다. 외관 변화보다 파워트레인, 실내 구성, 가격 포지션을 먼저 봐야 하는 이유를 정리했습니다.",
     body: [
@@ -25,7 +25,7 @@ const POSTS = [
     ]
   },
   {
-    id: 18, cat: "수입차소식", date: "2026-12-16", read: 5, pick: true, hue: 265,
+    id: 18, cat: "수입차소식", date: "2026-12-16", read: 5, pick: true, hue: 265, img: "images/genesis-gv90.jpg", src: "사진: 제네시스 공식",
     title: "제네시스 GV90, 국산차 2억 시대가 던지는 질문",
     summary: "플래그십 전기 SUV GV90이 국산차 가격의 천장을 다시 썼습니다. 비싼 차 이야기에서 끝나지 않는 이유를 짚어봅니다.",
     body: [
@@ -36,7 +36,7 @@ const POSTS = [
     ]
   },
   {
-    id: 17, cat: "중고차정보", date: "2026-12-15", read: 5, pick: true, hue: 150,
+    id: 17, cat: "중고차정보", date: "2026-12-15", read: 5, pick: true, hue: 150, img: "images/hyundai-avante.jpg", src: "사진: 현대자동차 공식",
     title: "중고차 시세·감가 읽는 법: 같은 차인데 가격이 다른 이유",
     summary: "연식·주행거리만으로 시세를 판단하면 틀리기 쉽습니다. 감가를 결정하는 요소와 비교 순서를 정리했습니다.",
     body: [
@@ -47,7 +47,7 @@ const POSTS = [
     ]
   },
   {
-    id: 16, cat: "수입차소식", date: "2026-12-15", read: 4, hue: 230,
+    id: 16, cat: "수입차소식", date: "2026-12-15", read: 4, hue: 230, img: "images/bmw-x5.jpg", src: "사진: BMW 공식",
     title: "BMW X5 사전예약, 계약 전에 확인할 체크리스트",
     summary: "인기 수입 SUV의 사전예약은 속도보다 조건 확인이 먼저입니다. 계약금, 출고 순서, 옵션 확정 시점을 점검하세요.",
     body: [
@@ -58,7 +58,7 @@ const POSTS = [
     ]
   },
   {
-    id: 15, cat: "국산차소식", date: "2026-12-15", read: 4, hue: 200,
+    id: 15, cat: "국산차소식", date: "2026-12-15", read: 4, hue: 200, img: "images/genesis-g80.jpg", src: "사진: 제네시스 공식",
     title: "G80 하이브리드 인증 완료, 출시 전 알아둘 점",
     summary: "대형 세단의 하이브리드 모델이 인증을 마쳤습니다. 가솔린·전기 모델 사이에서 어떤 위치인지 정리했습니다.",
     body: [
@@ -69,7 +69,7 @@ const POSTS = [
     ]
   },
   {
-    id: 14, cat: "신차구매 가이드", date: "2026-12-14", read: 6, hue: 35,
+    id: 14, cat: "신차구매 가이드", date: "2026-12-14", read: 6, hue: 35, img: "images/hyundai-palisade.jpg", src: "사진: 현대자동차 공식",
     title: "12월 신차 출고 기간, 계약 전에 읽는 법",
     summary: "즉시 출고부터 수개월 대기까지. 출고 기간 표를 내 상황에 맞게 해석하는 방법과 확인할 질문을 정리했습니다.",
     body: [
@@ -80,7 +80,7 @@ const POSTS = [
     ]
   },
   {
-    id: 13, cat: "중고차정보", date: "2026-12-14", read: 5, hue: 160,
+    id: 13, cat: "중고차정보", date: "2026-12-14", read: 5, hue: 160, img: "images/kia-k5.jpg", src: "사진: 기아 공식",
     title: "허위매물 구별 신호 다섯 가지",
     summary: "시세보다 유난히 싼 매물, 사진과 설명이 어긋나는 매물. 방문 전에 걸러내는 확인 순서를 정리했습니다.",
     body: [
@@ -91,7 +91,7 @@ const POSTS = [
     ]
   },
   {
-    id: 12, cat: "수입차소식", date: "2026-12-13", read: 4, hue: 280,
+    id: 12, cat: "수입차소식", date: "2026-12-13", read: 4, hue: 280, img: "images/benz-glb.jpg", src: "사진: 메르세데스-벤츠 공식",
     title: "벤츠 일렉트릭 GLB 국내 출시, 패밀리 전기차의 새 기준?",
     summary: "컴팩트 전기 SUV 시장에 벤츠가 합류했습니다. 가격 포지션과 실사용 관점에서 확인할 점을 정리했습니다.",
     body: [
@@ -102,7 +102,7 @@ const POSTS = [
     ]
   },
   {
-    id: 11, cat: "자동차정보", date: "2026-12-13", read: 5, hue: 190,
+    id: 11, cat: "자동차정보", date: "2026-12-13", read: 5, hue: 190, img: "images/hyundai-ioniq5.jpg", src: "사진: 현대자동차 공식",
     title: "겨울철 전기차 주행거리, 왜 줄고 어떻게 대비하나",
     summary: "추운 날 주행거리가 줄어드는 이유와, 히터 사용법부터 충전 습관까지 실전 대비법을 정리했습니다.",
     body: [
@@ -113,7 +113,7 @@ const POSTS = [
     ]
   },
   {
-    id: 10, cat: "국산차소식", date: "2026-12-12", read: 4, hue: 215,
+    id: 10, cat: "국산차소식", date: "2026-12-12", read: 4, hue: 215, img: "images/hyundai-tucson.jpg", src: "사진: 현대자동차 공식",
     title: "투싼 풀체인지 소식이 뜨거운 이유",
     summary: "준중형 SUV 시장의 중심 모델이 바뀔 준비를 하고 있습니다. 구매 타이밍 판단 기준을 정리했습니다.",
     body: [
@@ -124,7 +124,7 @@ const POSTS = [
     ]
   },
   {
-    id: 9, cat: "신차구매 가이드", date: "2026-12-12", read: 6, hue: 45,
+    id: 9, cat: "신차구매 가이드", date: "2026-12-12", read: 6, hue: 45, img: "images/kia-sorento.jpg", src: "사진: 기아 공식",
     title: "신차 견적서 읽는 법: 할인보다 총비용을 보세요",
     summary: "차량 가격, 옵션, 취득세, 보험료까지. 견적서에서 놓치기 쉬운 항목과 비교 순서를 정리했습니다.",
     body: [
@@ -135,7 +135,7 @@ const POSTS = [
     ]
   },
   {
-    id: 8, cat: "중고차정보", date: "2026-12-11", read: 5, hue: 140,
+    id: 8, cat: "중고차정보", date: "2026-12-11", read: 5, hue: 140, img: "images/hyundai-casper.jpg", src: "사진: 현대자동차 공식",
     title: "첫차 예산 잡는 법: 차값이 전부가 아닙니다",
     summary: "사회초년생 첫차 구매에서 놓치기 쉬운 보험료·유지비·수리 예비비까지 포함한 예산 설계법을 정리했습니다.",
     body: [
@@ -146,7 +146,7 @@ const POSTS = [
     ]
   },
   {
-    id: 7, cat: "자동차정보", date: "2026-12-11", read: 4, hue: 175,
+    id: 7, cat: "자동차정보", date: "2026-12-11", read: 4, hue: 175, img: "images/hyundai-sonata.jpg", src: "사진: 현대자동차 공식",
     title: "엔진오일 규격, 점도 숫자 읽는 법",
     summary: "0W-20, 5W-30 같은 표기가 무슨 뜻인지, 내 차에 맞는 오일을 고르는 기준을 정리했습니다.",
     body: [
@@ -157,7 +157,7 @@ const POSTS = [
     ]
   },
   {
-    id: 6, cat: "수입차소식", date: "2026-12-10", read: 4, hue: 300,
+    id: 6, cat: "수입차소식", date: "2026-12-10", read: 4, hue: 300, img: "images/tesla-modely.jpg", src: "사진: 테슬라 공식",
     title: "테슬라 FSD 유럽 승인 소식, 국내 오너에게 의미는",
     summary: "자율주행 기능의 지역별 승인 현황과, 국내에서 기능을 볼 때 확인할 점을 정리했습니다.",
     body: [
@@ -168,7 +168,7 @@ const POSTS = [
     ]
   },
   {
-    id: 5, cat: "국산차소식", date: "2026-12-10", read: 4, hue: 205,
+    id: 5, cat: "국산차소식", date: "2026-12-10", read: 4, hue: 205, img: "images/kia-carnival.jpg", src: "사진: 기아 공식",
     title: "연말 국산차 할인, 혜택 구조를 읽는 법",
     summary: "재고 할인, 금융 혜택, 무상 옵션까지. 연말 구매 혜택을 같은 기준으로 비교하는 방법을 정리했습니다.",
     body: [
@@ -179,7 +179,7 @@ const POSTS = [
     ]
   },
   {
-    id: 4, cat: "신차구매 가이드", date: "2026-12-09", read: 5, hue: 55,
+    id: 4, cat: "신차구매 가이드", date: "2026-12-09", read: 5, hue: 55, img: "images/hyundai-grandeur.jpg", src: "사진: 현대자동차 공식",
     title: "장기렌트·리스·할부, 무엇이 다른가",
     summary: "월 납입금만으로 비교하면 틀립니다. 소유권, 보험, 반납 조건까지 포함한 비교 기준을 정리했습니다.",
     body: [
@@ -190,7 +190,7 @@ const POSTS = [
     ]
   },
   {
-    id: 3, cat: "중고차정보", date: "2026-12-09", read: 6, hue: 130,
+    id: 3, cat: "중고차정보", date: "2026-12-09", read: 6, hue: 130, img: "images/kia-ev6.jpg", src: "사진: 기아 공식",
     title: "중고 전기차 배터리 상태, SOH 확인 순서",
     summary: "주행거리만으로 배터리 상태를 판단할 수 없습니다. 진단 결과와 보증 조건을 확인하는 순서를 정리했습니다.",
     body: [
@@ -201,7 +201,7 @@ const POSTS = [
     ]
   },
   {
-    id: 2, cat: "자동차정보", date: "2026-12-08", read: 4, hue: 185,
+    id: 2, cat: "자동차정보", date: "2026-12-08", read: 4, hue: 185, img: "images/kia-morning.jpg", src: "사진: 기아 공식",
     title: "자동차세와 취득세, 차 살 때 내는 세금 정리",
     summary: "구매할 때 한 번, 매년 한 번. 자동차 관련 세금의 종류와 계산 기준을 쉽게 정리했습니다.",
     body: [
@@ -212,7 +212,7 @@ const POSTS = [
     ]
   },
   {
-    id: 1, cat: "블로그소식", date: "2026-12-08", read: 2, hue: 20,
+    id: 1, cat: "블로그소식", date: "2026-12-08", read: 2, hue: 20, img: "images/genesis-gv80.jpg", src: "사진: 제네시스 공식",
     title: "드라이브노트를 시작합니다",
     summary: "좋은 차보다 나에게 맞는 차를 고르는 법. 드라이브노트의 운영 원칙과 사진 출처 규칙을 소개합니다.",
     body: [
