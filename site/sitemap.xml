@@ -1,21 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 드라이브노트 사이트맵 틀.
-     현재는 단일 페이지(index.html) 구조라 루트 URL만 등록합니다.
-     글마다 개별 URL을 만들면(예: /posts/19/) 아래에 url 블록을 추가하세요.
-     lastmod는 실제 수정일로 갱신하세요. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://car.grepmoney.com/</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
-  <!-- 글 개별 URL 예시 (실제 페이지가 생기면 주석 해제)
   <url>
     <loc>https://car.grepmoney.com/posts/19/</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  -->
+  <url>
+    <loc>https://car.grepmoney.com/posts/18/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/17/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/16/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/15/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/14/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/13/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/12/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/11/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/10/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/9/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/8/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/7/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/6/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/5/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/4/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/3/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/2/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/1/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>
