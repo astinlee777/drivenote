@@ -101,6 +101,7 @@ footer{margin-top:56px;border-top:1px solid var(--border);background:var(--surfa
 .related-item{display:flex;justify-content:space-between;gap:14px;padding:10px 4px;border-bottom:1px solid var(--border);cursor:pointer;font-size:14.5px}.related-item span{color:var(--muted);font-size:12.5px;white-space:nowrap}
 a.card,a.feat-card,a.latest-item,a.hero-latest-card{display:block}
 a.latest-item{display:flex}
+.cat-rails-sec{display:none}
 
 /* 프리미엄 글 카드: 사진 하단 페이드 + 검은 본문 영역 */
 .lux-card{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;background:#000;color:#fff;border:1px solid rgba(255,255,255,.09);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.28);transition:border-color .5s ease}
@@ -123,6 +124,7 @@ a.latest-item{display:flex}
 .card-link{font-size:14.5px;font-weight:750;color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.62);transition:text-decoration-color .5s ease}
 .lux-card:hover .card-link,.lux-card:focus-visible .card-link{text-decoration-color:rgba(255,255,255,.62)}
 a.card.lux-card{display:flex;height:100%}
+.latest-item.lux-card .card-summary,.hero-latest-card.lux-card .card-summary{display:none}
 .feat-card.lux-card .ph{aspect-ratio:16/9.6}
 .feat-card.lux-card .card-body{padding:30px 34px 34px}
 .feat-card.lux-card h3{font-size:30px;line-height:1.32}
@@ -146,6 +148,94 @@ a.card.lux-card{display:flex;height:100%}
 @media(prefers-reduced-motion:reduce){.lux-card:hover,.lux-card:focus-visible{transform:none}.lux-card:hover .ph img,.lux-card:focus-visible .ph img{transform:none}}
 @media(max-width:980px){.hero-in{grid-template-columns:1fr;gap:36px;min-height:0;padding:58px 24px 48px}.hero-latest{display:grid;grid-template-columns:1fr 1fr}.featured{grid-template-columns:1fr}.grid,.cat-grid{grid-template-columns:repeat(2,1fr)}.crew-grid{grid-template-columns:repeat(2,1fr)}.about-btn{display:none}}
 @media(max-width:620px){.wrap{padding:0 16px}.header-in{padding:12px 16px}.hero-in{padding:44px 18px 42px}.hero h1{font-size:36px}.stats{flex-wrap:wrap;gap:18px}.stat{padding:0 18px}.stat:first-child{padding-left:0}.hero-latest{grid-template-columns:1fr}.grid,.cat-grid,.principles{grid-template-columns:1fr}.modal{padding:22px}}
+/* 모바일 전용 (≤768px): 데스크톱 디자인 유지, 작은 화면만 재배치 */
+@media(max-width:768px){
+  body{overflow-x:clip}
+  .wrap{padding:0 16px}
+  /* a. 헤더: 로고·아이콘 첫 줄, 메뉴는 둘째 줄에서 가로 스와이프 */
+  .header-in{flex-wrap:wrap;gap:8px 10px;padding:12px 16px 10px}
+  .logo{font-size:19px;margin-right:auto}
+  .icon-btn{width:40px;height:40px}
+  .about-btn{display:none}
+  nav{order:3;flex:1 1 100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding:2px 0 4px;gap:6px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+  nav button{flex:none;min-height:38px;padding:8px 15px;font-size:14px;scroll-snap-align:start}
+  .searchbar{padding:0 16px 12px}
+  .searchbar input{font-size:16px;min-height:48px}
+  /* c. 히어로: 차 사진 풀폭 상단, 제목·통계는 아래 검은 영역 */
+  .hero{display:flex;flex-direction:column}
+  .hero::after{display:none}
+  .hero-bg{position:relative;inset:auto;z-index:auto;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;display:block}
+  .hero-credit{top:calc(66.666vw - 38px);bottom:auto;left:16px;z-index:2}
+  .hero-in{grid-template-columns:1fr;gap:30px;min-height:0;width:100%;padding:30px 18px 38px;background:#05080e}
+  .hero h1{font-size:34px;line-height:1.22;margin:12px 0 14px}
+  .hero p{font-size:15.5px}
+  .stats{flex-wrap:nowrap;margin:30px 0 26px}
+  .stat{padding:0 18px;white-space:nowrap}
+  .stat:first-child{padding-left:0}
+  .stat b{font-size:25px}
+  .stat span{font-size:12px}
+  .hero-source{font-size:19px}
+  .hero-latest{grid-template-columns:1fr;gap:16px}
+  .hero-latest-card.lux-card .ph{aspect-ratio:16/9}
+  .hero-latest-card.lux-card .card-summary{display:-webkit-box}
+  /* b. 카드: 세로형 (사진 위, 검은 본문 아래), 배지 한 줄 고정 */
+  .featured{gap:16px}
+  .feat-card.lux-card .ph{aspect-ratio:16/9}
+  .latest{gap:16px}
+  .latest-item.lux-card{flex-direction:column;align-items:stretch}
+  .latest-item.lux-card .ph{width:100%;aspect-ratio:16/9;align-self:auto;margin-right:0;margin-bottom:-1px}
+  .latest-item.lux-card .ph::after{inset:auto 0 -1px 0;height:calc(54% + 1px);background:linear-gradient(180deg,rgba(0,0,0,0),#000 90%)}
+  .latest-item.lux-card .card-body{padding:20px 22px 24px;justify-content:flex-start}
+  .latest-item.lux-card .card-summary{display:-webkit-box}
+  .latest-item.lux-card h3{font-size:20px}
+  .latest-item.lux-card .card-actions{padding-top:20px}
+  .latest-item.lux-card .card-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#0078d6;color:#fff;font-size:14.5px;font-weight:800;padding:12px 24px;border-radius:99px;text-decoration:none}
+  .card-topline{flex-wrap:nowrap}
+  .lux-card .cat-badge{white-space:nowrap;flex:none}
+  .lux-card .meta{font-size:12px}
+  .lux-card .ph img{object-position:center}
+  .ph .cap{max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-actions{flex-wrap:wrap;gap:14px 18px}
+  .card-btn{min-height:44px}
+  /* 분야별 가로 캐러셀 (모바일 전용): 같은 카테고리 카드를 옆으로 스와이프 */
+  .cat-rails-sec{display:block;margin:0 -16px;padding:34px 0 2px;overflow:hidden}
+  .cat-rail{margin-bottom:36px}
+  .cat-rail:last-child{margin-bottom:8px}
+  .cat-rail-head{display:flex;align-items:baseline;gap:10px;padding:0 16px;margin-bottom:14px}
+  .cat-rail-head .en{color:var(--accent);font-weight:800;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;white-space:nowrap}
+  .cat-rail-head h2{font-size:20px;font-weight:850;white-space:nowrap}
+  .cat-rail-head .rail-more{margin-left:auto;flex:none;min-height:38px;padding:6px 2px;font-size:13px;font-weight:700;color:var(--muted)}
+  .cat-track{position:relative;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:2px 16px 10px;scroll-snap-type:x mandatory;scroll-padding-left:16px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+  .cat-track::-webkit-scrollbar{display:none}
+  .cat-track .card{flex:0 0 min(82vw,360px);max-width:min(82vw,360px);scroll-snap-align:start}
+  .cat-track .lux-card .ph{aspect-ratio:16/10}
+  .cat-track .card-body{padding:20px 22px 24px}
+  .cat-track .lux-card h3{font-size:20px}
+  .rail-dots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:4px}
+  .rail-dots button{width:22px;height:22px;display:grid;place-items:center;padding:0}
+  .rail-dots button::before{content:"";width:7px;height:7px;border-radius:99px;background:var(--muted);opacity:.45;transition:width .25s ease,opacity .25s ease,background .25s ease}
+  .rail-dots button.active::before{width:20px;background:var(--accent);opacity:1}
+  /* 나머지 섹션 모바일 점검 */
+  section{padding:30px 0 6px}
+  .sec-head{flex-wrap:wrap;gap:4px 10px}
+  .sec-head h2{font-size:20px}
+  .load-btn{min-height:48px;padding:12px 34px}
+  .crew-grid{gap:12px}
+  .crew-card{padding:18px 14px}
+  .avatar{width:56px;height:56px;font-size:24px}
+  .crew-card p{font-size:12.5px}
+  .suggest{padding:20px 18px}
+  .chip{min-height:38px;padding:8px 14px}
+  .suggest input{flex:1 1 100%;min-width:0;font-size:16px;min-height:48px}
+  .copy-btn{flex:1 1 100%;min-height:48px}
+  .footer-in{flex-direction:column;gap:24px;padding:30px 16px}
+  .footer-in button,.footer-in a{padding:6px 0}
+  .footer-bottom{padding:0 16px 28px}
+  .overlay{padding:16px 10px}
+  .modal{padding:22px 18px}
+  .modal h2{font-size:22px}
+  .modal .body h2{font-size:19px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -192,6 +282,11 @@ a.card.lux-card{display:flex;height:100%}
   <section id="pickSec">
     <div class="sec-head"><span class="en">Editor's Pick</span><h2>먼저 읽으면 좋은 글</h2></div>
     <div class="grid" id="pickGrid"></div>
+  </section>
+
+  <!-- 분야별 캐러셀 (모바일 전용) -->
+  <section id="catRailsSec" class="cat-rails-sec" aria-label="분야별 글">
+    <div id="catRails"></div>
   </section>
 
   <!-- 전체 글 -->
@@ -330,14 +425,50 @@ function renderFeatured(){
   $("#featCard").innerHTML = `${phHTML(feat)}${cardBodyHTML(feat)}`;
   $("#featCard").href = "posts/" + feat.id + "/";
   $("#heroLatest").innerHTML = sorted.slice(1,3).map(p => `
-    <a class="hero-latest-card lux-card" href="posts/${p.id}/">${phHTML(p)}${cardBodyHTML(p,{summary:false})}</a>`).join("");
+    <a class="hero-latest-card lux-card" href="posts/${p.id}/">${phHTML(p)}${cardBodyHTML(p)}</a>`).join("");
   $("#latestList").innerHTML = sorted.slice(3,6).map(p => `
-    <a class="latest-item lux-card" href="posts/${p.id}/">${phHTML(p)}${cardBodyHTML(p,{summary:false,linkOnly:true})}</a>`).join("");
+    <a class="latest-item lux-card" href="posts/${p.id}/">${phHTML(p)}${cardBodyHTML(p,{linkOnly:true})}</a>`).join("");
 }
 
 /* Editor's Pick */
 function renderPicks(){
   $("#pickGrid").innerHTML = sorted.filter(p=>p.pick).slice(0,3).map(cardHTML).join("");
+}
+
+/* 분야별 캐러셀 (모바일 전용, CSS로 데스크톱에서 숨김) */
+const RAIL_CATS = ["수입차소식","국산차소식","신차구매 가이드","자동차정보","중고차정보"];
+function renderCatRails(){
+  $("#catRails").innerHTML = RAIL_CATS.map(cat => {
+    const list = sorted.filter(p => p.cat === cat);
+    if(!list.length) return "";
+    return `<div class="cat-rail">
+      <div class="cat-rail-head"><span class="en">Category</span><h2>${esc(cat)}</h2>
+        <button class="rail-more" onclick="setFilter('${cat}')">${list.length}편 전체보기 →</button></div>
+      <div class="cat-track" role="region" aria-label="${esc(cat)} 글 목록">${list.map(cardHTML).join("")}</div>
+      <div class="rail-dots">${list.map((p,i) =>
+        `<button type="button" aria-label="${esc(cat)} ${i+1}번째 글 보기"></button>`).join("")}</div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".cat-rail").forEach(rail => {
+    const track = rail.querySelector(".cat-track");
+    const cards = [...track.children];
+    const dots = [...rail.querySelectorAll(".rail-dots button")];
+    const step = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    const update = () => {
+      const i = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step())));
+      dots.forEach((d, j) => d.classList.toggle("active", j === i));
+    };
+    let ticking = false;
+    track.addEventListener("scroll", () => {
+      if(ticking) return; ticking = true;
+      requestAnimationFrame(() => { update(); ticking = false; });
+    }, {passive:true});
+    dots.forEach((d, i) => d.onclick = () => track.scrollTo({
+      left: cards[i].offsetLeft - 16,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    }));
+    update();
+  });
 }
 
 /* 글 목록 (필터+검색) */
@@ -390,7 +521,13 @@ function renderCats(){
   }).join("");
 }
 
-/* 안내 캐릭터 */
+/* 안내 캐릭터 (AI 가상 캐릭터) */
+const CREW = [
+  {name:"도윤", role:"수입차소식 안내", cat:"수입차소식", hue:210, desc:"수입 신차 출시와 가격·트림 변화를 정리해 안내합니다."},
+  {name:"서아", role:"국산차소식 안내", cat:"국산차소식", hue:350, desc:"현대·기아·제네시스 등 국산 신차 소식을 안내합니다."},
+  {name:"재민", role:"신차구매 가이드 안내", cat:"신차구매 가이드", hue:265, desc:"견적·할인·출고 기간, 사기 전에 확인할 기준을 안내합니다."},
+  {name:"유나", role:"중고차정보 안내", cat:"중고차정보", hue:160, desc:"시세·감가·허위매물, 중고차를 고르는 순서를 안내합니다."}
+];
 function renderCrew(){
   $("#crewGrid").innerHTML = CREW.map(m => `
     <article class="crew-card" onclick="setFilter('${m.cat}')">
@@ -508,7 +645,7 @@ $("#themeToggle").onclick = () =>
 
 
 
-renderNav(); renderStats(); renderFeatured(); renderPicks();
+renderNav(); renderStats(); renderFeatured(); renderPicks(); renderCatRails();
 renderPosts(); renderCats(); renderCrew(); renderSuggest();
 </script>
 </body>
