@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -221,6 +221,101 @@ footer{margin-top:56px;border-top:1px solid var(--border);background:var(--surfa
   .grid,.cat-grid,.principles{grid-template-columns:1fr}
   .modal{padding:22px}
 }
+
+/* ===== 다크 + 골드 테마 (참고 디자인) ===== */
+:root{
+  --bg:#f4efe6; --surface:#fdfaf3; --surface2:#ece3d2; --text:#241d12; --muted:#7a6c52;
+  --border:#d9c9a6; --accent:#a07c2c; --accent-soft:#f0e4c8; --gold:#b8912f; --gold-soft:#e8d5a8;
+  --shadow:0 10px 30px rgba(90,70,20,.14);
+}
+html[data-theme="dark"]{
+  --bg:#12100c; --surface:#1b1812; --surface2:#26211a; --text:#f2ead8; --muted:#b3a586;
+  --border:#453a26; --accent:#d3ab55; --accent-soft:#33290f; --gold:#d9b566; --gold-soft:#8a6d2f;
+  --shadow:0 14px 36px rgba(0,0,0,.5);
+}
+body{background:
+  radial-gradient(900px 480px at 85% -80px, rgba(211,171,85,.14), transparent 60%),
+  radial-gradient(700px 420px at -120px 320px, rgba(211,171,85,.08), transparent 60%),
+  var(--bg)}
+.wrap{max-width:1240px}
+header{background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.header-in{max-width:1240px;gap:14px}
+.logo{color:var(--gold);letter-spacing:1px}
+.logo .badge{background:linear-gradient(145deg,var(--gold-soft),var(--gold));color:#241a05}
+nav button{color:var(--text);opacity:.82}
+nav button:hover{background:var(--surface2);opacity:1}
+nav button.active{background:linear-gradient(145deg,#e8d5a8,#c9a24d);color:#241a05;opacity:1}
+.about-btn{border-color:var(--border);color:var(--text)}
+.about-btn:hover{border-color:var(--gold);color:var(--gold)}
+.icon-btn{background:linear-gradient(145deg,var(--surface),var(--surface2));border:1px solid var(--border)}
+.icon-btn svg{stroke:var(--gold)}
+.searchbar input,.suggest input{background:var(--surface);border-color:var(--border)}
+.searchbar input:focus,.suggest input:focus{border-color:var(--gold);outline:none}
+
+/* 히어로 3열 */
+.hero{padding:44px 0 10px}
+.hero-grid{grid-template-columns:1.15fr .72fr .78fr;gap:30px;align-items:stretch}
+.hero .kicker{color:var(--gold);letter-spacing:3px}
+.hero h1{font-size:clamp(30px,3.6vw,46px);color:var(--text)}
+.hero h1 .gold{color:var(--gold)}
+.hero p{color:var(--muted)}
+.stats{gap:12px}
+.stat{background:linear-gradient(160deg,var(--surface),var(--surface2));border:1px solid var(--border);border-radius:16px;min-width:118px;padding:16px 20px}
+.stat b{color:var(--gold);font-size:24px}
+.hero-pill{display:inline-flex;gap:8px;align-items:center;margin-top:16px;border:1px solid var(--gold-soft);
+  color:var(--gold);font-weight:800;font-size:14px;padding:9px 18px;border-radius:99px;background:var(--accent-soft)}
+.hero-pill span{font-weight:600;color:var(--muted);font-size:12.5px}
+.hero-stage{display:flex}
+.hero-card{flex:1;border:1px solid var(--gold-soft);border-radius:22px}
+.hero-card .frame{aspect-ratio:auto;height:100%;min-height:460px;border-radius:22px}
+.hero-card .cap{background:rgba(18,14,6,.72);color:#f2ead8;border:1px solid rgba(217,181,102,.5)}
+.hero-tag{background:var(--surface);border-color:var(--gold-soft);color:var(--text)}
+.hero-tag small{color:var(--muted)}
+.hero-orb.o1{background:radial-gradient(circle at 32% 28%,rgba(255,240,200,.9),rgba(211,171,85,.5) 45%,transparent 72%)}
+.hero-orb.o2{background:radial-gradient(circle at 32% 28%,rgba(255,240,200,.8),rgba(160,124,44,.4) 45%,transparent 72%)}
+.hero-floor{background:linear-gradient(transparent,rgba(211,171,85,.12)),repeating-linear-gradient(90deg,rgba(211,171,85,.32) 0 1px,transparent 1px 46px),repeating-linear-gradient(0deg,rgba(211,171,85,.28) 0 1px,transparent 1px 26px)}
+.hero-latest{display:flex;flex-direction:column;gap:14px}
+.hero-latest-card{flex:1;background:linear-gradient(165deg,var(--surface),var(--surface2));border:1px solid var(--border);
+  border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s;display:flex;flex-direction:column}
+.hero-latest-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.hero-latest-card .ph{border-radius:0;aspect-ratio:16/8.2;flex:none}
+.hl-body{padding:14px 16px 16px}
+.hl-body h4{font-size:17px;line-height:1.4;margin-top:8px}
+
+/* 섹션/카드 골드 통일 */
+.sec-head .en{color:var(--gold)}
+.sec-head h2{color:var(--text)}
+.cat-badge{color:var(--gold);background:var(--accent-soft);border:1px solid var(--border)}
+.feat-card,.latest-item,.card,.cat-card,.crew-card,.principle,.suggest{
+  background:linear-gradient(165deg,var(--surface),var(--surface2));border:1px solid var(--border);border-radius:18px}
+.card:hover,.feat-card:hover,.latest-item:hover,.cat-card:hover,.crew-card:hover{border-color:var(--gold)}
+.ph .cap{background:rgba(18,14,6,.68);color:#f2ead8;border:1px solid rgba(217,181,102,.45)}
+.load-btn{border-color:var(--gold-soft);background:var(--surface);color:var(--gold)}
+.load-btn:hover{border-color:var(--gold)}
+.cat-card .cnt,.crew-card .role,.principle .num{color:var(--gold)}
+.chip{background:var(--surface2);border-color:var(--border);color:var(--text)}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+.copy-btn{background:linear-gradient(145deg,#e8d5a8,#c9a24d);color:#241a05}
+.copy-msg{color:var(--gold)}
+.ic3d{filter:saturate(.72) sepia(.28)}
+footer{background:var(--surface);border-top:1px solid var(--border)}
+.footer-in h4{color:var(--gold)}
+.footer-in button:hover,.footer-in a:hover{color:var(--gold)}
+.overlay{background:rgba(8,6,3,.72)}
+.modal{background:linear-gradient(170deg,var(--surface),var(--surface2));border:1px solid var(--gold-soft)}
+.modal .close{background:var(--surface2);color:var(--gold);border:1px solid var(--border)}
+.related-item:hover{color:var(--gold)}
+
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:1fr 1fr}
+  .hero-latest{grid-column:1/-1;flex-direction:row}
+  .hero-latest-card{flex:1}
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card .frame{min-height:340px;aspect-ratio:4/3}
+  .hero-latest{flex-direction:column}
+}
 </style>
 </head>
 <body>
@@ -247,9 +342,10 @@ footer{margin-top:56px;border-top:1px solid var(--border);background:var(--surfa
     <div class="hero-grid">
       <div>
         <div class="kicker">DRIVE · NOTE</div>
-        <h1>좋은 차보다,<br>나에게 맞는 차를 고르는 법</h1>
+        <h1>좋은 차보다,<br><span class="gold">나에게 맞는 차를 고르는 법</span></h1>
         <p>신차 소식부터 중고차 시세까지, 광고 문구가 아니라 판단 기준을 정리합니다. 숫자는 공식 자료로 확인할 수 있을 때만 단정합니다.</p>
         <div class="stats" id="stats"></div>
+        <div class="hero-pill">제조사 공식 <span>사진 출처 원칙</span></div>
       </div>
       <div class="hero-stage" aria-hidden="true">
         <div class="hero-card" id="heroCard">
@@ -264,6 +360,7 @@ footer{margin-top:56px;border-top:1px solid var(--border);background:var(--surfa
           <div class="hero-float f2"><div class="ic3d" style="--h:160"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/><path d="M8.5 11h5M11 8.5v5"/></svg></div></div>
         </div>
       </div>
+      <div class="hero-latest" id="heroLatest"></div>
     </div>
   </div>
 
@@ -395,8 +492,7 @@ function renderStats(){
   const items = [
     [POSTS.length+"편","실전 가이드"],
     [CATEGORIES.length+"개","다루는 분야"],
-    ["약 "+avg+"분","글 한 편 평균"],
-    ["제조사 공식","사진 출처 원칙"]
+    ["약 "+avg+"분","글 한 편 평균"]
   ];
   $("#stats").innerHTML = items.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
 }
@@ -408,7 +504,11 @@ function renderFeatured(){
     <div style="margin-top:14px"><span class="cat-badge">${esc(feat.cat)}</span></div>
     <h3>${esc(feat.title)}</h3><p>${esc(feat.summary)}</p>${metaHTML(feat)}`;
   $("#featCard").onclick = () => openPost(feat.id);
-  $("#latestList").innerHTML = sorted.slice(1,4).map(p => `
+  $("#heroLatest").innerHTML = sorted.slice(1,3).map(p => `
+    <article class="hero-latest-card" onclick="openPost(${p.id})">${phHTML(p)}
+      <div class="hl-body"><span class="cat-badge">${esc(p.cat)}</span><h4>${esc(p.title)}</h4>${metaHTML(p)}</div>
+    </article>`).join("");
+  $("#latestList").innerHTML = sorted.slice(3,6).map(p => `
     <article class="latest-item" onclick="openPost(${p.id})">${phHTML(p)}
       <div><span class="cat-badge">${esc(p.cat)}</span><h4>${esc(p.title)}</h4>${metaHTML(p)}</div>
     </article>`).join("");
@@ -564,7 +664,7 @@ $("#themeToggle").onclick = () =>
 (function(){
   let saved = null;
   try{ saved = localStorage.getItem("drivenote-theme"); }catch(e){}
-  applyTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  applyTheme(saved || "dark");
 })();
 
 
