@@ -63,9 +63,9 @@ section{padding:38px 0 8px}.sec-head{display:flex;align-items:baseline;gap:12px;
 .ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;color:rgba(255,255,255,.92);font-size:34px}
 .ph .cap{position:absolute;left:10px;bottom:8px;z-index:2;font-size:11px;background:rgba(0,0,0,.52);color:#fff;padding:2px 8px;border-radius:6px}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .featured{display:grid;grid-template-columns:1.65fr 1fr;gap:22px}
-.feat-card,.latest-item,.card,.cat-card,.crew-card,.principle,.suggest{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
-.feat-card,.latest-item,.card,.cat-card,.crew-card{transition:border-color .5s ease}
-.feat-card:hover,.latest-item:hover,.card:hover,.cat-card:hover,.crew-card:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--border))}
+.feat-card,.latest-item,.card,.cat-card,.principle,.suggest{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
+.feat-card,.latest-item,.card,.cat-card{transition:border-color .5s ease}
+.feat-card:hover,.latest-item:hover,.card:hover,.cat-card:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--border))}
 .feat-card{padding:16px;cursor:pointer}.feat-card h3{font-size:23px;line-height:1.35;margin:14px 2px 8px}.feat-card p{color:var(--muted);font-size:14.5px;margin:0 2px}
 .latest{display:flex;flex-direction:column;gap:12px}.latest-item{display:flex;gap:14px;padding:12px;cursor:pointer;align-items:center}
 .latest-item .ph{width:112px;flex:none;aspect-ratio:16/10;font-size:20px;border-radius:10px}.latest-item h4{font-size:15px;line-height:1.4}
@@ -78,9 +78,6 @@ section{padding:38px 0 8px}.sec-head{display:flex;align-items:baseline;gap:12px;
 .ic3d{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);margin-bottom:14px}
 .ic3d svg{width:27px;height:27px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cat-card h3{font-size:17px;margin:8px 0 5px}.cat-card p{color:var(--muted);font-size:13.5px}.cat-card .cnt{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent)}
-.crew-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.crew-card{padding:20px;text-align:center;cursor:pointer}
-.avatar{width:68px;height:68px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:29px;color:#fff}
-.crew-card h3{font-size:16.5px}.crew-card .role{color:var(--accent);font-size:12.5px;font-weight:700;margin:2px 0 8px}.crew-card p{color:var(--muted);font-size:13px}
 .note{color:var(--muted);font-size:12.5px;margin-top:12px}.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .principle{padding:20px}.principle .num{color:var(--accent);font-weight:900;font-size:13px}.principle h3{font-size:16.5px;margin:6px 0}.principle p{color:var(--muted);font-size:13.5px}
 .suggest{padding:26px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid var(--border);border-radius:99px;padding:6px 14px;font-size:13px;background:var(--surface2)}
@@ -146,7 +143,7 @@ a.card.lux-card{display:flex;height:100%}
 .hero-latest-card.lux-card .card-link{font-size:13px}
 @media(max-width:620px){.card-body{padding:22px}.feat-card.lux-card .card-body{padding:24px 22px 26px}.feat-card.lux-card h3{font-size:24px}.latest-item.lux-card .ph{width:104px}.latest-item.lux-card .card-body{padding:16px 17px 16px 2px}.card-actions{gap:17px}.card-btn{padding:12px 20px}}
 @media(prefers-reduced-motion:reduce){.lux-card:hover,.lux-card:focus-visible{transform:none}.lux-card:hover .ph img,.lux-card:focus-visible .ph img{transform:none}}
-@media(max-width:980px){.hero-in{grid-template-columns:1fr;gap:36px;min-height:0;padding:58px 24px 48px}.hero-latest{display:grid;grid-template-columns:1fr 1fr}.featured{grid-template-columns:1fr}.grid,.cat-grid{grid-template-columns:repeat(2,1fr)}.crew-grid{grid-template-columns:repeat(2,1fr)}.about-btn{display:none}}
+@media(max-width:980px){.hero-in{grid-template-columns:1fr;gap:36px;min-height:0;padding:58px 24px 48px}.hero-latest{display:grid;grid-template-columns:1fr 1fr}.featured{grid-template-columns:1fr}.grid,.cat-grid{grid-template-columns:repeat(2,1fr)}.about-btn{display:none}}
 @media(max-width:620px){.wrap{padding:0 16px}.header-in{padding:12px 16px}.hero-in{padding:44px 18px 42px}.hero h1{font-size:36px}.stats{flex-wrap:wrap;gap:18px}.stat{padding:0 18px}.stat:first-child{padding-left:0}.hero-latest{grid-template-columns:1fr}.grid,.cat-grid,.principles{grid-template-columns:1fr}.modal{padding:22px}}
 /* 모바일 전용 (≤768px): 데스크톱 디자인 유지, 작은 화면만 재배치 */
 @media(max-width:768px){
@@ -220,10 +217,6 @@ a.card.lux-card{display:flex;height:100%}
   .sec-head{flex-wrap:wrap;gap:4px 10px}
   .sec-head h2{font-size:20px}
   .load-btn{min-height:48px;padding:12px 34px}
-  .crew-grid{gap:12px}
-  .crew-card{padding:18px 14px}
-  .avatar{width:56px;height:56px;font-size:24px}
-  .crew-card p{font-size:12.5px}
   .suggest{padding:20px 18px}
   .chip{min-height:38px;padding:8px 14px}
   .suggest input{flex:1 1 100%;min-width:0;font-size:16px;min-height:48px}
@@ -278,16 +271,17 @@ a.card.lux-card{display:flex;height:100%}
     </div>
   </section>
 
+<!-- 분야별 캐러셀 (모바일 전용) -->
+  <section id="catRailsSec" class="cat-rails-sec" aria-label="분야별 글">
+    <div id="catRails"></div>
+  </section>
+
   <!-- Editor's Pick -->
   <section id="pickSec">
     <div class="sec-head"><span class="en">Editor's Pick</span><h2>먼저 읽으면 좋은 글</h2></div>
     <div class="grid" id="pickGrid"></div>
   </section>
 
-  <!-- 분야별 캐러셀 (모바일 전용) -->
-  <section id="catRailsSec" class="cat-rails-sec" aria-label="분야별 글">
-    <div id="catRails"></div>
-  </section>
 
   <!-- 전체 글 -->
   <section id="postsSec">
@@ -302,12 +296,6 @@ a.card.lux-card{display:flex;height:100%}
     <div class="cat-grid" id="catGrid"></div>
   </section>
 
-  <!-- 안내 캐릭터 -->
-  <section>
-    <div class="sec-head"><span class="en">Guides</span><h2>분야마다 안내하는 얼굴이 있습니다</h2></div>
-    <div class="crew-grid" id="crewGrid"></div>
-    <p class="note">안내 캐릭터는 AI로 만든 가상 캐릭터입니다. 실존 인물이 아니며, 글은 드라이브노트 편집팀이 공식 자료를 확인해 씁니다.</p>
-  </section>
 
   <!-- 편집 원칙 -->
   <section>
@@ -436,9 +424,11 @@ function renderPicks(){
 }
 
 /* 분야별 캐러셀 (모바일 전용, CSS로 데스크톱에서 숨김) */
-const RAIL_CATS = ["수입차소식","국산차소식","신차구매 가이드","자동차정보","중고차정보"];
+const RAIL_CATS = CATEGORIES.map(c => c.name).filter(name => name !== "블로그소식");
 function renderCatRails(){
-  $("#catRails").innerHTML = RAIL_CATS.map(cat => {
+  const host = $("#catRails");
+  if(!host) return;
+  host.innerHTML = RAIL_CATS.map(cat => {
     const list = sorted.filter(p => p.cat === cat);
     if(!list.length) return "";
     return `<div class="cat-rail">
@@ -455,7 +445,7 @@ function renderCatRails(){
     const dots = [...rail.querySelectorAll(".rail-dots button")];
     const step = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
     const update = () => {
-      const i = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step())));
+      const st = step(); const i = st > 0 ? Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / st))) : 0;
       dots.forEach((d, j) => d.classList.toggle("active", j === i));
     };
     let ticking = false;
@@ -521,20 +511,6 @@ function renderCats(){
   }).join("");
 }
 
-/* 안내 캐릭터 (AI 가상 캐릭터) */
-const CREW = [
-  {name:"도윤", role:"수입차소식 안내", cat:"수입차소식", hue:210, desc:"수입 신차 출시와 가격·트림 변화를 정리해 안내합니다."},
-  {name:"서아", role:"국산차소식 안내", cat:"국산차소식", hue:350, desc:"현대·기아·제네시스 등 국산 신차 소식을 안내합니다."},
-  {name:"재민", role:"신차구매 가이드 안내", cat:"신차구매 가이드", hue:265, desc:"견적·할인·출고 기간, 사기 전에 확인할 기준을 안내합니다."},
-  {name:"유나", role:"중고차정보 안내", cat:"중고차정보", hue:160, desc:"시세·감가·허위매물, 중고차를 고르는 순서를 안내합니다."}
-];
-function renderCrew(){
-  $("#crewGrid").innerHTML = CREW.map(m => `
-    <article class="crew-card" onclick="setFilter('${m.cat}')">
-      <div class="avatar" style="background:linear-gradient(135deg,hsl(${m.hue},55%,45%),hsl(${(m.hue+45)%360},60%,30%))"><span>🧑</span></div>
-      <h3>${m.name}</h3><div class="role">${m.role}</div><p>${m.desc}</p>
-    </article>`).join("");
-}
 
 /* 글감 제안 */
 const TOPICS = ["하이브리드 vs 전기차 유지비","첫차 보험료 줄이는 법","겨울 타이어 교체 시기","중고차 성능점검표 읽는 법","신차 할인 조건 비교"];
@@ -646,7 +622,7 @@ $("#themeToggle").onclick = () =>
 
 
 renderNav(); renderStats(); renderFeatured(); renderPicks(); renderCatRails();
-renderPosts(); renderCats(); renderCrew(); renderSuggest();
+renderPosts(); renderCats(); renderSuggest();
 </script>
 </body>
 </html>
