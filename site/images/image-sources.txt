@@ -2,15 +2,15 @@
 수집일: 2026-12-16
 규칙: 제조사 공식 홈페이지/프레스 이미지만 사용, 기자 촬영 사진 금지, 번호판 블러 처리, 사진마다 출처 표기
 
-images/hyundai-santafe.jpg | 글 id 19 | 현대자동차 공식 | 원본: https://www.hyundai.com/content/dam/hyundai/kr/ko/images/brand/heritage/heritage-the-all-new-santafe-640x412.jpg | 번호판 블러 처리
+images/hyundai-santafe.jpg | 글 id 19 | 현대자동차 공식 | 원본: https://www.hyundai.com/content/dam/hyundai/kr/ko/images/brand/heritage/heritage-the-all-new-santafe-640x412.jpg | 번호판 픽셀화+블러 (단색 블록에서 재처리, 2026-12-16)
 images/genesis-gv90.jpg | 글 id 18 | 제네시스 공식 | 원본: https://www.genesis.com/content/dam/genesis-p2/ca/assets/models/gv90/gallery/genesis-gv90-gallery-profile01-small.jpg
 images/hyundai-avante.jpg | 글 id 17 | 현대자동차 공식 | 원본: https://www.hyundai.com/content/dam/hyundai/kr/ko/images/brand/heritage/heritage-the-new-avante-hybrid-640x412.jpg
 images/bmw-x5.jpg | 글 id 16 | BMW 공식 | 원본: https://mediapool.bmwgroup.com/cache/P9/202211/P90489757/P90489757-the-new-bmw-x5-xdrive50e-04-23-2250px.jpg | 번호판 블러 처리
 images/genesis-g80.jpg | 글 id 15 | 제네시스 공식 | 원본: https://www.genesis.com/content/dam/genesis/au/en/models/luxury-sedan-genesis/g80/g80-2024-launch/highlights/module/GENESIS-G80_Highlights_Design_1220x600_D.jpg
 images/hyundai-palisade.jpg | 글 id 14 | 현대자동차 공식 | 원본: https://www.hyundai.com:443/content/dam/hyundai/template_en/en/images/find-a-car/pip/palisade-lx2/palisade-lx2-highlights-og.jpg | 번호판 블러 처리
-images/kia-k5.jpg | 글 id 13 | 기아 공식 | 원본: https://cpo-cdn.kia.com/public/model/DLSD22ABP_K5.png
-images/benz-glb.jpg | 글 id 12 | 메르세데스-벤츠 공식 | 원본: https://media.oneweb.mercedes-benz.com/images/dynamic/europe/SK/248645/807/iris.png?q=COSY-EU-100-1713d0VXq5WFng9jfZobxEnlqHI5QqqrQCPPnU2GkpUxm7skt0uBMPXB2rTNrApncpK5uoXF4C3MJeHzNT2gO7j6wUbKVSZnyvqtFLYLRc9GGaxXviKH1JEUv8wOjBMiZbVZy4FIqeYg9QRXrPDkxe7eWm1losdhw2CUf%25ZpJGEyFKh0lY3H8B50scJttTiZbjPi4FINVLg9QD98PDkWUTeWq6NIi0nyTs6ftZI%259m7shkbEb4o4xn9WRY1njcV%2508NDz&BKGND=9&IMGT=P27&POV=BE030%2CPZM&cp=UYiGBM9Qfw0VG3jbnu1OMA&uni=m&width=1920&im=Trim%2Cfuzz%3D.5%2Cpadding%3D120
-images/hyundai-ioniq5.jpg | 글 id 11 | 현대자동차 공식 | 원본: https://www.hyundai.com/content/dam/hyundai/in/en/data/find-a-car/ioniq-5/360/midnight-black-pearl/pc/midnight-black-pearl_5.png | 번호판 블러 처리
+images/kia-k5.jpg | 글 id 13 | 기아 공식 | 원본: https://kwp1.kia.com/content/dam/kwp/kr/ko/vehicles/k5/24pe/content/k5_brand_sedan_lg.jpg | 번호판 픽셀화+블러 | 2026-12-16 교체 (컷아웃→배경 사진)
+images/benz-glb.jpg | 글 id 12 | 메르세데스-벤츠 공식 | 원본: media.oneweb.mercedes-benz.com iris 투명 컷아웃을 스튜디오 그라데이션 배경에 합성 (2026-12-16 교체, 검은 배경 합성 제거)
+images/hyundai-ioniq5.jpg | 글 id 11 | 현대자동차 공식 | 원본: https://www.hyundai.com/content/dam/hyundai/ww/en/images/newsroom/news-image/2024/02/0229-1/gallery/gallery-0304-1.jpg | 번호판 픽셀화+블러 | 2026-12-16 교체 (컷아웃→배경 사진)
 images/hyundai-tucson.jpg | 글 id 10 | 현대자동차 공식 | 원본: https://www.hyundai.com/content/dam/hyundai/id/id/images/local/new-tucson/highlights/new-tucson-d-1920X1080.jpg | 번호판 블러 처리
 images/kia-sorento.jpg | 글 id 9 | 기아 공식 | 원본: https://www.kia.com/content/dam/kwp/kr/ko/vehicles/sorento/24pe/sorento_feature_bg_pc.jpg | 번호판 블러 처리
 images/hyundai-casper.jpg | 글 id 8 | 현대자동차 공식 | 원본: https://casper.hyundai.com/wcontents/attach-1/2026/07/016/pc/pc-main-kv-pe-27my.jpg | 번호판 블러 처리
@@ -19,5 +19,5 @@ images/tesla-modely.jpg | 글 id 6 | 테슬라 공식 | 원본: https://digitala
 images/kia-carnival.jpg | 글 id 5 | 기아 공식 | 원본: https://www.kia.com/content/dam/kwp/kr/ko/vehicles/carnival/24pe/carnival_feature_bg_pc.jpg | 번호판 블러 처리
 images/hyundai-grandeur.jpg | 글 id 4 | 현대자동차 공식 | 원본: https://org3.hyundai.com/content/dam/hyundai/ww/en/images/find-a-car/pip/cars/azera-gn7-2023/highlights/gn7-azera-highlights-kv-pc.jpg | 번호판 블러 처리
 images/kia-ev6.jpg | 글 id 3 | 기아 공식 | 원본: https://www.kia.com/content/dam/kia2/in/en/our-vehicles/showroom/ev6/meet/sec3/Se7-b.jpg
-images/kia-morning.jpg | 글 id 2 | 기아 공식 | 원본: https://www.kia.com/content/dam/kwp/kr/ko/vehicles/represent/krja305/morning_jajh5aj3b_a_a2g.png
-images/genesis-gv80.jpg | 글 id 1 | 제네시스 공식 | 원본: https://p-www.genesis.com/content/dam/genesis-p2/kr/assets/models/gv80/24fl/spec-content-indicator/genesis-kr-gv80-facelift-spec-front-small.png
+images/kia-morning.jpg | 글 id 2 | 기아 공식 | 원본: https://www.kia.com/content/dam/kwp/kr/ko/vehicles/morning/my/morning_feature_pc_bg.jpg | 번호판 픽셀화+블러 | 2026-12-16 교체 (컷아웃→배경 사진)
+images/genesis-gv80.jpg | 글 id 1 | 제네시스 공식 | 원본: https://p-www.genesis.com/content/dam/genesis-p2/au/assets/genesis/the-brand/the-brand-overview/images/GV80-FL_03_front-quarter_r__1920x960.jpg | 2026-12-16 교체 (컷아웃→배경 사진)
