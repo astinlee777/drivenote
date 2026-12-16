@@ -99,6 +99,7 @@ footer{margin-top:56px;border-top:1px solid var(--border);background:var(--surfa
 a.card,a.feat-card,a.latest-item,a.hero-latest-card{display:block}
 a.latest-item{display:flex}
 .cat-rails-sec{display:none}
+.rail-dots{display:none}
 
 /* 프리미엄 글 카드: 사진 하단 페이드 + 검은 본문 영역 */
 .lux-card{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;background:#000;color:#fff;border:1px solid rgba(255,255,255,.09);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.28);transition:border-color .5s ease}
@@ -212,6 +213,21 @@ a.card.lux-card{display:flex;height:100%}
   .rail-dots button{width:22px;height:22px;display:grid;place-items:center;padding:0}
   .rail-dots button::before{content:"";width:7px;height:7px;border-radius:99px;background:var(--muted);opacity:.45;transition:width .25s ease,opacity .25s ease,background .25s ease}
   .rail-dots button.active::before{width:20px;background:var(--accent);opacity:1}
+  /* 윗부분 캐러셀 (모바일 전용): 히어로 최신·대표+최신·Editor's Pick도 분야별과 같은 가로 스와이프 */
+  #featuredSec,#pickSec{overflow:hidden}
+  .hero-in>*{min-width:0}
+  .hero-latest,.featured,#pickGrid{position:relative;display:flex;align-items:stretch;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+  .hero-latest::-webkit-scrollbar,.featured::-webkit-scrollbar,#pickGrid::-webkit-scrollbar{display:none}
+  .hero-latest{margin:0 -18px;padding:2px 18px 10px;scroll-padding-left:18px}
+  .featured,#pickGrid{margin:0 -16px;padding:2px 16px 10px;scroll-padding-left:16px}
+  .featured .latest{display:contents}
+  .hero-latest>* ,.featured>.feat-card,.featured .latest-item,#pickGrid>.card{flex:0 0 min(82vw,360px);max-width:min(82vw,360px);scroll-snap-align:start}
+  #pickGrid>.card{height:auto}
+  .hero-latest-card.lux-card .ph,.feat-card.lux-card .ph,.latest-item.lux-card .ph,#pickGrid .lux-card .ph{aspect-ratio:16/10}
+  .hero-latest-card.lux-card .card-body,.feat-card.lux-card .card-body,.latest-item.lux-card .card-body,#pickGrid .card-body{padding:20px 22px 24px}
+  .hero-latest-card.lux-card h3,.feat-card.lux-card h3,.latest-item.lux-card h3,#pickGrid .lux-card h3{font-size:20px}
+  .feat-card.lux-card .card-summary{font-size:14.5px;-webkit-line-clamp:2}
+  #heroLatestDots{margin-top:-18px}
   /* 나머지 섹션 모바일 점검 */
   section{padding:30px 0 6px}
   .sec-head{flex-wrap:wrap;gap:4px 10px}
@@ -257,7 +273,8 @@ a.card.lux-card{display:flex;height:100%}
         <div class="stats" id="stats"></div>
         <div class="hero-source">제조사 공식<span>사진 출처 원칙</span></div>
       </div>
-      <div class="hero-latest" id="heroLatest"></div>
+      <div class="hero-latest" id="heroLatest" role="region" aria-label="최신 글"></div>
+      <div class="rail-dots" id="heroLatestDots"></div>
     </div>
     <span class="hero-credit">사진: BMW 공식</span>
   </section>
@@ -265,10 +282,11 @@ a.card.lux-card{display:flex;height:100%}
   <main class="wrap">
   <!-- 대표 글 + 최신 글 -->
   <section id="featuredSec">
-    <div class="featured">
+    <div class="featured" role="region" aria-label="대표 글과 최신 글">
       <a class="feat-card lux-card" id="featCard" href="posts/"></a>
       <div class="latest" id="latestList"></div>
     </div>
+    <div class="rail-dots" id="featuredDots"></div>
   </section>
 
 <!-- 분야별 캐러셀 (모바일 전용) -->
@@ -279,7 +297,8 @@ a.card.lux-card{display:flex;height:100%}
   <!-- Editor's Pick -->
   <section id="pickSec">
     <div class="sec-head"><span class="en">Editor's Pick</span><h2>먼저 읽으면 좋은 글</h2></div>
-    <div class="grid" id="pickGrid"></div>
+    <div class="grid" id="pickGrid" role="region" aria-label="Editor's Pick 글 목록"></div>
+    <div class="rail-dots" id="pickDots"></div>
   </section>
 
 
@@ -423,6 +442,39 @@ function renderPicks(){
   $("#pickGrid").innerHTML = sorted.filter(p=>p.pick).slice(0,3).map(cardHTML).join("");
 }
 
+/* 캐러셀 공통: 점 인디케이터 생성·스크롤 위치 동기화 (모바일에서만 보임) */
+function initRail(track, cards, dotsHost, label, pad){
+  if(!track || !dotsHost || !cards.length) return;
+  pad = pad || 16;
+  dotsHost.innerHTML = cards.map((p,i) =>
+    `<button type="button" aria-label="${esc(label)} ${i+1}번째 글 보기"></button>`).join("");
+  const dots = [...dotsHost.querySelectorAll("button")];
+  const step = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+  const update = () => {
+    const st = step();
+    const i = st > 0 ? Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / st))) : 0;
+    dots.forEach((d, j) => d.classList.toggle("active", j === i));
+  };
+  let ticking = false;
+  track.addEventListener("scroll", () => {
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  }, {passive:true});
+  window.addEventListener("resize", update, {passive:true});
+  dots.forEach((d, i) => d.onclick = () => track.scrollTo({
+    left: cards[i].offsetLeft - pad,
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+  }));
+  update();
+}
+
+/* 윗부분 캐러셀 (모바일 전용): 히어로 최신, 대표+최신(대표가 첫 카드), Editor's Pick */
+function initTopRails(){
+  initRail($("#heroLatest"), [...$("#heroLatest").children], $("#heroLatestDots"), "최신 글", 18);
+  initRail($(".featured"), [$("#featCard"), ...$("#latestList").children], $("#featuredDots"), "대표 글과 최신 글", 16);
+  initRail($("#pickGrid"), [...$("#pickGrid").children], $("#pickDots"), "Editor's Pick", 16);
+}
+
 /* 분야별 캐러셀 (모바일 전용, CSS로 데스크톱에서 숨김) */
 const RAIL_CATS = CATEGORIES.map(c => c.name).filter(name => name !== "블로그소식");
 function renderCatRails(){
@@ -431,33 +483,16 @@ function renderCatRails(){
   host.innerHTML = RAIL_CATS.map(cat => {
     const list = sorted.filter(p => p.cat === cat);
     if(!list.length) return "";
-    return `<div class="cat-rail">
+    return `<div class="cat-rail" data-cat="${esc(cat)}">
       <div class="cat-rail-head"><span class="en">Category</span><h2>${esc(cat)}</h2>
         <button class="rail-more" onclick="setFilter('${cat}')">${list.length}편 전체보기 →</button></div>
       <div class="cat-track" role="region" aria-label="${esc(cat)} 글 목록">${list.map(cardHTML).join("")}</div>
-      <div class="rail-dots">${list.map((p,i) =>
-        `<button type="button" aria-label="${esc(cat)} ${i+1}번째 글 보기"></button>`).join("")}</div>
+      <div class="rail-dots"></div>
     </div>`;
   }).join("");
   document.querySelectorAll(".cat-rail").forEach(rail => {
     const track = rail.querySelector(".cat-track");
-    const cards = [...track.children];
-    const dots = [...rail.querySelectorAll(".rail-dots button")];
-    const step = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
-    const update = () => {
-      const st = step(); const i = st > 0 ? Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / st))) : 0;
-      dots.forEach((d, j) => d.classList.toggle("active", j === i));
-    };
-    let ticking = false;
-    track.addEventListener("scroll", () => {
-      if(ticking) return; ticking = true;
-      requestAnimationFrame(() => { update(); ticking = false; });
-    }, {passive:true});
-    dots.forEach((d, i) => d.onclick = () => track.scrollTo({
-      left: cards[i].offsetLeft - 16,
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-    }));
-    update();
+    initRail(track, [...track.children], rail.querySelector(".rail-dots"), rail.dataset.cat, 16);
   });
 }
 
@@ -621,7 +656,7 @@ $("#themeToggle").onclick = () =>
 
 
 
-renderNav(); renderStats(); renderFeatured(); renderPicks(); renderCatRails();
+renderNav(); renderStats(); renderFeatured(); renderPicks(); initTopRails(); renderCatRails();
 renderPosts(); renderCats(); renderSuggest();
 </script>
 </body>
