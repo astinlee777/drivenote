@@ -2,8 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://car.grepmoney.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/22/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/21/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/20/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/posts/19/</loc>
