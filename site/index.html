@@ -74,7 +74,7 @@ section{padding:38px 0 8px}.sec-head{display:flex;align-items:baseline;gap:12px;
 .card h3{font-size:17px;line-height:1.42;margin:12px 2px 7px}.card p{color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 2px}.card .meta{margin:10px 2px 2px}
 .load-wrap{text-align:center;padding:26px 0 4px}.load-btn{border:1px solid var(--border);background:var(--surface);padding:11px 30px;border-radius:99px;font-weight:700;transition:transform .2s,box-shadow .2s}.load-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 0}
-.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cat-card{padding:20px;text-align:left;cursor:pointer}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cat-card{padding:0 0 20px;text-align:left;cursor:pointer;overflow:hidden}.cat-card img{width:100%;height:180px;object-fit:cover;display:block}.cat-card .cat-body{padding:16px 20px 0}
 .ic3d{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);margin-bottom:14px}
 .ic3d svg{width:27px;height:27px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cat-card h3{font-size:17px;margin:8px 0 5px}.cat-card p{color:var(--muted);font-size:13.5px}.cat-card .cnt{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent)}
@@ -540,9 +540,10 @@ function catIconHTML(name){
 function renderCats(){
   $("#catGrid").innerHTML = CATEGORIES.map(c => {
     const n = POSTS.filter(p=>p.cat===c.name).length;
+    const imgs={"수입차소식":"import","국산차소식":"domestic","신차구매 가이드":"guide","자동차정보":"info","중고차정보":"used","블로그소식":"blog"};
     return `<button class="cat-card" onclick="setFilter('${c.name}')">
-      ${catIconHTML(c.name)}<h3>${c.name}</h3><p>${c.desc}</p>
-      <div class="cnt">글 ${n}편 보기 →</div></button>`;
+      <img src="images/cats/${imgs[c.name]}.jpg" alt="${c.name} 자동차 일러스트" loading="lazy"><div class="cat-body">${catIconHTML(c.name)}<h3>${c.name}</h3><p>${c.desc}</p>
+      <div class="cnt">글 ${n}편 보기 →</div></div></button>`;
   }).join("");
 }
 
