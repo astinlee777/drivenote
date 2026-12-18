@@ -307,7 +307,28 @@ a.card.lux-card{display:flex;height:100%}
   </section>
 
 
-  <section id="infographic"><div class="sec-head"><span class="en">Ranking</span><h2>이번 달 인기 차종 · 주요 기록</h2></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px"><div style="background:#101820;border:1px solid #223;border-radius:18px;padding:18px"><b>01 랭킹 리스트</b><div id="rankBars"></div></div><div style="background:#101820;border:1px solid #223;border-radius:18px;padding:18px"><b>02 주요 기록</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><a href="posts/26/" style="background:#16202c;border-radius:12px;padding:14px;color:#fff;text-decoration:none">가장 강한 차<br><b style="font-size:22px">1,034PS</b></a><a href="posts/27/" style="background:#16202c;border-radius:12px;padding:14px;color:#fff;text-decoration:none">연비<br><b style="font-size:22px">21.1 km/L</b></a><a href="posts/29/" style="background:#16202c;border-radius:12px;padding:14px;color:#fff;text-decoration:none">제로백<br><b style="font-size:22px">2.2초</b></a><a href="posts/28/" style="background:#16202c;border-radius:12px;padding:14px;color:#fff;text-decoration:none">가성비<br><b style="font-size:22px">TOP3</b></a></div></div></div></section><script>document.getElementById("rankBars").innerHTML=[["모델 Y",11866],["투싼",8857],["아반떼",8396],["스포티지",7464]].map((r,i)=>`<div style="display:flex;align-items:center;gap:10px;margin:12px 0"><span style="min-width:86px">${i+1}위 ${r[0]}</span><div style="flex:1;height:22px;background:#1c2530;border-radius:6px;overflow:hidden"><div style="height:100%;width:${r[1]/11866*100}%;background:linear-gradient(90deg,#1677ff,#6ecbff)"></div></div><span>${r[1].toLocaleString()}대</span></div>`).join("")</script><!-- 전체 글 -->
+  <section id="infographic"><div class="sec-head"><span class="en">Ranking</span><h2>이번 달 인기 차종 · 주요 기록</h2></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px">
+<div style="background:linear-gradient(160deg,#0d1622,#0a0f16);border:1px solid #1e3448;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)">
+<div style="display:flex;gap:10px;align-items:center;margin-bottom:18px"><span style="background:#1677ff;border-radius:8px;padding:4px 10px;font-weight:800">01</span><b style="font-size:18px">랭킹 리스트형</b></div>
+<div id="rankBars"></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px">
+<a href="posts/26/" style="border:1px solid #1e4a6b;border-radius:12px;padding:10px;color:#fff;text-decoration:none;font-size:12px">⚡ 가장 강한 차<br><b style="font-size:17px">1,034PS</b></a>
+<a href="posts/27/" style="border:1px solid #1e4a6b;border-radius:12px;padding:10px;color:#fff;text-decoration:none;font-size:12px">⛽ 연비<br><b style="font-size:17px">21.1 km/L</b></a>
+<a href="posts/29/" style="border:1px solid #1e4a6b;border-radius:12px;padding:10px;color:#fff;text-decoration:none;font-size:12px">⏱ 제로백<br><b style="font-size:17px">2.2초</b></a></div></div>
+<div style="background:linear-gradient(160deg,#0d1622,#0a0f16);border:1px solid #1e3448;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)">
+<div style="display:flex;gap:10px;align-items:center;margin-bottom:18px"><span style="background:#1677ff;border-radius:8px;padding:4px 10px;font-weight:800">02</span><b style="font-size:18px">카드 뉴스형</b></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" id="rankCards"></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px">
+<a href="posts/26/" style="border:1px solid #1677ff;border-radius:12px;padding:10px;color:#fff;text-decoration:none;font-size:12px">⚡ 가장 강한 차<br><b style="font-size:17px">1,034PS</b></a>
+<a href="posts/27/" style="border:1px solid #1e7a5a;border-radius:12px;padding:10px;color:#fff;text-decoration:none;font-size:12px">🌱 연비<br><b style="font-size:17px">21.1 km/L</b></a>
+<a href="posts/29/" style="border:1px solid #1e4a6b;border-radius:12px;padding:10px;color:#fff;text-decoration:none;font-size:12px">⏱ 제로백<br><b style="font-size:17px">2.2초</b></a></div></div>
+</div></section>
+<script>
+const RANK=[["모델 Y",11866,"images/tesla-modely.jpg","🥇"],["투싼",8857,"images/hyundai-tucson.jpg","🥈"],["아반떼",8396,"images/hyundai-avante.jpg","🥉"],["스포티지",7464,"images/kia-sorento.jpg","4위"]];
+document.getElementById("rankBars").innerHTML=RANK.map((r,i)=>`<div style="display:flex;align-items:center;gap:12px;margin:14px 0"><span style="min-width:92px;font-weight:700">${r[3]} ${r[0]}</span><div style="flex:1;height:30px;background:#162636;border-radius:6px;overflow:hidden;position:relative"><div style="height:100%;width:${r[1]/11866*100}%;background:linear-gradient(90deg,#0b5cff,#35b6ff);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-weight:800;font-size:13px">${r[1].toLocaleString()}대</div></div><img src="${r[2]}" alt="${r[0]}" style="width:64px;height:36px;object-fit:cover;border-radius:8px"></div>`).join("");
+document.getElementById("rankCards").innerHTML=RANK.map((r,i)=>`<div style="background:#111c28;border:1px solid #22384c;border-radius:14px;padding:14px"><span style="background:#1677ff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:800">${i+1}위</span> <b>${r[0]}</b><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b style="font-size:20px">${r[1].toLocaleString()}대</b><img src="${r[2]}" alt="${r[0]}" style="width:88px;height:50px;object-fit:cover;border-radius:8px"></div></div>`).join("");
+</script><!-- 전체 글 -->
   <section id="postsSec">
     <div class="sec-head"><span class="en">Articles</span><h2 id="postsTitle">이번 달 인기 차종</h2><span class="more" id="postsCount"></span></div>
     <div class="grid" id="postGrid"></div>
