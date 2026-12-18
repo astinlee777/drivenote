@@ -309,7 +309,7 @@ a.card.lux-card{display:flex;height:100%}
 
   <!-- 전체 글 -->
   <section id="postsSec">
-    <div class="sec-head"><span class="en">Articles</span><h2 id="postsTitle">전체 글</h2><span class="more" id="postsCount"></span></div>
+    <div class="sec-head"><span class="en">Articles</span><h2 id="postsTitle">이번 달 인기 차종</h2><span class="more" id="postsCount"></span></div>
     <div class="grid" id="postGrid"></div>
     <div class="load-wrap"><button class="load-btn" id="loadMore">더 보기</button></div>
   </section>
@@ -505,13 +505,13 @@ function renderCatRails(){
 
 /* 글 목록 (필터+검색) */
 function filtered(){
-  return sorted.filter(p =>
+  return [...sorted].sort((a,b)=>popScore(a)-popScore(b)||b.date.localeCompare(a.date)).filter(p =>
     (filter==="전체" || p.cat===filter) &&
     (!query || (p.title+p.summary+p.cat+p.body.join(" ").replace(/\[사진:[^\]]+\]|==/g,"")).toLowerCase().includes(query)));
 }
 function renderPosts(){
   const list = filtered();
-  $("#postsTitle").textContent = query ? `검색 결과` : (filter==="전체" ? "전체 글" : filter);
+  $("#postsTitle").textContent = query ? `검색 결과` : (filter==="전체" ? "이번 달 인기 차종" : filter);
   $("#postsCount").textContent = list.length + "편";
   $("#postGrid").innerHTML = list.length
     ? list.slice(0,shown).map(cardHTML).join("")
