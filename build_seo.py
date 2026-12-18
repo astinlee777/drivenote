@@ -9,6 +9,14 @@ from email.utils import format_datetime
 SITE = pathlib.Path.home() / "workspace/drivenote/site"
 BASE = "https://car.grepmoney.com"
 esc = lambda s: html.escape(str(s), quote=True)
+TODAY = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
+CATS = [("수입차소식","imported","수입 신차 출시·가격·트림 변화를 정리합니다."),
+("국산차소식","domestic","현대·기아·제네시스 등 국산 신차 소식을 전합니다."),
+("신차구매 가이드","buying-guide","견적·할인·출고 기간, 사기 전에 확인할 기준."),
+("자동차정보","car-info","유지비·세금·보험·소모품, 차를 타는 데 필요한 기본기."),
+("중고차정보","used-car","시세·감가·허위매물, 중고차를 고르는 순서."),
+("블로그소식","blog-news","드라이브노트 운영 소식과 공지.")]
+CAT_SLUG = {n:slug for n,slug,_ in CATS}
 
 js = ("const fs=require('fs');const src=fs.readFileSync(process.argv[1],'utf8');"
       "eval(src+';console.log(JSON.stringify(POSTS))')")
@@ -37,6 +45,9 @@ figure img{width:100%;border-radius:16px;display:block;border:1px solid var(--bo
 figcaption{font-size:12.5px;color:var(--muted);text-align:right;margin-top:7px}
 .body p{font-size:16.5px;margin:16px 0}
 .body h2{font-size:21px;line-height:1.4;font-weight:850;letter-spacing:-.01em;margin:36px 0 12px;padding-left:13px;border-left:4px solid var(--accent)}
+.body h3{font-size:17px;margin:24px 0 6px;font-weight:800}
+.list a{display:block;padding:14px 4px;border-bottom:1px solid var(--border)}
+.list span{color:var(--muted);font-size:12.5px}
 .body mark{background:rgba(253,224,71,.88);color:#111827;padding:1px 4px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .body figure{margin:28px 0}
 .related{margin-top:44px;border-top:1px solid var(--border);padding-top:22px}
@@ -54,6 +65,28 @@ footer a{font-weight:800;color:var(--text)}
 def highlight(text):
     """==문장== 마커를 형광펜 <mark>로 변환 (이스케이프 후 적용)."""
     return re.sub(r"==(.+?)==", r"<mark>\1</mark>", esc(text), flags=re.S)
+
+def parse_faq(text):
+    """'Q. 질문? A. 답 Q2. ...' 형태를 (질문,답) 목록으로. 실패 시 []."""
+    parts = re.split(r"(?:^|\s)Q\d*\.\s*", text.strip())
+    out=[]
+    for part in parts[1:]:
+        m=re.split(r"\s*A\.\s*",part,maxsplit=1)
+        if len(m)==1 and "?" in part:  # 'Q. 질문? 답' (A. 없음)
+            q,_,a=part.partition("?"); m=[q+"?",a]
+        if len(m)==2 and m[0].strip() and m[1].strip():
+            out.append((m[0].strip(),m[1].strip()))
+    return out
+
+def extract_faqs(body):
+    faqs=[]
+    for t in body:
+        txt=t[1:].strip() if t.startswith("■") else t.strip()
+        if "자주 묻는 질문" in txt.split("\n")[0] and "\n" in txt:
+            faqs+=parse_faq(txt.split("\n",1)[1])
+        elif txt.startswith("Q. ") or re.match(r"Q\d+\.",txt):
+            faqs+=parse_faq(txt)
+    return faqs
 
 def render_body(body):
     """본문 문법: '■ 소제목\\n본문' 또는 '■ 소제목 — 본문' = h2,
@@ -77,8 +110,19 @@ def render_body(body):
                 head, text = rest, ""
             out.append(f"<h2>{esc(head.strip())}</h2>")
             if text.strip():
-                out.append(f"<p>{highlight(text.strip())}</p>")
+                faqs=parse_faq(text) if "자주 묻는 질문" in head else []
+                if faqs:
+                    for q,a in faqs:
+                        out.append(f"<h3>{esc(q)}</h3><p>{highlight(a)}</p>")
+                else:
+                    out.append(f"<p>{highlight(text.strip())}</p>")
             continue
+        if t.strip().startswith("Q. ") or re.match(r"Q\d+\.",t.strip()):
+            faqs=parse_faq(t)
+            if faqs:
+                for q,a in faqs:
+                    out.append(f"<h3>{esc(q)}</h3><p>{highlight(a)}</p>")
+                continue
         out.append(f"<p>{highlight(t)}</p>")
     return "".join(out)
 
@@ -94,9 +138,9 @@ for p in posts:
     img_abs = f"{BASE}/{p['img']}" if p.get("img") else ""
     alt = f"{p['title']} 관련 자동차 사진"
     ld = {
-        "@context": "https://schema.org", "@type": "Article",
+        "@type": "BlogPosting",
         "headline": p["title"], "description": p["summary"],
-        "datePublished": p["date"], "dateModified": p["date"],
+        "datePublished": p["date"], "dateModified": max(p["date"], TODAY),
         "author": {"@type": "Organization", "name": "드라이브노트 편집팀"},
         "publisher": {"@type": "Organization", "name": "DRIVENOTE",
                       "url": BASE + "/"},
@@ -106,7 +150,16 @@ for p in posts:
     all_imgs = ([img_abs] if img_abs else []) + [f"{BASE}/{s}" for s in body_images(p["body"])]
     if all_imgs:
         ld["image"] = all_imgs
-    ld_json = json.dumps(ld, ensure_ascii=False)
+    graph=[ld,
+      {"@type":"BreadcrumbList","itemListElement":[
+        {"@type":"ListItem","position":1,"name":"홈","item":BASE+"/"},
+        {"@type":"ListItem","position":2,"name":p["cat"],"item":f"{BASE}/category/{CAT_SLUG.get(p['cat'],'')}/"},
+        {"@type":"ListItem","position":3,"name":p["title"],"item":url}]}]
+    faqs=extract_faqs(p["body"])
+    if faqs:
+        graph.append({"@type":"FAQPage","mainEntity":[
+          {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r"==(.+?)==",r"\1",a)}} for q,a in faqs]})
+    ld_json = json.dumps({"@context":"https://schema.org","@graph":graph}, ensure_ascii=False)
     figure = ""
     if p.get("img"):
         figure = (f'<figure><img src="../../{esc(p["img"])}" alt="{esc(alt)}">'
@@ -132,6 +185,7 @@ for p in posts:
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{img_abs}">
 <meta property="article:published_time" content="{p['date']}">
+<meta property="article:modified_time" content="{max(p['date'],TODAY)}">
 <meta property="article:section" content="{esc(p['cat'])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(p['title'])}">
@@ -147,9 +201,9 @@ for p in posts:
 </div></header>
 <main>
 <article>
-<span class="cat-badge">{esc(p['cat'])}</span>
+<a class="cat-badge" href="../../category/{CAT_SLUG.get(p['cat'],'')}/">{esc(p['cat'])}</a>
 <h1>{esc(p['title'])}</h1>
-<div class="meta">드라이브노트 편집팀 · <time datetime="{p['date']}">{p['date']}</time> · {p['read']}분 읽기</div>
+<div class="meta">드라이브노트 편집팀 · 발행 <time datetime="{p['date']}">{p['date']}</time> · 수정 <time datetime="{max(p['date'],TODAY)}">{max(p['date'],TODAY)}</time> · {p['read']}분 읽기</div>
 <p class="summary">{esc(p['summary'])}</p>
 {figure}
 <div class="body">{body}</div>
@@ -160,7 +214,7 @@ for p in posts:
 <footer><div class="footer-in">
 <a href="../../">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
 사진은 제조사 공식 이미지만 사용하며, 기자 촬영 사진은 사용하지 않습니다. 번호판이 보이는 사진은 가리고 모든 사진에 출처를 표기합니다.<br>
-© 2026 DRIVENOTE · car.grepmoney.com
+© 2026 DRIVENOTE · car.grepmoney.com · <a href="../../about/">소개</a> · <a href="../../contact/">문의</a> · <a href="../../privacy/">개인정보처리방침</a>
 </div></footer>
 </body>
 </html>
@@ -169,9 +223,87 @@ for p in posts:
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(page, encoding="utf-8")
 
+
+# ---- 정적 페이지: 글 목록/카테고리/소개/문의/개인정보 ----
+def static_page(path, title, desc, body_html, depth=1):
+    url=f"{BASE}/{path}"
+    rel="../"*depth
+    page=f"""<!DOCTYPE html>
+<html lang="ko" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(title)} | DRIVENOTE</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<link rel="icon" type="image/svg+xml" href="{rel}favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="DRIVENOTE RSS" href="{rel}rss.xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DRIVENOTE">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/images/bmw-x5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebPage","name":title,"description":desc,"url":url,"inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"DRIVENOTE","url":BASE+"/"}},ensure_ascii=False)}</script>
+<style>{CSS}</style></head><body>
+<header><div class="header-in"><a class="logo" href="{rel}">DRIVENOTE<span class="badge">블로그</span></a>
+<a class="home-link" href="{rel}">홈으로</a></div></header>
+<main>{body_html}
+<a class="back" href="{rel}">← DRIVENOTE 홈으로 돌아가기</a></main>
+<footer><div class="footer-in"><a href="{rel}">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
+© 2026 DRIVENOTE · car.grepmoney.com · <a href="{rel}about/">소개</a> · <a href="{rel}contact/">문의</a> · <a href="{rel}privacy/">개인정보처리방침</a>
+</div></footer></body></html>
+"""
+    d=SITE/path; d.mkdir(parents=True,exist_ok=True)
+    (d/"index.html").write_text(page,encoding="utf-8")
+    return url
+
+def post_list(items, rel):
+    return '<div class="list">'+"".join(
+      f'<a href="{rel}posts/{p["id"]}/">{esc(p["title"])}<br><span>{esc(p["cat"])} · {p["date"]} · {esc(p["summary"])}</span></a>'
+      for p in items)+"</div>"
+
+extra_urls=[]
+extra_urls.append((static_page("posts/","전체 글 목록","드라이브노트 전체 글 목록",
+  f"<h1>전체 글 목록</h1><p class=\"summary\">최신순 {len(posts)}편</p>"+post_list(posts,"../")),TODAY,"0.9"))
+for name,slug,desc in CATS:
+    items=[p for p in posts if p["cat"]==name]
+    extra_urls.append((static_page(f"category/{slug}/",name,desc,
+      f'<h1>{esc(name)}</h1><p class="summary">{esc(desc)}</p>'+post_list(items,"../../"),depth=2),TODAY,"0.8"))
+extra_urls.append((static_page("about/","블로그 소개","드라이브노트 소개와 운영 원칙, 사진 출처 규칙",
+  """<h1>블로그 소개</h1><div class="body">
+  <p>드라이브노트는 수입차·국산차 신차 소식부터 신차 구매 가이드, 자동차정보, 중고차 시세와 감가까지, 차를 고르는 순간에 필요한 판단 기준을 정리하는 블로그입니다.</p>
+  <h2>운영 원칙</h2><p>가격·제원·출시 일정은 제조사 공식 발표와 공공기관 안내를 기준으로 쓰고 확인 시점을 함께 적습니다. 시세·할인처럼 시점마다 달라지는 숫자는 단정하지 않고 판단 기준과 확인 순서를 알려드립니다. 특정 제조사나 업체를 편들지 않고 차급·방식·조건으로 비교합니다.</p>
+  <h2>사진 출처 규칙</h2><p>사진은 제조사 공식 이미지만 사용하고 기자가 촬영한 사진은 사용하지 않습니다. 번호판이 보이는 사진은 가리고 모든 사진에 출처를 표기합니다.</p>
+  <p>안내 캐릭터는 AI로 만든 가상 캐릭터이며 실존 인물이 아닙니다.</p></div>"""),TODAY,"0.6"))
+extra_urls.append((static_page("contact/","문의","드라이브노트 정정 요청·출처 문의·글감 제안 안내",
+  """<h1>문의</h1><div class="body">
+  <p>정정 요청, 출처 문의, 글감 제안은 홈의 글감 제안에서 제안 문구를 복사해 남겨 주세요. 확인이 필요한 내용은 공식 자료를 다시 확인한 뒤 반영합니다.</p>
+  <p>별도 문의 접수 채널은 준비 중입니다. 준비되는 대로 이 페이지에 안내하겠습니다.</p></div>"""),TODAY,"0.6"))
+extra_urls.append((static_page("privacy/","개인정보처리방침","드라이브노트 개인정보처리방침",
+  """<h1>개인정보처리방침</h1><div class="body">
+  <p>드라이브노트(car.grepmoney.com)는 방문자의 개인정보를 직접 수집하지 않습니다. 회원 가입, 댓글 계정, 문의 폼을 통한 개인정보 수집이 없습니다.</p>
+  <h2>쿠키와 광고</h2><p>이 사이트는 다크 모드 설정 같은 화면 표시 설정을 방문자 브라우저에 저장할 수 있습니다. 향후 Google AdSense 등 제3자 광고가 도입되면 광고 사업자가 쿠키를 사용해 맞춤형 광고를 제공할 수 있습니다. 쿠키 사용 여부는 브라우저 설정에서 변경할 수 있습니다.</p>
+  <h2>외부 링크</h2><p>글에 포함된 외부 사이트 링크의 개인정보 처리는 해당 사이트의 방침을 따릅니다.</p>
+  <p>이 방침은 2026년 12월 16일부터 적용되며, 내용이 바뀌면 이 페이지에 공지합니다.</p></div>"""),TODAY,"0.6"))
+
+# llms.txt
+llms=["# DRIVENOTE","","> 좋은 차보다, 나에게 맞는 차를 고르는 법. 수입차·국산차 신차 소식, 신차 구매 가이드, 자동차정보, 중고차 정보를 판단 기준 중심으로 정리하는 한국어 자동차 블로그.","",
+"사진은 제조사 공식 이미지만 사용하고 출처를 표기합니다. 가격·시세 등 변하는 숫자는 글의 기준일 현재 참고 자료입니다.","",
+"## 카테고리",""]+[f"- [{n}]({BASE}/category/{s}/): {d}" for n,s,d in CATS]+["","## 전체 글",""]+[
+ f"- [{p['title']}]({BASE}/posts/{p['id']}/): {p['summary']}" for p in posts]+["","## 안내","",
+ f"- [소개]({BASE}/about/)",f"- [문의]({BASE}/contact/)",f"- [개인정보처리방침]({BASE}/privacy/)",f"- [RSS]({BASE}/rss.xml)",""]
+(SITE/"llms.txt").write_text("\n".join(llms),encoding="utf-8")
+
+# _headers (Cloudflare Pages)
+(SITE/"_headers").write_text("""/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+""",encoding="utf-8")
+
 # sitemap: 홈 + 글 전부
-urls = [(BASE + "/", max(p["date"] for p in posts), "1.0")] + [
-    (f"{BASE}/posts/{p['id']}/", p["date"], "0.8") for p in posts]
+urls = [(BASE + "/", TODAY, "1.0")] + extra_urls + [
+    (f"{BASE}/posts/{p['id']}/", max(p["date"],TODAY), "0.8") for p in posts]
 sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
            + "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n"
@@ -336,9 +468,50 @@ if "a.card,a.feat-card" not in idx:
         "a.latest-item{display:flex}\n"
         "@media(max-width:980px)")
 
+
+# og:site_name + WebSite/Organization JSON-LD
+if 'og:site_name' not in idx:
+    idx = idx.replace('<meta property="og:type" content="website">',
+        '<meta property="og:type" content="website">\n<meta property="og:site_name" content="DRIVENOTE">')
+home_ld = json.dumps({"@context":"https://schema.org","@graph":[
+  {"@type":"WebSite","name":"DRIVENOTE","url":BASE+"/","inLanguage":"ko",
+   "description":"수입차·국산차 신차 소식부터 신차 구매 가이드, 자동차정보, 중고차 시세와 감가까지. 드라이브노트가 판단 기준을 정리합니다.",
+   "publisher":{"@id":BASE+"/#org"}},
+  {"@type":"Organization","@id":BASE+"/#org","name":"DRIVENOTE","alternateName":"드라이브노트",
+   "url":BASE+"/","logo":BASE+"/favicon.svg"}]}, ensure_ascii=False)
+idx = re.sub(r'<script type="application/ld\+json">.*?</script>',
+             '<script type="application/ld+json">'+home_ld+'</script>', idx, count=1, flags=re.S)
+# 메뉴/푸터 실제 주소 링크
+idx = idx.replace('<button class="about-btn" onclick="openPage(\'about\')">블로그 소개</button>',
+                  '<a class="about-btn" href="about/">블로그 소개</a>')
+idx = idx.replace('<button onclick="openPage(\'about\')">블로그 소개</button>','<a href="about/">블로그 소개</a>')
+idx = idx.replace('<button onclick="openPage(\'contact\')">문의</button>','<a href="contact/">문의</a>')
+idx = idx.replace('<button onclick="openPage(\'privacy\')">개인정보처리방침</button>','<a href="privacy/">개인정보처리방침</a>')
+slug_js = json.dumps(CAT_SLUG, ensure_ascii=False)
+idx = idx.replace("""  $("#footerCats").innerHTML = CATEGORIES.map(c =>
+    `<button onclick="setFilter('${c.name}')">${c.name}</button>`).join("");""",
+  """  $("#footerCats").innerHTML = CATEGORIES.map(c =>
+    `<a href="category/${CAT_SLUG[c.name]}/">${c.name}</a>`).join("");""")
+idx = idx.replace("""  $("#nav").innerHTML = cats.map(c =>
+    `<button class="${c===filter?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join("");""",
+  """  const CAT_SLUG = """+slug_js+""";
+  $("#nav").innerHTML = cats.map(c => c==="전체"
+    ? `<a class="${c===filter?'active':''}" href="posts/">${c}</a>`
+    : `<a class="${c===filter?'active':''}" href="category/${CAT_SLUG[c]}/">${c}</a>`).join("");""")
+idx = idx.replace('return `<button class="cat-card" onclick="setFilter(\'${c.name}\')">',
+                  'return `<a class="cat-card" href="category/${CAT_SLUG[c.name]}/">')
+idx = idx.replace('<div class="cnt">글 ${n}편 보기 →</div></div></button>`;',
+                  '<div class="cnt">글 ${n}편 보기 →</div></div></a>`;')
+# renderCats에서 CAT_SLUG 참조 가능하게 전역 정의 (renderNav 안 const와 별개)
+if not re.search(r'const CAT_SLUG = \{[^}]*\};\nfunction renderCats', idx):
+    idx = idx.replace('function renderCats(){',
+      'const CAT_SLUG = '+slug_js+';\nfunction renderCats(){')
+
 # noscript 정적 링크 목록 (JS 없이도 크롤러/방문자가 글 주소에 도달)
 noscript = ("<!-- seo-noscript:start -->\n<noscript><nav aria-label=\"전체 글 목록\">"
             + "".join(f'<a href="posts/{p["id"]}/">{esc(p["title"])}</a> · ' for p in posts)
+            + "".join(f'<a href="category/{s}/">{n}</a> · ' for n,s,_ in CATS)
+            + '<a href="about/">소개</a> · <a href="contact/">문의</a> · <a href="privacy/">개인정보처리방침</a>'
             + "</nav></noscript>\n<!-- seo-noscript:end -->")
 if "seo-noscript:start" in idx:
     idx = re.sub(r"<!-- seo-noscript:start -->.*?<!-- seo-noscript:end -->",
