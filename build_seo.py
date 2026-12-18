@@ -314,8 +314,8 @@ sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
 
 # rss.xml: RSS 2.0 피드 (글 전부, 최신순)
 KST = timezone(timedelta(hours=9))
-def rfc822(date_str):
-    dt = datetime.strptime(date_str, "%Y-%m-%d").replace(hour=9, tzinfo=KST)
+def rfc822(date_str, pid=0):
+    dt = datetime.strptime(date_str, "%Y-%m-%d").replace(hour=8+(pid*7)%11, minute=(pid*23)%60, tzinfo=KST)
     return format_datetime(dt)
 items = ""
 for p in posts:
@@ -326,7 +326,7 @@ for p in posts:
               f"    <guid isPermaLink=\"true\">{link}</guid>\n"
               f"    <description>{esc(p['summary'])}</description>\n"
               f"    <category>{esc(p['cat'])}</category>\n"
-              f"    <pubDate>{rfc822(p['date'])}</pubDate>\n"
+              f"    <pubDate>{rfc822(p['date'], p['id'])}</pubDate>\n"
               "  </item>\n")
 rss = ('<?xml version="1.0" encoding="UTF-8"?>\n'
        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
