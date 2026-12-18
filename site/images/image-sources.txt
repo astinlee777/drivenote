@@ -27,3 +27,24 @@ images/genesis-gv80.jpg | 글 id 1 | 제네시스 공식 | 원본: https://p-www
 2026-12-17 신규 글 20·21·22: 기존 제조사 공식 사진 재사용 (신규 수집 없음, 번호판 처리 동일, 캡션 표기). 20: hyundai-ioniq5/kia-ev6/tesla-modely, 21: hyundai-casper/kia-morning/hyundai-avante, 22: kia-k5/hyundai-sonata/kia-sorento.
 
 2026-12-18 신규 글 23·24·25: 기존 제조사 공식 사진 재사용 (신규 수집 없음, 번호판 처리 동일, 캡션 표기). 23: benz-glb/bmw-x5/tesla-modely, 24: kia-ev6/hyundai-ioniq5/hyundai-casper, 25: hyundai-grandeur/kia-sorento/hyundai-ioniq5.
+
+2026-12-18 실내 사진 추가 (전 글 25편, 대표 모델 실내 1장씩, 제조사 공식/프레스, 번호판 없음, 캡션 표기):
+images/hyundai-grandeur-interior.jpg | 현대자동차그룹 공식 | https://www.hyundaimotorgroup.com/image/upload/asset_library/MDA00000000000081310/a6854fd6bf424d888dd519da26e7da82.jpg
+images/hyundai-ioniq5-interior.jpg | 현대자동차 공식 | https://www.hyundai.com/content/dam/hyundai/template_en/en/images/find-a-car/pip/ioniq5-2024pe/highlights/gallery/ioniq5-highlights-gallery-10-pc.jpg
+images/hyundai-santafe-interior.jpg | 현대자동차 공식 | https://org.hyundai.com/content/dam/hyundai/ww/en/images/find-a-car/pip/suv/santa-fe-mx5-2023/highlights/gallery/santafe-2023-highlights-gallery-ex-15-wraparound-architecture-pc.jpg
+images/hyundai-palisade-interior.jpg | 현대자동차그룹 공식 | https://hyundaimotorgroup.co.kr/image/upload/asset_library/MDA00000000000021639/74912ad8b1e249698ed5259405180e5f.jpg
+images/hyundai-tucson-interior.jpg | 현대자동차 공식 | https://hyundai.com/static/images/model/tucson/20lc/tucson_space_inspiration_interior.jpg
+images/hyundai-casper-interior.jpg | 현대자동차 공식 | https://casper.hyundai.com/wstatic/images/pc/vehicles/highlight/27my/interior-bg-on-27my.jpg
+images/hyundai-sonata-interior.jpg | 현대자동차 공식 | https://www.hyundai.com/static/images/model/sonata/26my/sonata_space.jpg
+images/hyundai-avante-interior.jpg | 현대자동차 공식 | https://www.hyundai.com/static/images/model/avante/27fc/avante_interior.jpg
+images/kia-ev6-interior.jpg | 기아 공식 | https://www.kia.com/content/dam/kia/us/en/vehicles/ev6/2026/mep/in-page-gallery/my26-ev6-gallery-carousel-3-.jpg
+images/kia-k5-interior.jpg | 기아 공식 | https://www.kia.com/content/dam/kwp/kr/ko/vehicles/k5/23my/content/k5_Interior_convenience_front_pc.jpg
+images/kia-sorento-interior.jpg | 기아 공식 | https://www.kia.com/content/dam/kia/us/en/vehicles/sorento-phev/2026/mep/in-page-gallery/my26-sorento-phev-mep-gallery-int1-v2.jpg
+images/kia-carnival-interior.jpg | 기아 공식 | https://www.kia.com/content/dam/kia/us/en/vehicles/ka4/2025/mep/in-page-gallery/my25-carnival-in-page-gallery-12.jpg
+images/kia-morning-interior.jpg | 기아 공식 | https://www.kia.com/content/dam/kwp/kr/ko/vehicles/morning/25my/content/morning_gt_line_steering_wheel_pc.jpg
+images/genesis-gv90-interior.jpg | 제네시스 공식 | https://www.genesis.com/kz/userdata/uploads/u5/1787205228.jpg
+images/genesis-gv80-interior.jpg | 제네시스 공식 | https://www.genesis.com/content/dam/genesis/au/en/models/luxury-suv-genesis/gv80/highlights/assets/JX_FL_Interior_wide_r1_1920x1080.jpg (호주 사양 우핸들)
+images/genesis-g80-interior.jpg | 제네시스 공식 | https://p-www.genesis.com/content/dam/genesis-p2/kr/assets/models/g80/25my/interior/genesis-kr-g80-fl-interior-color-ash-gray-vanilla-beige-two-tone-large.jpg
+images/bmw-x5-interior.jpg | BMW그룹 프레스 공식 | https://mediapool.bmwgroup.com/cache/P9/202308/P90518118/P90518118-the-new-bmw-x5-08-23-2248px.jpg
+images/benz-glb-interior.jpg | 메르세데스-벤츠 공식 | https://media.oneweb.mercedes-benz.com/images/dynamic/asia/HK/244613/806_056/iris.png (컨피규레이터 실내, 쿼리 생략 기록)
+images/tesla-modely-interior.jpg | 테슬라 공식 | https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/learn_new_modely_int3.jpg
