@@ -25,3 +25,5 @@ images/genesis-gv80.jpg | 글 id 1 | 제네시스 공식 | 원본: https://p-www
 2026-12-17 본문 사진 추가: 각 글 본문 중간 사진 2장은 위 기존 제조사 공식 사진 파일을 재사용함 (신규 수집 없음, 번호판 처리 상태 동일, 글마다 출처 캡션 표기). 글별 배치는 posts.js의 [사진: ...] 마커 참조.
 
 2026-12-17 신규 글 20·21·22: 기존 제조사 공식 사진 재사용 (신규 수집 없음, 번호판 처리 동일, 캡션 표기). 20: hyundai-ioniq5/kia-ev6/tesla-modely, 21: hyundai-casper/kia-morning/hyundai-avante, 22: kia-k5/hyundai-sonata/kia-sorento.
+
+2026-12-18 신규 글 23·24·25: 기존 제조사 공식 사진 재사용 (신규 수집 없음, 번호판 처리 동일, 캡션 표기). 23: benz-glb/bmw-x5/tesla-modely, 24: kia-ev6/hyundai-ioniq5/hyundai-casper, 25: hyundai-grandeur/kia-sorento/hyundai-ioniq5.
