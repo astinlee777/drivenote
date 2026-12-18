@@ -44,14 +44,14 @@ figure{margin:26px 0 8px}
 figure img{width:100%;border-radius:16px;display:block;border:1px solid var(--border)}
 figcaption{font-size:12.5px;color:var(--muted);text-align:right;margin-top:7px}
 .body p{font-size:16.5px;margin:16px 0}
-.body h2{font-size:21px;line-height:1.4;font-weight:850;letter-spacing:-.01em;margin:36px 0 12px;padding-left:13px;border-left:4px solid var(--accent)}
+.body h2{font-size:27px;line-height:1.4;font-weight:850;letter-spacing:-.01em;margin:36px 0 12px;padding-left:13px;border-left:4px solid var(--accent)}
 .body h3{font-size:17px;margin:24px 0 6px;font-weight:800}
 .list a{display:block;padding:14px 4px;border-bottom:1px solid var(--border)}
 .list span{color:var(--muted);font-size:12.5px}
 .body mark{background:rgba(253,224,71,.88);color:#111827;padding:1px 4px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .body figure{margin:28px 0}
 .related{margin-top:44px;border-top:1px solid var(--border);padding-top:22px}
-.related h2{font-size:18px;margin-bottom:8px}
+.body h3{text-decoration:underline;text-underline-offset:4px}.related h2{font-size:18px;margin-bottom:8px}
 .related a{display:flex;justify-content:space-between;gap:14px;padding:13px 4px;border-bottom:1px solid var(--border);font-size:15px;transition:color .18s}
 .related a:hover{color:var(--accent)}
 .related a span{color:var(--muted);font-size:12.5px;white-space:nowrap}
