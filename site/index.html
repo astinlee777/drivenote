@@ -9,6 +9,7 @@
 <meta name="description" content="수입차·국산차 신차 소식부터 신차 구매 가이드, 자동차정보, 중고차 시세와 감가까지. 드라이브노트가 판단 기준을 정리합니다.">
 <link rel="canonical" href="https://car.grepmoney.com/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="DRIVENOTE">
 <meta property="og:title" content="DRIVENOTE 블로그">
 <meta property="og:description" content="좋은 차보다, 나에게 맞는 차를 고르는 법">
 <meta property="og:url" content="https://car.grepmoney.com/">
@@ -19,7 +20,7 @@
 <meta name="twitter:image" content="https://car.grepmoney.com/images/bmw-x5.jpg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate" type="application/rss+xml" title="DRIVENOTE RSS" href="rss.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"DRIVENOTE","url":"https://car.grepmoney.com/","description":"수입차·국산차 신차 소식부터 신차 구매 가이드, 자동차정보, 중고차 시세와 감가까지. 드라이브노트가 판단 기준을 정리합니다.","inLanguage":"ko","author":{"@type":"Organization","name":"드라이브노트 편집팀"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "DRIVENOTE", "url": "https://car.grepmoney.com/", "inLanguage": "ko", "description": "수입차·국산차 신차 소식부터 신차 구매 가이드, 자동차정보, 중고차 시세와 감가까지. 드라이브노트가 판단 기준을 정리합니다.", "publisher": {"@id": "https://car.grepmoney.com/#org"}}, {"@type": "Organization", "@id": "https://car.grepmoney.com/#org", "name": "DRIVENOTE", "alternateName": "드라이브노트", "url": "https://car.grepmoney.com/", "logo": "https://car.grepmoney.com/favicon.svg"}]}</script>
 <!-- 애드센스: 색인 확인 + 정책 페이지 공개 후 광고 코드를 여기에 삽입하세요. (승인된 grepmoney.com 계정 코드 사용) -->
 <style>
 :root{--bg:#f5f7fa;--surface:#fff;--surface2:#edf1f6;--text:#111827;--muted:#64748b;--border:#dde3ec;--accent:#2563eb;--accent-soft:#e8effe;--shadow:0 8px 28px rgba(15,23,42,.09);--shadow-hover:0 18px 42px rgba(15,23,42,.16)}
@@ -74,7 +75,7 @@ section{padding:38px 0 8px}.sec-head{display:flex;align-items:baseline;gap:12px;
 .card h3{font-size:17px;line-height:1.42;margin:12px 2px 7px}.card p{color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 2px}.card .meta{margin:10px 2px 2px}
 .load-wrap{text-align:center;padding:26px 0 4px}.load-btn{border:1px solid var(--border);background:var(--surface);padding:11px 30px;border-radius:99px;font-weight:700;transition:transform .2s,box-shadow .2s}.load-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 0}
-.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cat-card{padding:0 0 20px;text-align:left;cursor:pointer;overflow:hidden}.cat-card img{width:100%;height:180px;object-fit:cover;display:block}.cat-card .cat-body{padding:16px 20px 0}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cat-card{padding:0 0 20px;text-align:left;cursor:pointer;overflow:hidden}.cat-card .cat-img{overflow:hidden}.cat-card img{width:100%;height:180px;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.6,.2,1)}.cat-card:hover img{transform:scale(1.04)}.cat-card .cat-body{padding:16px 20px 0}
 .ic3d{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);margin-bottom:14px}
 .ic3d svg{width:27px;height:27px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cat-card h3{font-size:17px;margin:8px 0 5px}.cat-card p{color:var(--muted);font-size:13.5px}.cat-card .cnt{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent)}
@@ -256,7 +257,7 @@ a.card.lux-card{display:flex;height:100%}
     <nav id="nav"></nav>
     <button class="icon-btn" id="searchToggle" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
     <button class="icon-btn" id="themeToggle" aria-label="다크 모드 전환"></button>
-    <button class="about-btn" onclick="openPage('about')">블로그 소개</button>
+    <a class="about-btn" href="about/">블로그 소개</a>
   </div>
   <div class="searchbar" id="searchbar">
     <input id="searchInput" type="search" placeholder="글 제목·내용으로 검색하세요 (예: 감가, 출고, 배터리)">
@@ -350,9 +351,9 @@ a.card.lux-card{display:flex;height:100%}
     </div>
     <div class="col"><h4>메뉴</h4><div id="footerCats"></div></div>
     <div class="col"><h4>안내</h4>
-      <button onclick="openPage('about')">블로그 소개</button>
-      <button onclick="openPage('contact')">문의</button>
-      <button onclick="openPage('privacy')">개인정보처리방침</button>
+      <a href="about/">블로그 소개</a>
+      <a href="contact/">문의</a>
+      <a href="privacy/">개인정보처리방침</a>
       <button onclick="document.getElementById('suggestSec').scrollIntoView({behavior:'smooth'})">글감 제안</button>
     </div>
   </div>
@@ -371,7 +372,7 @@ a.card.lux-card{display:flex;height:100%}
 </div>
 
 <!-- seo-noscript:start -->
-<noscript><nav aria-label="전체 글 목록"><a href="posts/25/">연내 등록 vs 1월 등록, 총비용은 계약일이 아니라 이 날짜들이 가릅니다</a> · <a href="posts/24/">전기차 보조금 지자체 소진, 잔여 숫자보다 먼저 확인할 순서</a> · <a href="posts/23/">수입차 연말 재고 할인, 최대 할인액보다 먼저 나눠 봐야 할 다섯 가지</a> · <a href="posts/22/">성능점검기록부 읽는 법, 사고·교환·판금은 이 순서로 보세요</a> · <a href="posts/21/">겨울철 배터리 방전 예방과 대처 체크리스트, 아침 시동이 안 걸리기 전에</a> · <a href="posts/20/">전기차 보조금 5,000만원 기준 판정표 — 내 차가 걸리는지</a> · <a href="posts/19/">더 뉴 싼타페 공개, 디자인보다 먼저 확인할 세 가지</a> · <a href="posts/18/">제네시스 GV90, 국산차 2억 시대가 던지는 질문</a> · <a href="posts/17/">중고차 시세·감가 읽는 법: 같은 차인데 가격이 다른 이유</a> · <a href="posts/16/">BMW X5 사전예약, 계약 전에 확인할 체크리스트</a> · <a href="posts/15/">G80 하이브리드 인증 완료, 출시 전 알아둘 점</a> · <a href="posts/14/">12월 신차 출고 기간, 계약 전에 읽는 법</a> · <a href="posts/13/">허위매물 구별 신호 다섯 가지</a> · <a href="posts/12/">벤츠 일렉트릭 GLB 국내 출시, 패밀리 전기차의 새 기준?</a> · <a href="posts/11/">겨울철 전기차 주행거리, 왜 줄고 어떻게 대비하나</a> · <a href="posts/10/">투싼 풀체인지 소식이 뜨거운 이유</a> · <a href="posts/9/">신차 견적서 읽는 법: 할인보다 총비용을 보세요</a> · <a href="posts/8/">첫차 예산 잡는 법: 차값이 전부가 아닙니다</a> · <a href="posts/7/">엔진오일 규격, 점도 숫자 읽는 법</a> · <a href="posts/6/">테슬라 FSD 유럽 승인 소식, 국내 오너에게 의미는</a> · <a href="posts/5/">연말 국산차 할인, 혜택 구조를 읽는 법</a> · <a href="posts/4/">장기렌트·리스·할부, 무엇이 다른가</a> · <a href="posts/3/">중고 전기차 배터리 상태, SOH 확인 순서</a> · <a href="posts/2/">자동차세와 취득세, 차 살 때 내는 세금 정리</a> · <a href="posts/1/">드라이브노트를 시작합니다</a> · </nav></noscript>
+<noscript><nav aria-label="전체 글 목록"><a href="posts/25/">연내 등록 vs 1월 등록, 총비용은 계약일이 아니라 이 날짜들이 가릅니다</a> · <a href="posts/24/">전기차 보조금 지자체 소진, 잔여 숫자보다 먼저 확인할 순서</a> · <a href="posts/23/">수입차 연말 재고 할인, 최대 할인액보다 먼저 나눠 봐야 할 다섯 가지</a> · <a href="posts/22/">성능점검기록부 읽는 법, 사고·교환·판금은 이 순서로 보세요</a> · <a href="posts/21/">겨울철 배터리 방전 예방과 대처 체크리스트, 아침 시동이 안 걸리기 전에</a> · <a href="posts/20/">전기차 보조금 5,000만원 기준 판정표 — 내 차가 걸리는지</a> · <a href="posts/19/">더 뉴 싼타페 공개, 디자인보다 먼저 확인할 세 가지</a> · <a href="posts/18/">제네시스 GV90, 국산차 2억 시대가 던지는 질문</a> · <a href="posts/17/">중고차 시세·감가 읽는 법: 같은 차인데 가격이 다른 이유</a> · <a href="posts/16/">BMW X5 사전예약, 계약 전에 확인할 체크리스트</a> · <a href="posts/15/">G80 하이브리드 인증 완료, 출시 전 알아둘 점</a> · <a href="posts/14/">12월 신차 출고 기간, 계약 전에 읽는 법</a> · <a href="posts/13/">허위매물 구별 신호 다섯 가지</a> · <a href="posts/12/">벤츠 일렉트릭 GLB 국내 출시, 패밀리 전기차의 새 기준?</a> · <a href="posts/11/">겨울철 전기차 주행거리, 왜 줄고 어떻게 대비하나</a> · <a href="posts/10/">투싼 풀체인지 소식이 뜨거운 이유</a> · <a href="posts/9/">신차 견적서 읽는 법: 할인보다 총비용을 보세요</a> · <a href="posts/8/">첫차 예산 잡는 법: 차값이 전부가 아닙니다</a> · <a href="posts/7/">엔진오일 규격, 점도 숫자 읽는 법</a> · <a href="posts/6/">테슬라 FSD 유럽 승인 소식, 국내 오너에게 의미는</a> · <a href="posts/5/">연말 국산차 할인, 혜택 구조를 읽는 법</a> · <a href="posts/4/">장기렌트·리스·할부, 무엇이 다른가</a> · <a href="posts/3/">중고 전기차 배터리 상태, SOH 확인 순서</a> · <a href="posts/2/">자동차세와 취득세, 차 살 때 내는 세금 정리</a> · <a href="posts/1/">드라이브노트를 시작합니다</a> · <a href="category/imported/">수입차소식</a> · <a href="category/domestic/">국산차소식</a> · <a href="category/buying-guide/">신차구매 가이드</a> · <a href="category/car-info/">자동차정보</a> · <a href="category/used-car/">중고차정보</a> · <a href="category/blog-news/">블로그소식</a> · <a href="about/">소개</a> · <a href="contact/">문의</a> · <a href="privacy/">개인정보처리방침</a></nav></noscript>
 <!-- seo-noscript:end -->
 <script src="posts.js"></script>
 <script>
@@ -405,10 +406,12 @@ function cardHTML(p){
 /* 네비게이션 */
 function renderNav(){
   const cats = ["전체", ...CATEGORIES.map(c => c.name)];
-  $("#nav").innerHTML = cats.map(c =>
-    `<button class="${c===filter?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join("");
+  const CAT_SLUG = {"수입차소식": "imported", "국산차소식": "domestic", "신차구매 가이드": "buying-guide", "자동차정보": "car-info", "중고차정보": "used-car", "블로그소식": "blog-news"};
+  $("#nav").innerHTML = cats.map(c => c==="전체"
+    ? `<a class="${c===filter?'active':''}" href="posts/">${c}</a>`
+    : `<a class="${c===filter?'active':''}" href="category/${CAT_SLUG[c]}/">${c}</a>`).join("");
   $("#footerCats").innerHTML = CATEGORIES.map(c =>
-    `<button onclick="setFilter('${c.name}')">${c.name}</button>`).join("");
+    `<a href="category/${CAT_SLUG[c.name]}/">${c.name}</a>`).join("");
 }
 function setFilter(cat){
   filter = cat; shown = PAGE_SIZE; renderNav(); renderPosts();
@@ -537,13 +540,14 @@ function catIconHTML(name){
 }
 
 /* 분야 카드 */
+const CAT_SLUG = {"수입차소식": "imported", "국산차소식": "domestic", "신차구매 가이드": "buying-guide", "자동차정보": "car-info", "중고차정보": "used-car", "블로그소식": "blog-news"};
 function renderCats(){
   $("#catGrid").innerHTML = CATEGORIES.map(c => {
     const n = POSTS.filter(p=>p.cat===c.name).length;
-    const imgs={"수입차소식":"import","국산차소식":"domestic","신차구매 가이드":"guide","자동차정보":"info","중고차정보":"used","블로그소식":"blog"};
-    return `<button class="cat-card" onclick="setFilter('${c.name}')">
-      <img src="images/cats/${imgs[c.name]}.jpg" alt="${c.name} 자동차 일러스트" loading="lazy"><div class="cat-body">${catIconHTML(c.name)}<h3>${c.name}</h3><p>${c.desc}</p>
-      <div class="cnt">글 ${n}편 보기 →</div></div></button>`;
+    const imgs={"수입차소식":["bmw-x5.jpg","사진: BMW 공식"],"국산차소식":["hyundai-grandeur.jpg","사진: 현대자동차 공식"],"신차구매 가이드":["kia-ev6.jpg","사진: 기아 공식"],"자동차정보":["hyundai-tucson.jpg","사진: 현대자동차 공식"],"중고차정보":["kia-k5.jpg","사진: 기아 공식"],"블로그소식":["genesis-g80.jpg","사진: 제네시스 공식"]};
+    return `<a class="cat-card" href="category/${CAT_SLUG[c.name]}/">
+      <div class="cat-img"><img src="images/${imgs[c.name][0]}" alt="${c.name} 대표 자동차 사진" loading="lazy"></div><div style="padding:6px 20px 0;font-size:11px;color:var(--muted)">${imgs[c.name][1]}</div><div class="cat-body">${catIconHTML(c.name)}<h3>${c.name}</h3><p>${c.desc}</p>
+      <div class="cnt">글 ${n}편 보기 →</div></div></a>`;
   }).join("");
 }
 
