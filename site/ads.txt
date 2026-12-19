@@ -1,8 +1,1 @@
-# ads.txt 자리입니다. 아직 광고 코드를 넣지 않았습니다.
-# 색인 확인 + 정책 페이지 공개 후, 승인된 grepmoney.com 애드센스 계정의
-# 게시자 ID를 아래 형식으로 한 줄 추가하세요. (pub-XXXXXXXXXXXXXXXX 부분 교체)
-#
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
-#
-# 서브도메인(car.grepmoney.com)은 루트 도메인과 같은 게시자 ID를 쓰면
-# 루트 ads.txt로도 처리되지만, 이 파일에도 같은 줄을 두는 것이 안전합니다.
+google.com, pub-1419264248147409, DIRECT, f08c47fec0942fa0
