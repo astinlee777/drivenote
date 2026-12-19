@@ -122,7 +122,7 @@ def highlight(text):
     """==문장== 마커를 형광펜 <mark>로 변환 (이스케이프 후 적용)."""
     return re.sub(r"==(.+?)==", r"<mark>\1</mark>", esc(text), flags=re.S)
 
-def parse_faq(text):
+def _parse_qa(text):
     """'Q. 질문? A. 답 Q2. ...' 형태를 (질문,답) 목록으로. 실패 시 []."""
     parts = re.split(r"(?:^|\s)Q\d*\.\s*", text.strip())
     out=[]
@@ -134,12 +134,28 @@ def parse_faq(text):
             out.append((m[0].strip(),m[1].strip()))
     return out
 
+def parse_faq(text):
+    """'Q. 질문? A. 답 Q2. ...' 또는 '### 질문\n답' 형식을 (질문,답) 목록으로. 실패 시 []."""
+    text = text.strip()
+    if re.search(r"(?:^|\n)\s*###\s+", text):  # 마크다운 소제목 형식
+        chunks = re.split(r"(?:^|\n)\s*###\s+", text)
+        out = _parse_qa(chunks[0]) if chunks[0].strip() else []
+        for chunk in chunks[1:]:
+            q,_,a = chunk.partition("\n")
+            q,a = q.strip(), a.strip()
+            if q and a:
+                out.append((q,a))
+        return out
+    return _parse_qa(text)
+
 def extract_faqs(body):
     faqs=[]
     for t in body:
         txt=t[1:].strip() if t.startswith("■") else t.strip()
         if "자주 묻는 질문" in txt.split("\n")[0] and "\n" in txt:
             faqs+=parse_faq(txt.split("\n",1)[1])
+        elif re.match(r"###\s+",txt):
+            faqs+=parse_faq(txt)
         elif txt.startswith("Q. ") or re.match(r"Q\d+\.",txt):
             faqs+=parse_faq(txt)
     return faqs
@@ -202,7 +218,7 @@ def render_body(body):
                 else:
                     out.append(render_paragraph(text))
             continue
-        if t.strip().startswith("Q. ") or re.match(r"Q\d+\.",t.strip()):
+        if t.strip().startswith("Q. ") or re.match(r"Q\d+\.",t.strip()) or re.match(r"###\s+",t.strip()):
             faqs=parse_faq(t)
             if faqs:
                 for q,a in faqs:
