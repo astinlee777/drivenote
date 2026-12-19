@@ -18,6 +18,20 @@ CATS = [("수입차소식","imported","수입 신차 출시·가격·트림 변�
 ("블로그소식","blog-news","드라이브노트 운영 소식과 공지.")]
 CAT_SLUG = {n:slug for n,slug,_ in CATS}
 
+# Google Tag Manager: 모든 페이지 head + body 시작에 삽입
+GTM_ID = "GTM-KFBTK23N"
+GTM_HEAD = """<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KFBTK23N');</script>
+<!-- End Google Tag Manager -->"""
+GTM_BODY = """<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFBTK23N"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->"""
+
 # posts.js의 POSTS 배열은 JSON 형식이라 코드 실행 없이 그대로 읽는다.
 _src = (SITE / "posts.js").read_text(encoding="utf-8")
 _start = _src.index("const POSTS = ") + len("const POSTS = ")
@@ -241,6 +255,7 @@ for p in posts:
     page = f"""<!DOCTYPE html>
 <html lang="ko" data-theme="dark">
 <head>
+{GTM_HEAD}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(p['title'])} | DRIVENOTE</title>
@@ -265,6 +280,7 @@ for p in posts:
 <style>{CSS}</style>
 </head>
 <body>
+{GTM_BODY}
 <header><div class="header-in">
 <a class="logo" href="../../">DRIVENOTE<span class="badge">블로그</span></a>
 <a class="home-link" href="../../">홈으로</a>
@@ -301,6 +317,7 @@ def static_page(path, title, desc, body_html, depth=1):
     rel="../"*depth
     page=f"""<!DOCTYPE html>
 <html lang="ko" data-theme="dark"><head>
+{GTM_HEAD}
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)} | DRIVENOTE</title>
 <meta name="description" content="{esc(desc)}">
@@ -313,6 +330,7 @@ def static_page(path, title, desc, body_html, depth=1):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":[ORG,{"@type":"WebPage","name":title,"description":desc,"url":url,"inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"DRIVENOTE","url":BASE+"/","publisher":{"@id":BASE+"/#org"}}}]},ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
+{GTM_BODY}
 <header><div class="header-in"><a class="logo" href="{rel}">DRIVENOTE<span class="badge">블로그</span></a>
 <a class="home-link" href="{rel}">홈으로</a></div></header>
 <main>{body_html}
@@ -350,9 +368,9 @@ extra_urls.append((static_page("contact/","문의","드라이브노트 정정 �
 extra_urls.append((static_page("privacy/","개인정보처리방침","드라이브노트 개인정보처리방침",
   """<h1>개인정보처리방침</h1><div class="body">
   <p>드라이브노트(car.grepmoney.com)는 방문자의 개인정보를 직접 수집하지 않습니다. 회원 가입, 댓글 계정, 문의 폼을 통한 개인정보 수집이 없습니다.</p>
-  <h2>쿠키와 광고</h2><p>이 사이트는 다크 모드 설정 같은 화면 표시 설정을 방문자 브라우저에 저장할 수 있습니다. 향후 Google AdSense 등 제3자 광고가 도입되면 광고 사업자가 쿠키를 사용해 맞춤형 광고를 제공할 수 있습니다. 쿠키 사용 여부는 브라우저 설정에서 변경할 수 있습니다.</p>
+  <h2>쿠키와 광고</h2><p>이 사이트는 다크 모드 설정 같은 화면 표시 설정을 방문자 브라우저에 저장할 수 있습니다. 방문 통계 측정을 위해 Google Tag Manager를 사용하며, 이를 통해 연결된 측정 도구가 쿠키를 사용할 수 있습니다. 향후 Google AdSense 등 제3자 광고가 도입되면 광고 사업자가 쿠키를 사용해 맞춤형 광고를 제공할 수 있습니다. 쿠키 사용 여부는 브라우저 설정에서 변경할 수 있습니다.</p>
   <h2>외부 링크</h2><p>글에 포함된 외부 사이트 링크의 개인정보 처리는 해당 사이트의 방침을 따릅니다.</p>
-  <p>이 방침은 2026년 12월 16일부터 적용되며, 내용이 바뀌면 이 페이지에 공지합니다.</p></div>"""),TODAY,"0.6"))
+  <p>이 방침은 2026년 12월 16일부터 적용되며, 2026년 12월 19일 방문 통계 측정 도구 내용을 반영해 개정했고, 내용이 바뀌면 이 페이지에 공지합니다.</p></div>"""),TODAY,"0.6"))
 
 # llms.txt
 llms=["# DRIVENOTE","","> 좋은 차보다, 나에게 맞는 차를 고르는 법. 수입차·국산차 신차 소식, 신차 구매 가이드, 자동차정보, 중고차 정보를 판단 기준 중심으로 정리하는 한국어 자동차 블로그.","",
@@ -390,7 +408,7 @@ for p in posts:
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.googletagmanager.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
 /images/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /posts.js
@@ -448,6 +466,7 @@ latest = "".join(
 page404 = f"""<!DOCTYPE html>
 <html lang="ko" data-theme="dark">
 <head>
+{GTM_HEAD}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>페이지를 찾을 수 없어요 | DRIVENOTE</title>
@@ -461,6 +480,7 @@ page404 = f"""<!DOCTYPE html>
 </style>
 </head>
 <body>
+{GTM_BODY}
 <header><div class="header-in">
 <a class="logo" href="/">DRIVENOTE<span class="badge">블로그</span></a>
 <a class="home-link" href="/">홈으로</a>
@@ -497,6 +517,12 @@ favicon = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 idx_path = SITE / "index.html"
 idx = idx_path.read_text(encoding="utf-8")
 orig = idx
+
+# Google Tag Manager (head + body 시작, 중복 삽입 방지)
+if "<!-- Google Tag Manager -->" not in idx:
+    idx = idx.replace("<head>", "<head>\n" + GTM_HEAD, 1)
+if "<!-- Google Tag Manager (noscript) -->" not in idx:
+    idx = re.sub(r"(<body[^>]*>)", r"\1\n" + GTM_BODY, idx, count=1)
 
 # 메타 보완: og:image / twitter / favicon / JSON-LD
 if 'rel="icon"' not in idx:
