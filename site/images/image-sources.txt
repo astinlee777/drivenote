@@ -56,3 +56,7 @@ kia-niro.jpg | 기아 공식 | https://www.kia.com/ | 2026-12-19, 번호판 블�
 ferrari-849.jpg | 페라리 공식 | https://www.ferrari.com/en-EN/auto/849-testarossa | 2026-12-19
 porsche-taycan-front.jpg / porsche-taycan-rear.jpg / porsche-taycan-detail.jpg - 포르쉐 공식 타이칸 터보 GT 사진 크롭 확대 (2026-12-19, 동일 사진 반복 방지)
 bmw-x5-front.jpg - BMW 공식 X5 사진 크롭 확대 (2026-12-19, 동일 사진 반복 방지)
+
+2026-12-19 소제목(단락)마다 사진 1장: 기존 제조사 공식 사진의 크롭 확대 변형(-v1~-v7, 중앙/좌/우/디테일/파노라마 크롭) 사용, 신규 수집 없음. 원본 출처·번호판 블러 처리는 위 원본 기록을 그대로 상속, 글마다 출처 캡션 표기, 같은 글 안에서 동일 파일 반복 없음, 대표 사진과 본문 사진 중복 없음.
+
+2026-12-19 신규 글 30 (겨울철 타이어 공기압): 기존 제조사 공식 사진 재사용 (신규 수집 없음, 번호판 처리 동일, 캡션 표기). 히어로 hyundai-tucson, 본문 hyundai-tucson-v1/kia-sorento/hyundai-avante/kia-morning/kia-k5-interior/hyundai-grandeur/hyundai-sonata/hyundai-casper. 컨택트시트로 차종·캡션 일치 확인.
