@@ -66,11 +66,44 @@ footer{border-top:1px solid var(--border);background:var(--surface)}
 footer a{font-weight:800;color:var(--text)}
 """
 
+ORG = {"@type":"Organization","@id":BASE+"/#org","name":"DRIVENOTE",
+       "alternateName":"드라이브노트","url":BASE+"/","logo":BASE+"/favicon.svg",
+       "sameAs":["https://grepmoney.com/"],
+       "parentOrganization":{"@type":"Organization","name":"그렙머니",
+                             "alternateName":"grepmoney","url":"https://grepmoney.com/"}}
 def img_dims(src):
     try:
         from PIL import Image
         with Image.open(SITE/src) as im: return f' width="{im.width}" height="{im.height}"'
     except Exception: return ""
+def ensure_webp(src):
+    """jpg 옆에 같은 이름 .webp와 640w 축소본을 만든다(원본보다 오래됐을 때만)."""
+    p = SITE/src
+    if p.suffix.lower() not in (".jpg",".jpeg") or not p.exists(): return None
+    try:
+        from PIL import Image
+        outs=[]
+        for suffix,width in ((".webp",None),("-640.webp",640)):
+            out = p.with_name(p.stem+suffix)
+            if not out.exists() or out.stat().st_mtime < p.stat().st_mtime:
+                with Image.open(p) as im:
+                    im = im.convert("RGB")
+                    if width and im.width > width:
+                        im = im.resize((width,round(im.height*width/im.width)))
+                    im.save(out,"WEBP",quality=80,method=4)
+            outs.append((out.relative_to(SITE).as_posix(),
+                         min(width,Image.open(p).width) if width else Image.open(p).width))
+        return outs
+    except Exception:
+        return None
+def picture(src, prefix, alt, loading="lazy", extra=""):
+    webps = ensure_webp(src)
+    img = (f'<img src="{prefix}{esc(src)}" alt="{esc(alt)}" loading="{loading}" '
+           f'decoding="async"{extra}{img_dims(src)}>')
+    if not webps: return img
+    srcset = ", ".join(f"{prefix}{esc(s)} {w}w" for s,w in sorted(webps,key=lambda x:x[1]))
+    return (f'<picture><source type="image/webp" srcset="{srcset}" '
+            f'sizes="(max-width:860px) 100vw, 820px">{img}</picture>')
 def highlight(text):
     """==문장== 마커를 형광펜 <mark>로 변환 (이스케이프 후 적용)."""
     return re.sub(r"==(.+?)==", r"<mark>\1</mark>", esc(text), flags=re.S)
@@ -135,7 +168,7 @@ def render_body(body):
         if m:
             src, cap = m.group(1), m.group(2)
             alt = m.group(3) or cap
-            out.append(f'<figure><img src="../../{esc(src)}" alt="{esc(alt)}" loading="lazy" decoding="async"{img_dims(src)}>'
+            out.append(f'<figure>{picture(src,"../../",alt)}'
                        f'<figcaption>{esc(cap)}</figcaption></figure>')
             continue
         if t.startswith("■"):
@@ -179,16 +212,15 @@ for p in posts:
         "@type": "BlogPosting",
         "headline": p["title"], "description": p["summary"],
         "datePublished": p["date"], "dateModified": max(p["date"], TODAY),
-        "author": {"@type": "Organization", "name": "드라이브노트 편집팀"},
-        "publisher": {"@type": "Organization", "name": "DRIVENOTE",
-                      "url": BASE + "/"},
+        "author": {"@id": BASE+"/#org"},
+        "publisher": {"@id": BASE+"/#org"},
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
         "articleSection": p["cat"], "inLanguage": "ko",
     }
     all_imgs = ([img_abs] if img_abs else []) + [f"{BASE}/{s}" for s in body_images(p["body"])]
     if all_imgs:
         ld["image"] = all_imgs
-    graph=[ld,
+    graph=[ORG,ld,
       {"@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"홈","item":BASE+"/"},
         {"@type":"ListItem","position":2,"name":p["cat"],"item":f"{BASE}/category/{CAT_SLUG.get(p['cat'],'')}/"},
@@ -200,7 +232,7 @@ for p in posts:
     ld_json = json.dumps({"@context":"https://schema.org","@graph":graph}, ensure_ascii=False)
     figure = ""
     if p.get("img"):
-        figure = (f'<figure><img src="../../{esc(p["img"])}" alt="{esc(alt)}" fetchpriority="high" decoding="async"{img_dims(p["img"])}>'
+        figure = (f'<figure>{picture(p["img"],"../../",alt,loading="eager",extra=" fetchpriority=\"high\"")}'
                   f'<figcaption>{esc(p.get("src", ""))}</figcaption></figure>')
     related = "".join(
         f'<a href="../{r["id"]}/"><span style="color:inherit;font-size:15px;white-space:normal">{esc(r["title"])}</span>'
@@ -279,7 +311,7 @@ def static_page(path, title, desc, body_html, depth=1):
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/images/bmw-x5.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebPage","name":title,"description":desc,"url":url,"inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"DRIVENOTE","url":BASE+"/"}},ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":[ORG,{"@type":"WebPage","name":title,"description":desc,"url":url,"inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"DRIVENOTE","url":BASE+"/","publisher":{"@id":BASE+"/#org"}}}]},ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
 <header><div class="header-in"><a class="logo" href="{rel}">DRIVENOTE<span class="badge">블로그</span></a>
 <a class="home-link" href="{rel}">홈으로</a></div></header>
@@ -330,6 +362,27 @@ llms=["# DRIVENOTE","","> 좋은 차보다, 나에게 맞는 차를 고르는 �
  f"- [소개]({BASE}/about/)",f"- [문의]({BASE}/contact/)",f"- [개인정보처리방침]({BASE}/privacy/)",f"- [RSS]({BASE}/rss.xml)",""]
 (SITE/"llms.txt").write_text("\n".join(llms),encoding="utf-8")
 
+# llms-full.txt: 글 본문 전체(마커 제거)
+def plain_body(body):
+    out=[]
+    for t in body:
+        m=re.match(r"\[사진:\s*([^|\]]+?)\s*\|\s*([^|\]]+?)(?:\s*\|\s*([^\]]+?))?\]$",t.strip())
+        if m:
+            out.append(f"[{m.group(3) or m.group(2)} — {m.group(2)}]"); continue
+        txt=re.sub(r"==(.+?)==",r"\1",t.strip(),flags=re.S)
+        if txt.startswith("■"): txt="## "+txt[1:].strip()
+        out.append(txt)
+    return "\n\n".join(out)
+full=["# DRIVENOTE 전체 글","","모브랜드: 그렙머니(https://grepmoney.com/) · 사진은 제조사 공식 이미지만 사용하고 출처를 표기합니다.",""]
+for p in posts:
+    full += [f"# {p['title']}","",f"URL: {BASE}/posts/{p['id']}/ · 분류: {p['cat']} · 발행: {p['date']}","",
+             p["summary"],"",plain_body(p["body"]),"","---",""]
+(SITE/"llms-full.txt").write_text("\n".join(full),encoding="utf-8")
+
+# ads.txt: grepmoney.com 공개 ads.txt와 같은 게시자 ID (광고 카드 자체는 미삽입)
+(SITE/"ads.txt").write_text(
+  "google.com, pub-1419264248147409, DIRECT, f08c47fec0942fa0\n",encoding="utf-8")
+
 # _headers (Cloudflare Pages)
 (SITE/"_headers").write_text("""/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -338,6 +391,14 @@ llms=["# DRIVENOTE","","> 좋은 차보다, 나에게 맞는 차를 고르는 �
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/posts.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/*.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/*.txt
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 """,encoding="utf-8")
 
 # sitemap: 홈 + 글 전부
@@ -516,8 +577,7 @@ home_ld = json.dumps({"@context":"https://schema.org","@graph":[
   {"@type":"WebSite","name":"DRIVENOTE","url":BASE+"/","inLanguage":"ko",
    "description":"수입차·국산차 신차 소식부터 신차 구매 가이드, 자동차정보, 중고차 시세와 감가까지. 드라이브노트가 판단 기준을 정리합니다.",
    "publisher":{"@id":BASE+"/#org"}},
-  {"@type":"Organization","@id":BASE+"/#org","name":"DRIVENOTE","alternateName":"드라이브노트",
-   "url":BASE+"/","logo":BASE+"/favicon.svg"}]}, ensure_ascii=False)
+  ORG]}, ensure_ascii=False)
 idx = re.sub(r'<script type="application/ld\+json">.*?</script>',
              '<script type="application/ld+json">'+home_ld+'</script>', idx, count=1, flags=re.S)
 # 메뉴/푸터 실제 주소 링크
@@ -545,6 +605,32 @@ idx = idx.replace('<div class="cnt">글 ${n}편 보기 →</div></div></button>`
 if not re.search(r'const CAT_SLUG = \{[^}]*\};\nfunction renderCats', idx):
     idx = idx.replace('function renderCats(){',
       'const CAT_SLUG = '+slug_js+';\nfunction renderCats(){')
+
+# 홈 이미지 WebP srcset (jpg 폴백 유지)
+if "function webpHTML" not in idx:
+    idx = idx.replace("function phHTML(post){",
+      """function webpHTML(src,alt,cls=""){
+  const webp = src.replace(/\\.jpe?g$/i,".webp");
+  const small = src.replace(/\\.jpe?g$/i,"-640.webp");
+  return `<picture><source type="image/webp" srcset="${esc(small)} 640w, ${esc(webp)} 1200w" sizes="(max-width:860px) 100vw, 820px"><img ${cls?`class="${cls}" `:""}src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
+}
+function phHTML(post){""")
+idx = idx.replace(
+  'const img = post.img ? `<img src="${esc(post.img)}" alt="${esc(post.title)} 관련 자동차 사진" loading="lazy">` : "🚗";',
+  'const img = post.img ? webpHTML(post.img, post.title+" 관련 자동차 사진") : "🚗";')
+idx = idx.replace(
+  '<div class="cat-img"><img src="images/${imgs[c.name][0]}" alt="${c.name} 대표 자동차 사진" loading="lazy"></div>',
+  '<div class="cat-img">${webpHTML("images/"+imgs[c.name][0], c.name+" 대표 자동차 사진")}</div>')
+idx = idx.replace(
+  'if (m) return `<figure><img src="${esc(m[1])}" alt="${esc(m[3] || m[2])}" loading="lazy"><figcaption>${esc(m[2])}</figcaption></figure>`;',
+  'if (m) return `<figure>${webpHTML(m[1], m[3] || m[2])}<figcaption>${esc(m[2])}</figcaption></figure>`;')
+# 히어로 정적 picture
+if 'images/bmw-x5.webp' not in idx:
+    idx = idx.replace(
+      '<img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5 도로 주행 사진">',
+      '<picture><source type="image/webp" srcset="images/bmw-x5-640.webp 640w, images/bmw-x5.webp 1200w" sizes="100vw">'
+      '<img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5 도로 주행 사진" fetchpriority="high"></picture>')
+ensure_webp("images/bmw-x5.jpg")
 
 # noscript 정적 링크 목록 (JS 없이도 크롤러/방문자가 글 주소에 도달)
 noscript = ("<!-- seo-noscript:start -->\n<noscript><nav aria-label=\"전체 글 목록\">"
