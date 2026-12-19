@@ -48,3 +48,9 @@ images/genesis-g80-interior.jpg | 제네시스 공식 | https://p-www.genesis.co
 images/bmw-x5-interior.jpg | BMW그룹 프레스 공식 | https://mediapool.bmwgroup.com/cache/P9/202308/P90518118/P90518118-the-new-bmw-x5-08-23-2248px.jpg
 images/benz-glb-interior.jpg | 메르세데스-벤츠 공식 | https://media.oneweb.mercedes-benz.com/images/dynamic/asia/HK/244613/806_056/iris.png (컨피규레이터 실내, 쿼리 생략 기록)
 images/tesla-modely-interior.jpg | 테슬라 공식 | https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/learn_new_modely_int3.jpg
+porsche-taycan-turbo-gt.jpg | 포르쉐 공식 | https://www.porsche.com/spain/ | 2026-12-19
+porsche-taycan-interior.jpg | 포르쉐 공식 뉴스룸 | https://newsroom.porsche.com/ | 2026-12-19
+bmw-m5.jpg | BMW Group 공식 프레스 | https://www.press.bmwgroup.com/canada/article/detail/T0443398EN/the-all-new-2025-bmw-m5?language=en | 2026-12-19, 번호판 블러
+toyota-prius.jpg | 토요타 공식 프레스룸 | https://pressroom.toyota.com/electrified-trailblazer-the-toyota-prius-celebrates-25-years-in-the-u-s/ | 2026-12-19
+kia-niro.jpg | 기아 공식 | https://www.kia.com/ | 2026-12-19, 번호판 블러
+ferrari-849.jpg | 페라리 공식 | https://www.ferrari.com/en-EN/auto/849-testarossa | 2026-12-19
