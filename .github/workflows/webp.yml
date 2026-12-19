@@ -1,0 +1,19 @@
+name: webp
+on: [push]
+permissions: {contents: write}
+jobs:
+  webp:
+    if: "!contains(github.event.head_commit.message, '[webp]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq webp imagemagick
+      - run: |
+          cd site/images
+          for f in *.jpg; do
+            [ -f "${f%.jpg}.webp" ] || cwebp -quiet -q 80 "$f" -o "${f%.jpg}.webp"
+            [ -f "${f%.jpg}-640.webp" ] || convert "$f" -resize 640x -quality 80 "${f%.jpg}-640.webp"
+          done
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add site/images/*.webp; git diff --cached --quiet || git commit -m "webp 생성 [webp]"; git push
