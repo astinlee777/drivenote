@@ -44,6 +44,9 @@ figure{margin:26px 0 8px}
 figure img{width:100%;border-radius:16px;display:block;border:1px solid var(--border)}
 figcaption{font-size:12.5px;color:var(--muted);text-align:right;margin-top:7px}
 .body p{font-size:16.5px;margin:16px 0}
+.body ul.checklist{list-style:none;margin:16px 0 20px;padding:0}
+.body ul.checklist li{position:relative;font-size:16.5px;line-height:1.65;margin:10px 0;padding-left:28px}
+.body ul.checklist li::before{content:"□";position:absolute;left:0;top:0;color:var(--accent);font-weight:700}
 .body h2{font-size:27px;line-height:1.4;font-weight:850;letter-spacing:-.01em;margin:36px 0 12px;padding-left:13px;border-left:4px solid var(--accent)}
 .body h3{font-size:17px;margin:24px 0 6px;font-weight:800}
 .list a{display:block;padding:14px 4px;border-bottom:1px solid var(--border)}
@@ -88,6 +91,35 @@ def extract_faqs(body):
             faqs+=parse_faq(txt)
     return faqs
 
+def render_paragraph(text):
+    """□ 체크리스트 항목을 한 문단에 붙이지 않고 항목별 리스트로 렌더링."""
+    text = text.strip()
+    if "□" not in text:
+        return f"<p>{highlight(text)}</p>"
+    preamble, _, rest = text.partition("□")
+    items = [x.strip() for x in re.split(r"\s*□\s*", "□" + rest) if x.strip()]
+    note = ""
+    if items:
+        last = items[-1]
+        # 마지막 항목 뒤 줄바꿈으로 이어지는 맺음말은 리스트 밖 문단으로
+        if "\n" in last:
+            last, _, tail = last.partition("\n")
+            items[-1] = last.strip()
+            note = " ".join(tail.split())
+        # '...있는가. 기준일 ...'처럼 항목 뒤에 붙은 기준일 맺음말 분리
+        m = re.search(r"\.\s+(기준일\s.+)$", items[-1], flags=re.S)
+        if m:
+            note = m.group(1).strip()
+            items[-1] = items[-1][:m.start() + 1].strip()
+    out = []
+    if preamble.strip():
+        out.append(f"<p>{highlight(preamble.strip())}</p>")
+    out.append('<ul class="checklist">' + "".join(
+        f"<li>{highlight(' '.join(x.split()))}</li>" for x in items) + "</ul>")
+    if note:
+        out.append(f"<p>{highlight(note)}</p>")
+    return "".join(out)
+
 def render_body(body):
     """본문 문법: '■ 소제목\\n본문' 또는 '■ 소제목 — 본문' = h2,
     '[사진: 경로 | 출처 캡션 | 대체텍스트]' = 본문 사진, '==문장==' = 형광펜."""
@@ -115,7 +147,7 @@ def render_body(body):
                     for q,a in faqs:
                         out.append(f"<h3>{esc(q)}</h3><p>{highlight(a)}</p>")
                 else:
-                    out.append(f"<p>{highlight(text.strip())}</p>")
+                    out.append(render_paragraph(text))
             continue
         if t.strip().startswith("Q. ") or re.match(r"Q\d+\.",t.strip()):
             faqs=parse_faq(t)
@@ -123,7 +155,7 @@ def render_body(body):
                 for q,a in faqs:
                     out.append(f"<h3>{esc(q)}</h3><p>{highlight(a)}</p>")
                 continue
-        out.append(f"<p>{highlight(t)}</p>")
+        out.append(render_paragraph(t))
     return "".join(out)
 
 def body_images(body):
