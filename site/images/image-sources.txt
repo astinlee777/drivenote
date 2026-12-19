@@ -54,3 +54,5 @@ bmw-m5.jpg | BMW Group 공식 프레스 | https://www.press.bmwgroup.com/canada/
 toyota-prius.jpg | 토요타 공식 프레스룸 | https://pressroom.toyota.com/electrified-trailblazer-the-toyota-prius-celebrates-25-years-in-the-u-s/ | 2026-12-19
 kia-niro.jpg | 기아 공식 | https://www.kia.com/ | 2026-12-19, 번호판 블러
 ferrari-849.jpg | 페라리 공식 | https://www.ferrari.com/en-EN/auto/849-testarossa | 2026-12-19
+porsche-taycan-front.jpg / porsche-taycan-rear.jpg / porsche-taycan-detail.jpg - 포르쉐 공식 타이칸 터보 GT 사진 크롭 확대 (2026-12-19, 동일 사진 반복 방지)
+bmw-x5-front.jpg - BMW 공식 X5 사진 크롭 확대 (2026-12-19, 동일 사진 반복 방지)
