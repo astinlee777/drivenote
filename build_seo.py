@@ -229,7 +229,7 @@ for p in posts:
         rel += [x for x in posts if x["id"] != p["id"] and x not in rel][:3 - len(rel)]
     url = f"{BASE}/posts/{p['id']}/"
     img_abs = f"{BASE}/{p['img']}" if p.get("img") else ""
-    alt = f"{p['title']} 관련 자동차 사진"
+    alt = p["alt"]
     ld = {
         "@type": "BlogPosting",
         "headline": p["title"], "description": p["summary"],
@@ -557,11 +557,11 @@ if 'application/rss+xml' not in idx:
 
 # 히어로 이미지 alt
 idx = idx.replace('<img class="hero-bg" src="images/bmw-x5.jpg" alt="">',
-                  '<img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5 도로 주행 사진">')
+                  '<img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5">')
 
 # 카드 alt 보완
 idx = idx.replace('alt="${esc(post.title)}" loading="lazy"',
-                  'alt="${esc(post.title)} 관련 자동차 사진" loading="lazy"')
+                  'alt="${esc(post.alt)}" loading="lazy"')
 
 # 카드들을 실제 <a href>로 (팝업 대신 글 페이지)
 idx = idx.replace(
@@ -651,19 +651,19 @@ if "function webpHTML" not in idx:
 function phHTML(post){""")
 idx = idx.replace(
   'const img = post.img ? `<img src="${esc(post.img)}" alt="${esc(post.title)} 관련 자동차 사진" loading="lazy">` : "🚗";',
-  'const img = post.img ? webpHTML(post.img, post.title+" 관련 자동차 사진") : "🚗";')
+  'const img = post.img ? webpHTML(post.img, post.alt) : "🚗";')
 idx = idx.replace(
   '<div class="cat-img"><img src="images/${imgs[c.name][0]}" alt="${c.name} 대표 자동차 사진" loading="lazy"></div>',
-  '<div class="cat-img">${webpHTML("images/"+imgs[c.name][0], c.name+" 대표 자동차 사진")}</div>')
+  '<div class="cat-img">${webpHTML("images/"+imgs[c.name][0], imgs[c.name][2])}</div>')
 idx = idx.replace(
   'if (m) return `<figure><img src="${esc(m[1])}" alt="${esc(m[3] || m[2])}" loading="lazy"><figcaption>${esc(m[2])}</figcaption></figure>`;',
   'if (m) return `<figure>${webpHTML(m[1], m[3] || m[2])}<figcaption>${esc(m[2])}</figcaption></figure>`;')
 # 히어로 정적 picture
 if 'images/bmw-x5.webp' not in idx:
     idx = idx.replace(
-      '<img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5 도로 주행 사진">',
+      '<img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5">',
       '<picture><source type="image/webp" srcset="images/bmw-x5-640.webp 640w, images/bmw-x5.webp 1200w" sizes="100vw">'
-      '<img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5 도로 주행 사진" fetchpriority="high"></picture>')
+      '<img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5" fetchpriority="high"></picture>')
 ensure_webp("images/bmw-x5.jpg")
 
 # noscript 정적 링크 목록 (JS 없이도 크롤러/방문자가 글 주소에 도달)

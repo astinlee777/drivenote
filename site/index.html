@@ -281,7 +281,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 
 <section class="hero" id="hero">
-    <picture><source type="image/webp" srcset="images/bmw-x5-640.webp 640w, images/bmw-x5.webp 1200w" sizes="100vw"><img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5 도로 주행 사진" fetchpriority="high"></picture>
+    <picture><source type="image/webp" srcset="images/bmw-x5-640.webp 640w, images/bmw-x5.webp 1200w" sizes="100vw"><img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5" fetchpriority="high"></picture>
     <div class="hero-in">
       <div class="hero-copy">
         <div class="kicker">DRIVE · NOTE</div>
@@ -406,7 +406,7 @@ function webpHTML(src,alt,cls=""){
 }
 function phHTML(post){
   const cap = post.src || "사진: 제조사 공식 이미지로 교체 예정";
-  const img = post.img ? webpHTML(post.img, post.title+" 관련 자동차 사진") : "🚗";
+  const img = post.img ? webpHTML(post.img, post.alt) : "🚗";
   return `<div class="ph" style="background:linear-gradient(135deg,hsl(${post.hue},55%,42%),hsl(${(post.hue+45)%360},60%,26%))">${img}<span class="cap">${esc(cap)}</span></div>`;
 }
 function metaHTML(p){ return `<div class="meta">${p.date} · ${p.read}분 읽기</div>`; }
@@ -569,9 +569,9 @@ const CAT_SLUG = {"수입차소식": "imported", "국산차소식": "domestic", 
 function renderCats(){
   $("#catGrid").innerHTML = CATEGORIES.map(c => {
     const n = POSTS.filter(p=>p.cat===c.name).length;
-    const imgs={"수입차소식":["bmw-x5.jpg","사진: BMW 공식"],"국산차소식":["hyundai-grandeur.jpg","사진: 현대자동차 공식"],"신차구매 가이드":["kia-ev6.jpg","사진: 기아 공식"],"자동차정보":["hyundai-tucson.jpg","사진: 현대자동차 공식"],"중고차정보":["kia-k5.jpg","사진: 기아 공식"],"블로그소식":["genesis-g80.jpg","사진: 제네시스 공식"]};
+    const imgs={"수입차소식":["bmw-x5.jpg","사진: BMW 공식","BMW X5"],"국산차소식":["hyundai-grandeur.jpg","사진: 현대자동차 공식","현대 그랜저"],"신차구매 가이드":["kia-ev6.jpg","사진: 기아 공식","기아 EV6"],"자동차정보":["hyundai-tucson.jpg","사진: 현대자동차 공식","현대 투싼"],"중고차정보":["kia-k5.jpg","사진: 기아 공식","기아 K5"],"블로그소식":["genesis-g80.jpg","사진: 제네시스 공식","제네시스 G80"]};
     return `<a class="cat-card" href="category/${CAT_SLUG[c.name]}/">
-      <div class="cat-img">${webpHTML("images/"+imgs[c.name][0], c.name+" 대표 자동차 사진")}</div><div style="padding:6px 20px 0;font-size:11px;color:var(--muted)">${imgs[c.name][1]}</div><div class="cat-body">${catIconHTML(c.name)}<h3>${c.name}</h3><p>${c.desc}</p>
+      <div class="cat-img">${webpHTML("images/"+imgs[c.name][0], imgs[c.name][2])}</div><div style="padding:6px 20px 0;font-size:11px;color:var(--muted)">${imgs[c.name][1]}</div><div class="cat-body">${catIconHTML(c.name)}<h3>${c.name}</h3><p>${c.desc}</p>
       <div class="cnt">글 ${n}편 보기 →</div></div></a>`;
   }).join("");
 }
