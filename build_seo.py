@@ -2,7 +2,7 @@
 """드라이브노트 SEO 빌드: posts.js에서 글별 정적 페이지, sitemap, favicon 생성 +
 홈 index.html에 실제 <a href> 링크/메타를 idempotent하게 패치.
 새 글 추가 후 재실행하면 된다. 외부 업로드는 하지 않는다."""
-import json, subprocess, html, pathlib, re
+import json, html, pathlib, re
 from datetime import datetime, timezone, timedelta
 from email.utils import format_datetime
 
@@ -18,10 +18,10 @@ CATS = [("수입차소식","imported","수입 신차 출시·가격·트림 변�
 ("블로그소식","blog-news","드라이브노트 운영 소식과 공지.")]
 CAT_SLUG = {n:slug for n,slug,_ in CATS}
 
-js = ("const fs=require('fs');const src=fs.readFileSync(process.argv[1],'utf8');"
-      "eval(src+';console.log(JSON.stringify(POSTS))')")
-posts = json.loads(subprocess.check_output(
-    ["node", "-e", js, str(SITE / "posts.js")], text=True))
+# posts.js의 POSTS 배열은 JSON 형식이라 코드 실행 없이 그대로 읽는다.
+_src = (SITE / "posts.js").read_text(encoding="utf-8")
+_start = _src.index("const POSTS = ") + len("const POSTS = ")
+posts, _ = json.JSONDecoder().raw_decode(_src[_start:])
 posts.sort(key=lambda p: (p["date"], p["id"]), reverse=True)
 
 CSS = """
@@ -53,6 +53,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:right;margin-top:7px}
 .list span{color:var(--muted);font-size:12.5px}
 .body mark{background:rgba(253,224,71,.88);color:#111827;padding:1px 4px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .body figure{margin:28px 0}
+.cta{margin-top:36px;border:1px solid var(--border);border-radius:16px;padding:20px;background:var(--surface)}.cta h2{font-size:18px;margin:0 0 8px}.cta p{color:var(--muted);font-size:14px;margin:0 0 14px}.cta a,.cta button{display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border-radius:999px;background:#0078d6;color:#fff;font-weight:700;font-size:14px;border:0;cursor:pointer}.cta button{background:transparent;border:1px solid var(--border);color:var(--text)}
 .related{margin-top:44px;border-top:1px solid var(--border);padding-top:22px}
 .body h3{text-decoration:underline;text-underline-offset:4px}.related h2{font-size:18px;margin-bottom:8px}
 .related a{display:flex;justify-content:space-between;gap:14px;padding:13px 4px;border-bottom:1px solid var(--border);font-size:15px;transition:color .18s}
@@ -65,6 +66,11 @@ footer{border-top:1px solid var(--border);background:var(--surface)}
 footer a{font-weight:800;color:var(--text)}
 """
 
+def img_dims(src):
+    try:
+        from PIL import Image
+        with Image.open(SITE/src) as im: return f' width="{im.width}" height="{im.height}"'
+    except Exception: return ""
 def highlight(text):
     """==문장== 마커를 형광펜 <mark>로 변환 (이스케이프 후 적용)."""
     return re.sub(r"==(.+?)==", r"<mark>\1</mark>", esc(text), flags=re.S)
@@ -129,7 +135,7 @@ def render_body(body):
         if m:
             src, cap = m.group(1), m.group(2)
             alt = m.group(3) or cap
-            out.append(f'<figure><img src="../../{esc(src)}" alt="{esc(alt)}" loading="lazy">'
+            out.append(f'<figure><img src="../../{esc(src)}" alt="{esc(alt)}" loading="lazy" decoding="async"{img_dims(src)}>'
                        f'<figcaption>{esc(cap)}</figcaption></figure>')
             continue
         if t.startswith("■"):
@@ -194,7 +200,7 @@ for p in posts:
     ld_json = json.dumps({"@context":"https://schema.org","@graph":graph}, ensure_ascii=False)
     figure = ""
     if p.get("img"):
-        figure = (f'<figure><img src="../../{esc(p["img"])}" alt="{esc(alt)}">'
+        figure = (f'<figure><img src="../../{esc(p["img"])}" alt="{esc(alt)}" fetchpriority="high" decoding="async"{img_dims(p["img"])}>'
                   f'<figcaption>{esc(p.get("src", ""))}</figcaption></figure>')
     related = "".join(
         f'<a href="../{r["id"]}/"><span style="color:inherit;font-size:15px;white-space:normal">{esc(r["title"])}</span>'
@@ -240,13 +246,14 @@ for p in posts:
 {figure}
 <div class="body">{body}</div>
 </article>
+<section class="cta"><h2>차 고르기, 숫자부터 확인하세요</h2><p>가격·제원·보조금은 기준일에 따라 달라집니다. 계약 전 제조사 공식 가격표로 다시 확인하고, 주식 숫자도 함께 보세요.</p><a href="https://grepmoney.com/" target="_blank" rel="noopener">그렙머니에서 주식 숫자 보기</a><a href="../../category/{CAT_SLUG.get(p['cat'],'')}/">{esc(p['cat'])} 글 더 보기</a><button onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='링크 복사됐어요'">이 글 링크 복사</button></section>
 <section class="related"><h2>함께 읽으면 좋은 글</h2>{related}</section>
 <a class="back" href="../../">← DRIVENOTE 홈으로 돌아가기</a>
 </main>
 <footer><div class="footer-in">
 <a href="../../">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
 사진은 제조사 공식 이미지만 사용하며, 기자 촬영 사진은 사용하지 않습니다. 번호판이 보이는 사진은 가리고 모든 사진에 출처를 표기합니다.<br>
-© 2026 DRIVENOTE · car.grepmoney.com · <a href="../../about/">소개</a> · <a href="../../contact/">문의</a> · <a href="../../privacy/">개인정보처리방침</a>
+© 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="../../about/">소개</a> · <a href="../../contact/">문의</a> · <a href="../../privacy/">개인정보처리방침</a>
 </div></footer>
 </body>
 </html>
@@ -279,7 +286,7 @@ def static_page(path, title, desc, body_html, depth=1):
 <main>{body_html}
 <a class="back" href="{rel}">← DRIVENOTE 홈으로 돌아가기</a></main>
 <footer><div class="footer-in"><a href="{rel}">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
-© 2026 DRIVENOTE · car.grepmoney.com · <a href="{rel}about/">소개</a> · <a href="{rel}contact/">문의</a> · <a href="{rel}privacy/">개인정보처리방침</a>
+© 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="{rel}about/">소개</a> · <a href="{rel}contact/">문의</a> · <a href="{rel}privacy/">개인정보처리방침</a>
 </div></footer></body></html>
 """
     d=SITE/path; d.mkdir(parents=True,exist_ok=True)
@@ -408,7 +415,7 @@ page404 = f"""<!DOCTYPE html>
 </main>
 <footer><div class="footer-in">
 <a href="/">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
-© 2026 DRIVENOTE · car.grepmoney.com
+© 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a>
 </div></footer>
 </body>
 </html>
