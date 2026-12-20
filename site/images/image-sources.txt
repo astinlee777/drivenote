@@ -283,3 +283,22 @@ images/tesla-modely-interior-a02.jpg | tesla-modely-interior | 원본: https://d
 images/toyota-prius-a01.jpg | toyota-prius | 원본: https://delivery.via.assetscs.toyota.com/adobe/assets/urn:aaid:aem:3f3a55d9-2d66-468d-b822-25359ed0cbc0/as/image.png?fmt=png-alpha%2Crgb%2Cnone
 images/porsche-taycan-turbo-s.jpg | 포르쉐 공식 뉴스룸 | 원본: https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/image_1290x726/dam/PME_local/2025/Products/Taycan-Press-Kit/Taycan/Static/PorscheXResonateMediaHouseDubai--6.jpg/jcr:content/PorscheXResonateMediaHouseDubai--6.jpg | 기사: https://newsroom.porsche.com/en_AE/2025/products/listicle-the-new-porsche-taycan.html | 2026-12-20, 번호판 픽셀화
 images/lamborghini-revuelto.jpg | 람보르기니 공식 | 원본: https://www.lamborghini.com/sites/it-en/files/DAM/lamborghini/facelift_2019/model_detail/revuelto/og.jpg | 2026-12-20
+
+2026-12-20 이미지·썸네일 정리 (PR):
+- 신형 일렉트릭 GLB 공식 보도사진 추가(2025-12-07 메르세데스-벤츠 'The all-new Mercedes-Benz GLB' press kit, media.mercedes-benz.com). 글 12·23의 흰 배경·구형 세대·타 브랜드 혼입 사진을 교체. 원본: https://api.media.mercedes-benz.com/jsonapi/image/deliver/<id>/1800
+  · benz-glb-ev01.jpg (id ca4c3f06-ae10-49c7-a65f-bc029f4a1fd6) — 번호판 픽셀화+블러
+  · benz-glb-ev02.jpg (id 3f613a55-db10-4b89-8185-61924c7e5fc9) — 번호판 픽셀화+블러
+  · benz-glb-ev03.jpg (id 217d6698-5e4b-4e17-97da-cb31b284053d) — 번호판 픽셀화+블러
+  · benz-glb-ev04.jpg (id 6430a8a6-6457-425c-ae8e-9e6a0798aa40) — 번호판 픽셀화+블러
+  · benz-glb-ev05.jpg (id 0880d01b-15d2-4708-ba3c-e241e066ab7f) — 실내(MB.OS), 번호판 없음
+  · benz-glb-ev06.jpg (id 9181fb3d-1f8c-42cd-9371-489ccc572fc5) — 번호판 픽셀화+블러
+  · benz-glb-ev07.jpg (id 0229ae13-0651-4005-8be8-c7db59371307) — 실내, 번호판 없음
+  · benz-glb-ev08.jpg (id da9a7e5a-a244-4ec5-a855-c0382944f11f) — 번호판 픽셀화+블러
+  · benz-glb-ev09.jpg (id 1012b9ac-7d8e-473a-b255-19b1d39445f6) — 번호판 픽셀화+블러
+  · benz-glb-ev10.jpg (id 3d0004fa-f361-441b-b63e-7fcf74f2ccd1) — 번호판 없음
+- 글 23 대표 이미지 benz-eclass.jpg: 메르세데스-벤츠 E클래스 공식 사진(media.mercedes-benz.com, id b060b4ee-6523-4f1f-bad4-d59039a801ba, 3_2_1024) — 번호판 픽셀화+블러
+- 흰 배경·흰 여백 사진을 배경 있는 공식 사진으로 교체(기존 보유분 재사용): kia-morning-v1, toyota-prius-v1, tesla-modely-v3(글 3), hyundai-grandeur-v1(글 4), kia-sorento-v1·kia-carnival-v1(글 5), tesla-modely-v1·v2(글 20), porsche-taycan-turbo-gt-v1(글 29 대표)
+- 흰 여백(레터박스) 잘라내기: hyundai-sonata-a01, hyundai-grandeur-a02, hyundai-grandeur-interior-a02, kia-ev6-a12
+- 번호판 추가 블러(기존 노출분): bmw-m5-a02, hyundai-avante-a08, hyundai-casper-a03, hyundai-casper-a07, hyundai-casper-a08, hyundai-palisade-a06, hyundai-santafe-a04, hyundai-sonata-a08, hyundai-sonata-a10, kia-carnival-a01, kia-niro-a01
+- 정리로 삭제(더 이상 참조 없음): benz-glb.jpg, benz-glb-a01~a05, benz-glb-interior-a01, benz-glb-v1, benz-glb-v2, tesla-modely-a02~a05, tesla-modely-a14, toyota-prius-a01, porsche-taycan-turbo-gt-a04, hyundai-grandeur-a12, kia-carnival-a06, kia-sorento-a09, kia-morning-a12
+- 첫 페이지 카드 썸네일 캡션(사진: … 공식) 제거, 카드 이미지 object-fit: cover 적용 (본문 상세 페이지의 출처 캡션은 유지)
