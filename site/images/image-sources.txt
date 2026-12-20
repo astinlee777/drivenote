@@ -302,3 +302,9 @@ images/lamborghini-revuelto.jpg | 람보르기니 공식 | 원본: https://www.l
 - 번호판 추가 블러(기존 노출분): bmw-m5-a02, hyundai-avante-a08, hyundai-casper-a03, hyundai-casper-a07, hyundai-casper-a08, hyundai-palisade-a06, hyundai-santafe-a04, hyundai-sonata-a08, hyundai-sonata-a10, kia-carnival-a01, kia-niro-a01
 - 정리로 삭제(더 이상 참조 없음): benz-glb.jpg, benz-glb-a01~a05, benz-glb-interior-a01, benz-glb-v1, benz-glb-v2, tesla-modely-a02~a05, tesla-modely-a14, toyota-prius-a01, porsche-taycan-turbo-gt-a04, hyundai-grandeur-a12, kia-carnival-a06, kia-sorento-a09, kia-morning-a12
 - 첫 페이지 카드 썸네일 캡션(사진: … 공식) 제거, 카드 이미지 object-fit: cover 적용 (본문 상세 페이지의 출처 캡션은 유지)
+
+2026-12-20 썸네일 중복 교체·홈 카드 이미지 로딩 수정:
+- 글 26(가장 강한 차 TOP3) 대표 이미지: porsche-taycan-turbo-gt.jpg(보라색 타이칸 터보 GT 스튜디오컷) → bmw-m5-a02.jpg(BMW 뉴 M5 공식 사진, BMW 미디어풀 P90575690, 후측면, 번호판 블러 처리분). 글 29(가장 빠른 차 TOP3)와 같은 차·같은 각도(보라색 타이칸)가 두 글 대표로 겹쳐서, 글 26의 3위 차종인 BMW M5로 교체(기존 보유 공식 사진 재사용, 본문에도 게재 중).
+- 글 11(겨울철 전기차 주행거리) 대표 이미지: hyundai-ioniq5-a07.jpg(전면 3/4) → hyundai-ioniq5-a04.jpg(현대 아이오닉 5 공식 측면 컷, 현대차그룹 미디어라이브러리). 글 20 대표(같은 아이오닉 5 전면 3/4)와 같은 차종·비슷한 각도가 홈 '인기 차종' 첫 화면에 나란히 보여 측면 각도로 교체(기존 보유 공식 사진 재사용, 번호판 노출 없음).
+- 사용하지 않게 된 porsche-taycan-turbo-gt.jpg, hyundai-ioniq5-a07.jpg는 파일은 남겨 두고 대표 이미지에서만 제외.
+- 홈 카드 썸네일(phHTML·분야 카드) loading="eager"로 변경(분야별 가로 레일에서 lazy 지연으로 이미지가 비어 보이던 문제 수정), .ph img 로딩 전 배경을 밝은 투명 처리, posts.js?v=20261220d.
