@@ -78,6 +78,14 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:right;margin-top:7px}
 footer{border-top:1px solid var(--border);background:var(--surface)}
 .footer-in{max-width:820px;margin:0 auto;padding:26px 20px;color:var(--muted);font-size:12.5px}
 footer a{font-weight:800;color:var(--text)}
+.body p a,.body li a,.body td a,.body th a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.body table{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px;line-height:1.55}
+.body table caption{caption-side:top;text-align:left;font-size:13px;font-weight:700;color:var(--muted);padding:12px 14px 8px}
+.body table th,.body table td{padding:10px 12px;border-top:1px solid var(--border);text-align:left;vertical-align:top;word-break:keep-all}
+.body table thead th{background:var(--surface2);color:var(--text);font-weight:800;border-top:0;white-space:nowrap}
+.body table tbody th{font-weight:700;color:var(--text);background:color-mix(in srgb,var(--surface2) 55%,transparent)}
+@media(max-width:620px){.body table{font-size:13.5px;min-width:440px}.body table th,.body table td{padding:9px 10px}}
 """
 
 ORG = {"@type":"Organization","@id":BASE+"/#org","name":"DRIVENOTE",
@@ -90,6 +98,15 @@ def img_dims(src):
         from PIL import Image
         with Image.open(SITE/src) as im: return f' width="{im.width}" height="{im.height}"'
     except Exception: return ""
+def img_size(src):
+    try:
+        from PIL import Image
+        with Image.open(SITE/src) as im: return im.width, im.height
+    except Exception: return None
+def og_image_size_tags(src):
+    sz = img_size(src) if src else None
+    if not sz: return ""
+    return f'\n<meta property="og:image:width" content="{sz[0]}">\n<meta property="og:image:height" content="{sz[1]}">'
 def ensure_webp(src):
     """jpg 옆에 같은 이름 .webp와 640w 축소본을 만든다(원본보다 오래됐을 때만)."""
     p = SITE/src
@@ -118,9 +135,35 @@ def picture(src, prefix, alt, loading="lazy", extra=""):
     srcset = ", ".join(f"{prefix}{esc(s)} {w}w" for s,w in sorted(webps,key=lambda x:x[1]))
     return (f'<picture><source type="image/webp" srcset="{srcset}" '
             f'sizes="(max-width:860px) 100vw, 820px">{img}</picture>')
+LINK_RE = re.compile(r"\[\[링크:\s*([^|\]\n]+?)\s*\|\s*(https?://[^\s\]|]+)\s*\]\]")
+
+def linkify(escaped):
+    """이스케이프된 문장 안의 [[링크: 문구 | URL]]을 외부 링크 <a>로 바꾼다."""
+    return LINK_RE.sub(
+        lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener noreferrer">{m.group(1)}</a>',
+        escaped)
+
 def highlight(text):
-    """==문장== 마커를 형광펜 <mark>로 변환 (이스케이프 후 적용)."""
-    return re.sub(r"==(.+?)==", r"<mark>\1</mark>", esc(text), flags=re.S)
+    """==문장== 마커를 형광펜 <mark>로, [[링크: 문구 | URL]]을 외부 출처 링크로 변환 (이스케이프 후 적용)."""
+    return re.sub(r"==(.+?)==", r"<mark>\1</mark>", linkify(esc(text)), flags=re.S)
+
+def render_table(marker):
+    """'[표: 제목\n헤더1 | 헤더2\n행1 | 값]' 마커를 가로 스크롤 가능한 <table>로 변환."""
+    inner = marker.strip()
+    if inner.startswith("[표:"): inner = inner[3:]
+    if inner.endswith("]"): inner = inner[:-1]
+    lines = [ln.strip() for ln in inner.strip().split("\n") if ln.strip()]
+    if len(lines) < 2: return ""
+    cap, rows = lines[0], [[c.strip() for c in ln.split("|")] for ln in lines[1:]]
+    head, body = rows[0], rows[1:]
+    out = ['<div class="tbl-wrap"><table>']
+    if cap: out.append(f'<caption>{esc(cap)}</caption>')
+    out.append('<thead><tr>' + ''.join(f'<th scope="col">{highlight(c)}</th>' for c in head) + '</tr></thead><tbody>')
+    for r in body:
+        cells = [f'<th scope="row">{highlight(r[0] if r else "")}</th>'] + [f'<td>{highlight(c)}</td>' for c in r[1:]]
+        out.append('<tr>' + ''.join(cells) + '</tr>')
+    out.append('</tbody></table></div>')
+    return ''.join(out)
 
 def parse_faq(text):
     """'Q. 질문? A. 답' 및 '### 질문?\\n답' 형태를 (질문,답) 목록으로. 실패 시 []."""
@@ -145,6 +188,7 @@ def parse_faq(text):
 def extract_faqs(body):
     faqs=[]
     for t in body:
+        if t.strip().startswith("[표:"): continue
         txt=t[1:].strip() if t.startswith("■") else t.strip()
         if "자주 묻는 질문" in txt.split("\n")[0] and "\n" in txt:
             faqs+=parse_faq(txt.split("\n",1)[1])
@@ -186,6 +230,9 @@ def render_body(body):
     '[사진: 경로 | 출처 캡션 | 대체텍스트]' = 본문 사진, '==문장==' = 형광펜."""
     out = []
     for t in body:
+        if t.strip().startswith("[표:"):
+            out.append(render_table(t))
+            continue
         m = re.match(r"\[사진:\s*([^|\]]+?)\s*\|\s*([^|\]]+?)(?:\s*\|\s*([^\]]+?))?\]$", t.strip())
         if m:
             src, cap = m.group(1), m.group(2)
@@ -229,6 +276,7 @@ for p in posts:
         rel += [x for x in posts if x["id"] != p["id"] and x not in rel][:3 - len(rel)]
     url = f"{BASE}/posts/{p['id']}/"
     img_abs = f"{BASE}/{p['img']}" if p.get("img") else ""
+    og_wh = og_image_size_tags(p.get("img", ""))
     alt = p["alt"]
     ld = {
         "@type": "BlogPosting",
@@ -276,7 +324,8 @@ for p in posts:
 <meta property="og:title" content="{esc(p['title'])}">
 <meta property="og:description" content="{esc(p['summary'])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{img_abs}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{img_abs}">{og_wh}
 <meta property="article:published_time" content="{p['date']}">
 <meta property="article:modified_time" content="{max(p['date'],TODAY)}">
 <meta property="article:section" content="{esc(p['cat'])}">
@@ -320,9 +369,24 @@ for p in posts:
 
 
 # ---- 정적 페이지: 글 목록/카테고리/소개/문의/개인정보 ----
-def static_page(path, title, desc, body_html, depth=1):
+STATIC_OG_IMG = "images/bmw-x5.jpg"
+
+def static_page(path, title, desc, body_html, depth=1, crumbs=None, items=None):
     url=f"{BASE}/{path}"
     rel="../"*depth
+    crumbs = crumbs or [("홈", BASE+"/"), (title, url)]
+    bc_id = url + "#breadcrumb"
+    web_page = {"@type":"WebPage","name":title,"description":desc,"url":url,"inLanguage":"ko",
+                "breadcrumb":{"@id":bc_id},
+                "isPartOf":{"@type":"WebSite","name":"DRIVENOTE","url":BASE+"/","publisher":{"@id":BASE+"/#org"}}}
+    graph = [ORG, web_page, {"@type":"BreadcrumbList","@id":bc_id,"itemListElement":[
+        {"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(crumbs)]}]
+    if items is not None:
+        graph.append({"@type":"ItemList","name":title,"numberOfItems":len(items),
+            "itemListOrder":"https://schema.org/ItemListOrderDescending",
+            "itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{BASE}/posts/{p['id']}/","name":p["title"]}
+                               for i,p in enumerate(items)]})
+    og_wh = og_image_size_tags(STATIC_OG_IMG)
     page=f"""<!DOCTYPE html>
 <html lang="ko" data-theme="dark"><head>
 {GTM_HEAD}
@@ -334,9 +398,9 @@ def static_page(path, title, desc, body_html, depth=1):
 <link rel="alternate" type="application/rss+xml" title="DRIVENOTE RSS" href="{rel}rss.xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="DRIVENOTE">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/images/bmw-x5.jpg">
+<meta property="og:url" content="{url}"><meta property="og:locale" content="ko_KR"><meta property="og:image" content="{BASE}/{STATIC_OG_IMG}">{og_wh}
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":[ORG,{"@type":"WebPage","name":title,"description":desc,"url":url,"inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"DRIVENOTE","url":BASE+"/","publisher":{"@id":BASE+"/#org"}}}]},ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
 {GTM_BODY}
 <header><div class="header-in"><a class="logo" href="{rel}">DRIVENOTE<span class="badge">블로그</span></a>
@@ -358,27 +422,32 @@ def post_list(items, rel):
 
 extra_urls=[]
 extra_urls.append((static_page("posts/","전체 글 목록","드라이브노트 전체 글 목록",
-  f"<h1>전체 글 목록</h1><p class=\"summary\">최신순 {len(posts)}편</p>"+post_list(posts,"../")),TODAY,"0.9"))
+  f"<h1>전체 글 목록</h1><p class=\"summary\">최신순 {len(posts)}편</p>"+post_list(posts,"../"),
+  crumbs=[("홈", BASE+"/"), ("전체 글 목록", BASE+"/posts/")], items=posts),TODAY,"0.9"))
 for name,slug,desc in CATS:
     items=[p for p in posts if p["cat"]==name]
     extra_urls.append((static_page(f"category/{slug}/",name,desc,
-      f'<h1>{esc(name)}</h1><p class="summary">{esc(desc)}</p>'+post_list(items,"../../"),depth=2),TODAY,"0.8"))
+      f'<h1>{esc(name)}</h1><p class="summary">{esc(desc)}</p>'+post_list(items,"../../"),depth=2,
+      crumbs=[("홈", BASE+"/"), (name, f"{BASE}/category/{slug}/")], items=items),TODAY,"0.8"))
 extra_urls.append((static_page("about/","블로그 소개","드라이브노트 소개와 운영 원칙, 사진 출처 규칙",
   """<h1>블로그 소개</h1><div class="body">
   <p>드라이브노트는 수입차·국산차 신차 소식부터 신차 구매 가이드, 자동차정보, 중고차 시세와 감가까지, 차를 고르는 순간에 필요한 판단 기준을 정리하는 블로그입니다.</p>
   <h2>운영 원칙</h2><p>가격·제원·출시 일정은 제조사 공식 발표와 공공기관 안내를 기준으로 쓰고 확인 시점을 함께 적습니다. 시세·할인처럼 시점마다 달라지는 숫자는 단정하지 않고 판단 기준과 확인 순서를 알려드립니다. 특정 제조사나 업체를 편들지 않고 차급·방식·조건으로 비교합니다.</p>
   <h2>사진 출처 규칙</h2><p>사진은 제조사 공식 이미지만 사용하고 기자가 촬영한 사진은 사용하지 않습니다. 번호판이 보이는 사진은 가리고 모든 사진에 출처를 표기합니다.</p>
-  <p>안내 캐릭터는 AI로 만든 가상 캐릭터이며 실존 인물이 아닙니다.</p></div>"""),TODAY,"0.6"))
+  <p>안내 캐릭터는 AI로 만든 가상 캐릭터이며 실존 인물이 아닙니다.</p></div>""",
+  crumbs=[("홈", BASE+"/"), ("블로그 소개", BASE+"/about/")]),TODAY,"0.6"))
 extra_urls.append((static_page("contact/","문의","드라이브노트 정정 요청·출처 문의·글감 제안 안내",
   """<h1>문의</h1><div class="body">
   <p>정정 요청, 출처 문의, 글감 제안은 홈의 글감 제안에서 제안 문구를 복사해 남겨 주세요. 확인이 필요한 내용은 공식 자료를 다시 확인한 뒤 반영합니다.</p>
-  <p>별도 문의 접수 채널은 준비 중입니다. 준비되는 대로 이 페이지에 안내하겠습니다.</p></div>"""),TODAY,"0.6"))
+  <p>별도 문의 접수 채널은 준비 중입니다. 준비되는 대로 이 페이지에 안내하겠습니다.</p></div>""",
+  crumbs=[("홈", BASE+"/"), ("문의", BASE+"/contact/")]),TODAY,"0.6"))
 extra_urls.append((static_page("privacy/","개인정보처리방침","드라이브노트 개인정보처리방침",
   """<h1>개인정보처리방침</h1><div class="body">
   <p>드라이브노트(car.grepmoney.com)는 방문자의 개인정보를 직접 수집하지 않습니다. 회원 가입, 댓글 계정, 문의 폼을 통한 개인정보 수집이 없습니다.</p>
   <h2>쿠키와 광고</h2><p>이 사이트는 다크 모드 설정 같은 화면 표시 설정을 방문자 브라우저에 저장할 수 있습니다. 방문 통계 측정을 위해 Google Tag Manager를 사용하며, 이를 통해 연결된 측정 도구가 쿠키를 사용할 수 있습니다. 향후 Google AdSense 등 제3자 광고가 도입되면 광고 사업자가 쿠키를 사용해 맞춤형 광고를 제공할 수 있습니다. 쿠키 사용 여부는 브라우저 설정에서 변경할 수 있습니다.</p>
   <h2>외부 링크</h2><p>글에 포함된 외부 사이트 링크의 개인정보 처리는 해당 사이트의 방침을 따릅니다.</p>
-  <p>이 방침은 2026년 12월 16일부터 적용되며, 2026년 12월 19일 방문 통계 측정 도구 내용을 반영해 개정했고, 내용이 바뀌면 이 페이지에 공지합니다.</p></div>"""),TODAY,"0.6"))
+  <p>이 방침은 2026년 12월 16일부터 적용되며, 2026년 12월 19일 방문 통계 측정 도구 내용을 반영해 개정했고, 내용이 바뀌면 이 페이지에 공지합니다.</p></div>""",
+  crumbs=[("홈", BASE+"/"), ("개인정보처리방침", BASE+"/privacy/")]),TODAY,"0.6"))
 
 # llms.txt
 llms=["# DRIVENOTE","","> 좋은 차보다, 나에게 맞는 차를 고르는 법. 수입차·국산차 신차 소식, 신차 구매 가이드, 자동차정보, 중고차 정보를 판단 기준 중심으로 정리하는 한국어 자동차 블로그.","",
@@ -389,13 +458,23 @@ llms=["# DRIVENOTE","","> 좋은 차보다, 나에게 맞는 차를 고르는 �
 (SITE/"llms.txt").write_text("\n".join(llms),encoding="utf-8")
 
 # llms-full.txt: 글 본문 전체(마커 제거)
+def plain_text(text):
+    t = LINK_RE.sub(lambda m: f"{m.group(1)} ({m.group(2)})", text)
+    return re.sub(r"==(.+?)==", r"\1", t, flags=re.S)
+
 def plain_body(body):
     out=[]
     for t in body:
+        if t.strip().startswith("[표:"):
+            inner=t.strip()[3:]
+            if inner.endswith("]"): inner=inner[:-1]
+            lines=[ln.strip() for ln in inner.strip().split("\n") if ln.strip()]
+            if lines: out.append("[표] "+lines[0]+"\n"+"\n".join(lines[1:]))
+            continue
         m=re.match(r"\[사진:\s*([^|\]]+?)\s*\|\s*([^|\]]+?)(?:\s*\|\s*([^\]]+?))?\]$",t.strip())
         if m:
             out.append(f"[{m.group(3) or m.group(2)} — {m.group(2)}]"); continue
-        txt=re.sub(r"==(.+?)==",r"\1",t.strip(),flags=re.S)
+        txt=plain_text(t.strip())
         if txt.startswith("■"): txt="## "+txt[1:].strip()
         out.append(txt)
     return "\n\n".join(out)
@@ -404,6 +483,40 @@ for p in posts:
     full += [f"# {p['title']}","",f"URL: {BASE}/posts/{p['id']}/ · 분류: {p['cat']} · 발행: {p['date']}","",
              p["summary"],"",plain_body(p["body"]),"","---",""]
 (SITE/"llms-full.txt").write_text("\n".join(full),encoding="utf-8")
+
+# ---- 홈 목록용 경량 데이터: posts-list.js(메타만) + posts-body.js(본문, 지연 로딩) ----
+_cat_block = _src[_src.index("const CATEGORIES = "):_src.index("const POSTS = ")].rstrip()
+# 홈 index.html의 popScore()와 같은 규칙: 제목+본문에서 인기 차종 키워드가 처음 나오는 순서(없으면 99)
+POP_KEYWORDS = ["모델 Y","투싼","아반떼","스포티지","쏘렌토","셀토스","레이","카니발","쏘나타","싼타페","그랜저"]
+def pop_score(p):
+    txt = p["title"] + " " + " ".join(p.get("body", []))
+    for i, k in enumerate(POP_KEYWORDS):
+        if k in txt: return i
+    return 99
+_meta = [dict({k: v for k, v in p.items() if k != "body"}, popScore=pop_score(p)) for p in posts]
+_img_dims = {}
+def _add_dim(rel):
+    if rel and rel not in _img_dims:
+        sz = img_size(rel)
+        if sz: _img_dims[rel] = [sz[0], sz[1]]
+for _p in posts:
+    _add_dim(_p.get("img", ""))
+    for _s in body_images(_p["body"]): _add_dim(_s)
+for _s in ("images/bmw-x5.jpg","images/hyundai-grandeur.jpg","images/kia-ev6.jpg",
+           "images/hyundai-tucson.jpg","images/kia-k5.jpg","images/genesis-g80.jpg"):
+    _add_dim(_s)
+_list_js = ("// 자동 생성 파일(build_seo.py): 홈 목록 렌더용 글 메타데이터와 이미지 치수입니다.\n"
+            "// 글 추가·수정은 posts.js를 고친 뒤 build_seo.py를 다시 실행하세요.\n"
+            + _cat_block + "\nconst POSTS = "
+            + json.dumps(_meta, ensure_ascii=False, separators=(",", ":")) + ";\n"
+            + "const IMG_DIMS = " + json.dumps(_img_dims, ensure_ascii=False, separators=(",", ":")) + ";\n")
+(SITE / "posts-list.js").write_text(_list_js, encoding="utf-8")
+_body_map = {str(p["id"]): p["body"] for p in posts}
+_body_js = ("// 자동 생성 파일(build_seo.py): 글 본문(홈 검색·모달용).\n"
+            "// 홈에서는 검색을 열거나 모달을 열 때만 지연 로딩합니다. 원본은 posts.js입니다.\n"
+            "const POST_BODIES = "
+            + json.dumps(_body_map, ensure_ascii=False, separators=(",", ":")) + ";\n")
+(SITE / "posts-body.js").write_text(_body_js, encoding="utf-8")
 
 # ads.txt: grepmoney.com 공개 ads.txt와 같은 게시자 ID (광고 카드 자체는 미삽입)
 (SITE/"ads.txt").write_text(
@@ -420,6 +533,10 @@ for p in posts:
 /images/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /posts.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/posts-list.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/posts-body.js
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /*.xml
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
@@ -614,6 +731,19 @@ home_ld = json.dumps({"@context":"https://schema.org","@graph":[
   ORG]}, ensure_ascii=False)
 idx = re.sub(r'<script type="application/ld\+json">.*?</script>',
              '<script type="application/ld+json">'+home_ld+'</script>', idx, count=1, flags=re.S)
+# 홈 스크립트를 경량 목록(posts-list.js)으로 (본문은 검색·모달에서 지연 로딩)
+if 'src="posts.js' in idx:
+    idx = idx.replace('src="posts.js', 'src="posts-list.js')
+
+# 홈 OG: locale·이미지 치수
+if 'property="og:locale"' not in idx:
+    _hero_sz = img_size("images/bmw-x5.jpg") or (1200, 800)
+    idx = idx.replace('<meta property="og:image" content="https://car.grepmoney.com/images/bmw-x5.jpg">',
+        '<meta property="og:locale" content="ko_KR">\n'
+        '<meta property="og:image" content="https://car.grepmoney.com/images/bmw-x5.jpg">\n'
+        f'<meta property="og:image:width" content="{_hero_sz[0]}">\n'
+        f'<meta property="og:image:height" content="{_hero_sz[1]}">')
+
 # 메뉴/푸터 실제 주소 링크
 idx = idx.replace('<button class="about-btn" onclick="openPage(\'about\')">블로그 소개</button>',
                   '<a class="about-btn" href="about/">블로그 소개</a>')
