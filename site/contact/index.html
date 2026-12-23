@@ -58,7 +58,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:right;margin-top:7px}
 .next-step{margin-top:34px;border:1px solid var(--border);border-radius:16px;padding:20px;background:var(--surface)}
 .next-step h2{font-size:18px;margin:0 0 6px}
 .next-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
-.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.next-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .next-card{display:block;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);transition:border-color .18s,transform .18s}
 .next-card:hover{border-color:var(--accent);transform:translateY(-1px)}
 .next-card strong{display:block;font-size:14.5px;margin-bottom:4px}
@@ -97,6 +97,33 @@ a.trust-badge:hover{border-color:var(--accent);color:var(--accent)}
 .inline-guide a{display:block}
 .inline-guide strong{display:block;font-size:15.5px;line-height:1.45}
 .inline-guide a>span:last-child{display:block;font-size:13px;color:var(--muted);line-height:1.55;margin-top:4px}
+/* 1초 핵심 요약 카드: grepmoney.com 종목 요약 카드의 지표 그리드·칩·신호등 톤을 DRIVENOTE 글 메타데이터에 맞춰 옮김 */
+.qs-card{margin:20px 0 6px;padding:18px 18px 14px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.qs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.qs-title{font-size:15.5px;font-weight:850;letter-spacing:-.01em;margin:0}
+.qs-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.qs-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.qs-lead{margin:0 0 12px;font-size:15.5px;line-height:1.65;color:#c7d2e0;word-break:keep-all}
+.qs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qs-metric{display:flex;flex-direction:column;gap:2px;min-width:0;padding:11px 12px;background:var(--surface2);border:1px solid transparent;border-radius:12px}
+a.qs-metric:hover{border-color:var(--accent)}
+.qs-label{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.qs-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--qs-dot,var(--accent));flex:none}
+.qs-value{font-size:16px;font-weight:850;letter-spacing:-.02em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.qs-sub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:11px;padding-top:10px;border-top:1px solid var(--border)}
+.qs-chips-label{font-size:11.5px;font-weight:800;color:var(--muted);margin-right:2px}
+.qs-chip{font-size:12.5px;font-weight:700;color:#c7d2e0;background:var(--surface2);border:1px solid var(--border);padding:4px 10px;border-radius:99px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-chip:hover{border-color:var(--accent);color:var(--accent)}
+.qs-metric.d-cool{--qs-dot:#7db4ff}.qs-metric.d-good{--qs-dot:#4ade80}.qs-metric.d-mild{--qs-dot:#a3e635}.qs-metric.d-fair{--qs-dot:#9aa8ba}.qs-metric.d-warm{--qs-dot:#fbbf24}
+.qs-metric.d-good .qs-value{color:#4ade80}.qs-metric.d-fair .qs-value{color:var(--muted)}
+.tone-cool{background:rgba(91,155,255,.18);color:#7db4ff}
+.tone-good{background:rgba(34,197,94,.16);color:#4ade80}
+.tone-mild{background:rgba(132,204,22,.15);color:#a3e635}
+.tone-fair{background:var(--surface2);color:var(--muted)}
+.tone-warm{background:rgba(245,158,11,.16);color:#fbbf24}
+.tone-hot{background:rgba(239,68,68,.16);color:#f87171}
+@media(max-width:620px){.qs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qs-lead{font-size:15px}}
 </style></head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFBTK23N"
@@ -109,5 +136,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p>별도 문의 접수 채널은 준비 중입니다. 준비되는 대로 이 페이지에 안내하겠습니다.</p></div>
 <a class="back" href="../">← DRIVENOTE 홈으로 돌아가기</a></main>
 <footer><div class="footer-in"><a href="../">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
-© 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="../about/">소개</a> · <a href="../contact/">문의</a> · <a href="../privacy/">개인정보처리방침</a>
+© 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="../calculator/">유지비 계산기</a> · <a href="../about/">소개</a> · <a href="../contact/">문의</a> · <a href="../privacy/">개인정보처리방침</a>
 </div></footer></body></html>

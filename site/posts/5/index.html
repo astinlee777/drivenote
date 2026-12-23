@@ -70,7 +70,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:right;margin-top:7px}
 .next-step{margin-top:34px;border:1px solid var(--border);border-radius:16px;padding:20px;background:var(--surface)}
 .next-step h2{font-size:18px;margin:0 0 6px}
 .next-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
-.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.next-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .next-card{display:block;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);transition:border-color .18s,transform .18s}
 .next-card:hover{border-color:var(--accent);transform:translateY(-1px)}
 .next-card strong{display:block;font-size:14.5px;margin-bottom:4px}
@@ -109,6 +109,33 @@ a.trust-badge:hover{border-color:var(--accent);color:var(--accent)}
 .inline-guide a{display:block}
 .inline-guide strong{display:block;font-size:15.5px;line-height:1.45}
 .inline-guide a>span:last-child{display:block;font-size:13px;color:var(--muted);line-height:1.55;margin-top:4px}
+/* 1초 핵심 요약 카드: grepmoney.com 종목 요약 카드의 지표 그리드·칩·신호등 톤을 DRIVENOTE 글 메타데이터에 맞춰 옮김 */
+.qs-card{margin:20px 0 6px;padding:18px 18px 14px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.qs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.qs-title{font-size:15.5px;font-weight:850;letter-spacing:-.01em;margin:0}
+.qs-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.qs-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.qs-lead{margin:0 0 12px;font-size:15.5px;line-height:1.65;color:#c7d2e0;word-break:keep-all}
+.qs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qs-metric{display:flex;flex-direction:column;gap:2px;min-width:0;padding:11px 12px;background:var(--surface2);border:1px solid transparent;border-radius:12px}
+a.qs-metric:hover{border-color:var(--accent)}
+.qs-label{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.qs-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--qs-dot,var(--accent));flex:none}
+.qs-value{font-size:16px;font-weight:850;letter-spacing:-.02em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.qs-sub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:11px;padding-top:10px;border-top:1px solid var(--border)}
+.qs-chips-label{font-size:11.5px;font-weight:800;color:var(--muted);margin-right:2px}
+.qs-chip{font-size:12.5px;font-weight:700;color:#c7d2e0;background:var(--surface2);border:1px solid var(--border);padding:4px 10px;border-radius:99px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-chip:hover{border-color:var(--accent);color:var(--accent)}
+.qs-metric.d-cool{--qs-dot:#7db4ff}.qs-metric.d-good{--qs-dot:#4ade80}.qs-metric.d-mild{--qs-dot:#a3e635}.qs-metric.d-fair{--qs-dot:#9aa8ba}.qs-metric.d-warm{--qs-dot:#fbbf24}
+.qs-metric.d-good .qs-value{color:#4ade80}.qs-metric.d-fair .qs-value{color:var(--muted)}
+.tone-cool{background:rgba(91,155,255,.18);color:#7db4ff}
+.tone-good{background:rgba(34,197,94,.16);color:#4ade80}
+.tone-mild{background:rgba(132,204,22,.15);color:#a3e635}
+.tone-fair{background:var(--surface2);color:var(--muted)}
+.tone-warm{background:rgba(245,158,11,.16);color:#fbbf24}
+.tone-hot{background:rgba(239,68,68,.16);color:#f87171}
+@media(max-width:620px){.qs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qs-lead{font-size:15px}}
 </style>
 </head>
 <body>
@@ -125,7 +152,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="cat-badge" href="../../category/domestic/">국산차소식</a>
 <h1>연말 국산차 할인, 혜택 구조를 읽는 법</h1>
 <div class="meta">드라이브노트 편집팀 · 발행 <time datetime="2026-12-10">2026-12-10</time> · 수정 <time datetime="2026-12-10">2026-12-10</time> · 6분 읽기</div>
-<p class="summary">재고 할인, 금융 혜택, 무상 옵션까지. 연말 구매 혜택을 같은 기준으로 비교하는 방법을 정리했습니다.</p>
+<section class="qs-card" aria-label="1초 핵심 요약"><div class="qs-head"><h2 class="qs-title">1초 핵심 요약</h2><span class="qs-pill tone-cool">편집팀 정리</span></div><p class="qs-lead">재고 할인, 금융 혜택, 무상 옵션까지. 연말 구매 혜택을 같은 기준으로 비교하는 방법을 정리했습니다.</p><div class="qs-grid"><a class="qs-metric d-cool" href="../../category/domestic/"><span class="qs-label">주제</span><strong class="qs-value">국산차소식</strong><span class="qs-sub">같은 분야 글 보기</span></a><div class="qs-metric d-good"><span class="qs-label">기준일</span><strong class="qs-value">2026-12-10</strong><span class="qs-sub">발행일 기준</span></div><div class="qs-metric d-mild"><span class="qs-label">분량</span><strong class="qs-value">6분 읽기</strong><span class="qs-sub">소제목 7개 · 약 3,629자</span></div><div class="qs-metric d-fair"><span class="qs-label">공식 출처</span><strong class="qs-value">0개</strong><span class="qs-sub">본문 링크 기준</span></div></div><div class="qs-chips"><span class="qs-chips-label">핵심 항목</span><a class="qs-chip" href="#sec-1">혜택의 세 가지 형태</a><a class="qs-chip" href="#sec-2">금액으로 환산해 비교하기</a><a class="qs-chip" href="#sec-3">재고 혜택이 커지는 이유</a></div></section>
 <div class="trust-row"><span class="trust-badge">기준일 2026-12-10</span><a class="trust-badge" href="../../about/">편집 원칙</a></div><p class="trust-note">제조사 공식 발표·공공기관 자료를 기준으로 정리했습니다. 가격·시세는 기준일 현재 참고용이며, 계약 전 공식 가격표를 다시 확인하세요.</p>
 <nav class="toc" aria-label="이 글의 목차"><div class="toc-title">이 글에서 확인할 것</div><ol><li><a href="#sec-1">혜택의 세 가지 형태</a></li><li><a href="#sec-2">금액으로 환산해 비교하기</a></li><li><a href="#sec-3">재고 혜택이 커지는 이유</a></li><li><a href="#sec-4">출고 시점이 만드는 차이</a></li><li><a href="#sec-5">연말 혜택 체크리스트</a></li><li><a href="#sec-6">자주 묻는 질문</a></li><li><a href="#sec-7">마무리: 판단 기준</a></li></ol></nav>
 <figure><picture><source type="image/webp" srcset="../../images/kia-carnival-a04-640.webp 640w, ../../images/kia-carnival-a04.webp 1600w" sizes="(max-width:860px) 100vw, 820px"><img src="../../images/kia-carnival-a04.jpg" alt="기아 카니발" loading="eager" decoding="async" fetchpriority="high" width="1600" height="1000"></picture><figcaption>사진: 기아 공식</figcaption></figure>
@@ -133,13 +160,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </article>
 <section class="cta"><h2>차 고르기, 숫자부터 확인하세요</h2><p>가격·제원·보조금은 기준일에 따라 달라집니다. 계약 전 제조사 공식 가격표로 다시 확인하세요.</p><a href="../../category/domestic/" data-track="category_click">국산차소식 글 더 보기</a><button type="button" id="copyLinkBtn">이 글 링크 복사</button></section>
 <section class="related"><h2>관련 가이드</h2><a href="../10/" data-track="related_click" data-position="bottom"><span style="color:inherit;font-size:15px;white-space:normal">투싼 풀체인지 소식이 뜨거운 이유</span><span>국산차소식</span></a><a href="../22/" data-track="related_click" data-position="bottom"><span style="color:inherit;font-size:15px;white-space:normal">성능점검기록부 읽는 법, 사고·교환·판금은 이 순서로 보세요</span><span>중고차정보</span></a><a href="../20/" data-track="related_click" data-position="bottom"><span style="color:inherit;font-size:15px;white-space:normal">전기차 보조금 5,000만원 기준 판정표 — 내 차가 걸리는지</span><span>신차구매 가이드</span></a></section>
-<section class="next-step" aria-label="유지비·구매 가이드·소식"><h2>이어서 확인할 가이드</h2><p class="next-sub">이 글과 함께 보면 판단이 쉬워지는 기준을 모았습니다.</p><div class="next-grid"><a class="next-card" href="../../category/car-info/" data-track="next_step_click"><strong>유지비·세금·보험</strong><span>연비·자동차세·보유 비용 기준</span></a><a class="next-card" href="../../category/buying-guide/" data-track="next_step_click"><strong>신차 구매 체크리스트</strong><span>견적·할인·출고 기간 확인 순서</span></a><a class="next-card" href="../../#suggestSec" data-track="next_step_click"><strong>글감 제안·정정 요청</strong><span>궁금한 주제를 남겨 주세요</span></a></div><p class="next-rss">새 글 소식은 <a href="../../rss.xml">RSS 피드</a>에서 받아볼 수 있습니다.</p></section>
+<section class="next-step" aria-label="유지비·구매 가이드·소식"><h2>이어서 확인할 가이드</h2><p class="next-sub">이 글과 함께 보면 판단이 쉬워지는 기준을 모았습니다.</p><div class="next-grid"><a class="next-card" href="../../calculator/" data-track="next_step_click"><strong>유지비 비교 계산기</strong><span>내연기관 vs 전기차 1년 비용</span></a><a class="next-card" href="../../category/car-info/" data-track="next_step_click"><strong>유지비·세금·보험</strong><span>연비·자동차세·보유 비용 기준</span></a><a class="next-card" href="../../category/buying-guide/" data-track="next_step_click"><strong>신차 구매 체크리스트</strong><span>견적·할인·출고 기간 확인 순서</span></a><a class="next-card" href="../../#suggestSec" data-track="next_step_click"><strong>글감 제안·정정 요청</strong><span>궁금한 주제를 남겨 주세요</span></a></div><p class="next-rss">새 글 소식은 <a href="../../rss.xml">RSS 피드</a>에서 받아볼 수 있습니다.</p></section>
 <a class="back" href="../../">← DRIVENOTE 홈으로 돌아가기</a>
 </main>
 <footer><div class="footer-in">
 <a href="../../">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
 사진은 제조사 공식 이미지만 사용하며, 기자 촬영 사진은 사용하지 않습니다. 번호판이 보이는 사진은 가리고 모든 사진에 출처를 표기합니다.<br>
-© 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="../../about/">소개</a> · <a href="../../contact/">문의</a> · <a href="../../privacy/">개인정보처리방침</a>
+© 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="../../calculator/">유지비 계산기</a> · <a href="../../about/">소개</a> · <a href="../../contact/">문의</a> · <a href="../../privacy/">개인정보처리방침</a>
 </div></footer>
 <script>(function(){window.dataLayer=window.dataLayer||[];document.querySelectorAll("[data-track]").forEach(function(el){el.addEventListener("click",function(){window.dataLayer.push({event:el.getAttribute("data-track"),post_id:5,link_url:el.getAttribute("href")||"",link_text:(el.textContent||"").trim().slice(0,80),position:el.getAttribute("data-position")||""});});});var b=document.getElementById("copyLinkBtn");if(b){b.addEventListener("click",function(){var ok=function(){window.dataLayer.push({event:"copy_link",post_id:5,page_path:location.pathname});};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(ok,function(){});}else{ok();}b.textContent="링크 복사됐어요";});}})();</script>
 </body>
