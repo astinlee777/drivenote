@@ -843,10 +843,131 @@ if 'images/bmw-x5.webp' not in idx:
       '<img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5" fetchpriority="high"></picture>')
 ensure_webp("images/bmw-x5.jpg")
 
-# noscript 정적 링크 목록 (JS 없이도 크롤러/방문자가 글 주소에 도달)
-noscript = ("<!-- seo-noscript:start -->\n<noscript><nav aria-label=\"전체 글 목록\">"
-            + "".join(f'<a href="posts/{p["id"]}/">{esc(p["title"])}</a> · ' for p in posts)
-            + "".join(f'<a href="category/{s}/">{n}</a> · ' for n,s,_ in CATS)
+# ---- 홈 정적 프리렌더: JS 없이도(그리고 크롤러 1차 HTML에서도) 최신 글·카테고리 링크가 보이도록 ----
+# 홈 스크립트(renderFeatured/renderPicks/renderPosts/renderNav/renderCats 등)가 만드는 것과 같은
+# 마크업을 컨테이너 안에 미리 채워 둔다. JS가 돌면 innerHTML을 같은 내용으로 다시 채우므로
+# 깜빡임·중복 없이 그대로 하이드레이트된다. 컨테이너별로 <!--seo-pre:ID:start/end--> 마커로 감싸
+# 재빌드 때마다 최신 글로 교체한다.
+def esc_js(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;").replace("'", "&#39;"))
+
+def pre_webp(src, alt, loading="lazy"):
+    webp = re.sub(r"\.jpe?g$", ".webp", src, flags=re.I)
+    small = re.sub(r"\.jpe?g$", "-640.webp", src, flags=re.I)
+    d = _img_dims.get(src)
+    dim = f' width="{d[0]}" height="{d[1]}"' if d else ""
+    return (f'<picture><source type="image/webp" srcset="{esc_js(small)} 640w, {esc_js(webp)} 1200w" '
+            f'sizes="(max-width:860px) 100vw, 820px"><img src="{esc_js(src)}" alt="{esc_js(alt)}"{dim} '
+            f'loading="{loading}" decoding="async"></picture>')
+
+def pre_ph(p):
+    img = pre_webp(p["img"], p["alt"], "eager") if p.get("img") else "🚗"
+    h = p["hue"]
+    return (f'<div class="ph" style="background:linear-gradient(135deg,hsl({h},55%,42%),'
+            f'hsl({(h+45)%360},60%,26%))">{img}</div>')
+
+def pre_meta(p):
+    return f'<div class="meta">{esc_js(p["date"])} · {p["read"]}분 읽기</div>'
+
+def pre_card_body(p):
+    return ('<div class="card-body">\n'
+            f'    <div class="card-topline"><span class="cat-badge">{esc_js(p["cat"])}</span>{pre_meta(p)}</div>\n'
+            f'    <h3>{esc_js(p["title"])}</h3><p class="card-summary">{esc_js(p["summary"])}</p>'
+            '<div class="card-actions"><span class="card-link">자세히 보기</span></div>\n'
+            '  </div>')
+
+def pre_card(p):
+    return f'<a class="card lux-card" href="posts/{p["id"]}/">{pre_ph(p)}{pre_card_body(p)}</a>'
+
+PRE_CAT_ICONS = {
+  "수입차소식": (210, '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/>'),
+  "국산차소식": (350, '<path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/>'),
+  "신차구매 가이드": (265, '<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/>'),
+  "자동차정보": (28, '<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/>'),
+  "중고차정보": (160, '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/><path d="M8.5 11h5M11 8.5v5"/>'),
+  "블로그소식": (42, '<path d="m3 11 14-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5"/>'),
+}
+PRE_CAT_IMGS = {"수입차소식": ("bmw-x5.jpg", "BMW X5"), "국산차소식": ("hyundai-grandeur.jpg", "현대 그랜저"),
+  "신차구매 가이드": ("kia-ev6.jpg", "기아 EV6"), "자동차정보": ("hyundai-tucson.jpg", "현대 투싼"),
+  "중고차정보": ("kia-k5.jpg", "기아 K5"), "블로그소식": ("genesis-g80.jpg", "제네시스 G80")}
+
+def pre_cat_icon(name):
+    h, svg = PRE_CAT_ICONS.get(name, (210, '<circle cx="12" cy="12" r="8"/>'))
+    return f'<div class="ic3d" style="--h:{h}"><svg viewBox="0 0 24 24">{svg}</svg></div>'
+
+def set_inner(html_src, cid, inner):
+    start = f'<!--seo-pre:{cid}:start-->'
+    end = f'<!--seo-pre:{cid}:end-->'
+    block = start + inner + end
+    if start in html_src:
+        return re.sub(re.escape(start) + r'.*?' + re.escape(end),
+                      lambda m: block, html_src, count=1, flags=re.S)
+    m = re.search(r'<[a-zA-Z0-9]+\b[^>]*\bid="' + re.escape(cid) + r'"[^>]*>', html_src)
+    if not m:
+        raise SystemExit(f"prerender: id={cid} not found in index.html")
+    return html_src[:m.end()] + block + html_src[m.end():]
+
+# 최신 글: 대표 1 + 히어로 최신 2 + 최신 목록 3 = 최신 6편
+feat = posts[0]
+hero_posts = posts[1:3]
+latest_posts = posts[3:6]
+top6_ids = {p["id"] for p in posts[:6]}
+pick_posts = [p for p in posts if p.get("pick") and p["id"] not in top6_ids][:3]
+_pg = sorted(posts, key=lambda p: pop_score(p))   # 홈 JS의 filtered() 기본 정렬과 같은 규칙
+postgrid_posts = _pg[:9]                            # PAGE_SIZE = 9
+
+# 대표 카드 href
+idx = re.sub(r'(<a class="feat-card lux-card" id="featCard"[^>]*\bhref=")[^"]*(")',
+             lambda m: m.group(1) + f'posts/{feat["id"]}/' + m.group(2), idx, count=1)
+idx = set_inner(idx, "featCard", pre_ph(feat) + pre_card_body(feat))
+
+idx = set_inner(idx, "heroLatest", "".join(
+    f'<a class="hero-latest-card lux-card" href="posts/{p["id"]}/">{pre_ph(p)}{pre_card_body(p)}</a>'
+    for p in hero_posts))
+idx = set_inner(idx, "latestList", "".join(
+    f'<a class="latest-item lux-card" href="posts/{p["id"]}/">{pre_ph(p)}{pre_card_body(p)}</a>'
+    for p in latest_posts))
+idx = set_inner(idx, "pickGrid", "".join(pre_card(p) for p in pick_posts))
+idx = set_inner(idx, "postGrid", "".join(pre_card(p) for p in postgrid_posts))
+idx = set_inner(idx, "postsCount", f'{len(posts)}편')
+
+nav_html = '<a class="active" href="posts/">전체</a>' + "".join(
+    f'<a class="" href="category/{slug}/">{esc_js(name)}</a>' for name, slug, _ in CATS)
+idx = set_inner(idx, "nav", nav_html)
+idx = set_inner(idx, "footerCats", "".join(
+    f'<a href="category/{slug}/">{esc_js(name)}</a>' for name, slug, _ in CATS))
+
+avg_read = int(sum(p["read"] for p in posts) / len(posts) + 0.5)
+stats_html = "".join(
+    f'<div class="stat"><b>{v}</b><span>{l}</span></div>' for v, l in (
+        (f'{len(posts)}편', '실전 가이드'), (f'{len(CATS)}개', '다루는 분야'),
+        (f'약 {avg_read}분', '글 한 편 평균')))
+idx = set_inner(idx, "stats", stats_html)
+
+cat_cards = []
+for name, slug, desc in CATS:
+    n = sum(1 for p in posts if p["cat"] == name)
+    fn, alt = PRE_CAT_IMGS[name]
+    cat_cards.append(
+        f'<a class="cat-card" href="category/{slug}/">\n'
+        f'      <div class="cat-img">{pre_webp("images/" + fn, alt, "eager")}</div>'
+        f'<div class="cat-body">{pre_cat_icon(name)}<h3>{esc_js(name)}</h3><p>{esc_js(desc)}</p>\n'
+        f'      <div class="cnt">글 {n}편 보기 →</div></div></a>')
+idx = set_inner(idx, "catGrid", "".join(cat_cards))
+
+PRE_TOPICS = ["하이브리드 vs 전기차 유지비", "첫차 보험료 줄이는 법", "겨울 타이어 교체 시기",
+              "중고차 성능점검표 읽는 법", "신차 할인 조건 비교"]
+idx = set_inner(idx, "chips", "".join(
+    f'<button class="chip" onclick="document.getElementById(\'suggestInput\').value=\'{t}\'">{t}</button>'
+    for t in PRE_TOPICS))
+
+# visible DOM에 이미 있는 글은 noscript 아카이브에서 빼 중복 링크를 없앤다
+pre_ids = {feat["id"]} | {p["id"] for p in hero_posts + latest_posts + pick_posts + postgrid_posts}
+
+# noscript 정적 링크 목록: JS를 끈 방문자도 나머지 글과 안내 페이지에 도달
+noscript = ("<!-- seo-noscript:start -->\n<noscript><nav aria-label=\"전체 글 목록(나머지)\">"
+            + "".join(f'<a href="posts/{p["id"]}/">{esc(p["title"])}</a> · ' for p in posts if p["id"] not in pre_ids)
             + '<a href="about/">소개</a> · <a href="contact/">문의</a> · <a href="privacy/">개인정보처리방침</a>'
             + "</nav></noscript>\n<!-- seo-noscript:end -->")
 if "seo-noscript:start" in idx:
