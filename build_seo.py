@@ -17,7 +17,8 @@ def post_lastmod(p):
     return p.get("updated") or p.get("date") or TODAY
 
 # 정적 페이지는 내용이 실제로 바뀐 날짜를 고정으로 둔다 (빌드할 때마다 TODAY로 바뀌지 않게)
-STATIC_LASTMOD = {"about/": "2026-12-16", "contact/": "2026-12-16", "privacy/": "2026-12-19"}
+STATIC_LASTMOD = {"about/": "2026-12-16", "contact/": "2026-12-16", "privacy/": "2026-12-19",
+                  "calculator/": "2026-12-24"}
 CATS = [("수입차소식","imported","수입 신차 출시·가격·트림 변화를 정리합니다."),
 ("국산차소식","domestic","현대·기아·제네시스 등 국산 신차 소식을 전합니다."),
 ("신차구매 가이드","buying-guide","견적·할인·출고 기간, 사기 전에 확인할 기준."),
@@ -84,7 +85,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:right;margin-top:7px}
 .next-step{margin-top:34px;border:1px solid var(--border);border-radius:16px;padding:20px;background:var(--surface)}
 .next-step h2{font-size:18px;margin:0 0 6px}
 .next-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
-.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.next-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .next-card{display:block;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);transition:border-color .18s,transform .18s}
 .next-card:hover{border-color:var(--accent);transform:translateY(-1px)}
 .next-card strong{display:block;font-size:14.5px;margin-bottom:4px}
@@ -123,6 +124,33 @@ a.trust-badge:hover{border-color:var(--accent);color:var(--accent)}
 .inline-guide a{display:block}
 .inline-guide strong{display:block;font-size:15.5px;line-height:1.45}
 .inline-guide a>span:last-child{display:block;font-size:13px;color:var(--muted);line-height:1.55;margin-top:4px}
+/* 1초 핵심 요약 카드: grepmoney.com 종목 요약 카드의 지표 그리드·칩·신호등 톤을 DRIVENOTE 글 메타데이터에 맞춰 옮김 */
+.qs-card{margin:20px 0 6px;padding:18px 18px 14px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.qs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.qs-title{font-size:15.5px;font-weight:850;letter-spacing:-.01em;margin:0}
+.qs-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.qs-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.qs-lead{margin:0 0 12px;font-size:15.5px;line-height:1.65;color:#c7d2e0;word-break:keep-all}
+.qs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qs-metric{display:flex;flex-direction:column;gap:2px;min-width:0;padding:11px 12px;background:var(--surface2);border:1px solid transparent;border-radius:12px}
+a.qs-metric:hover{border-color:var(--accent)}
+.qs-label{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.qs-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--qs-dot,var(--accent));flex:none}
+.qs-value{font-size:16px;font-weight:850;letter-spacing:-.02em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.qs-sub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:11px;padding-top:10px;border-top:1px solid var(--border)}
+.qs-chips-label{font-size:11.5px;font-weight:800;color:var(--muted);margin-right:2px}
+.qs-chip{font-size:12.5px;font-weight:700;color:#c7d2e0;background:var(--surface2);border:1px solid var(--border);padding:4px 10px;border-radius:99px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-chip:hover{border-color:var(--accent);color:var(--accent)}
+.qs-metric.d-cool{--qs-dot:#7db4ff}.qs-metric.d-good{--qs-dot:#4ade80}.qs-metric.d-mild{--qs-dot:#a3e635}.qs-metric.d-fair{--qs-dot:#9aa8ba}.qs-metric.d-warm{--qs-dot:#fbbf24}
+.qs-metric.d-good .qs-value{color:#4ade80}.qs-metric.d-fair .qs-value{color:var(--muted)}
+.tone-cool{background:rgba(91,155,255,.18);color:#7db4ff}
+.tone-good{background:rgba(34,197,94,.16);color:#4ade80}
+.tone-mild{background:rgba(132,204,22,.15);color:#a3e635}
+.tone-fair{background:var(--surface2);color:var(--muted)}
+.tone-warm{background:rgba(245,158,11,.16);color:#fbbf24}
+.tone-hot{background:rgba(239,68,68,.16);color:#f87171}
+@media(max-width:620px){.qs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qs-lead{font-size:15px}}
 """
 
 ORG_DESC = "좋은 차보다, 나에게 맞는 차를 고르는 법. 수입차·국산차 신차 소식, 신차 구매 가이드, 자동차정보, 중고차 정보를 판단 기준 중심으로 정리하는 한국어 자동차 블로그."
@@ -428,6 +456,36 @@ for p in posts:
     trust_row = ('<div class="trust-row">' + "".join(trust_badges) + '</div>'
                  '<p class="trust-note">제조사 공식 발표·공공기관 자료를 기준으로 정리했습니다. '
                  '가격·시세는 기준일 현재 참고용이며, 계약 전 공식 가격표를 다시 확인하세요.</p>')
+    # 1초 핵심 요약 카드: 글의 실제 메타데이터(분류·기준일·분량·소제목·출처 링크 수)만으로 만든 중립 배지.
+    # 점수·등급처럼 보이는 값은 만들지 않고, 확인 가능한 사실만 신호등 톤으로 보여 준다.
+    if source_count >= 2:
+        qs_pill = f'<span class="qs-pill tone-good">공식 출처 {source_count}개 확인</span>'
+    elif source_count == 1:
+        qs_pill = '<span class="qs-pill tone-mild">공식 출처 1개 확인</span>'
+    else:
+        qs_pill = '<span class="qs-pill tone-cool">편집팀 정리</span>'
+    qs_chars = sum(len(t) for t in p["body"])
+    qs_date_sub = "본문에 명시된 기준일" if _dm else "발행일 기준"
+    qs_metrics = (
+        f'<a class="qs-metric d-cool" href="../../category/{CAT_SLUG.get(p["cat"], "")}/">'
+        f'<span class="qs-label">주제</span><strong class="qs-value">{esc(p["cat"])}</strong>'
+        f'<span class="qs-sub">같은 분야 글 보기</span></a>'
+        f'<div class="qs-metric d-good"><span class="qs-label">기준일</span>'
+        f'<strong class="qs-value">{esc(base_date)}</strong><span class="qs-sub">{qs_date_sub}</span></div>'
+        f'<div class="qs-metric d-mild"><span class="qs-label">분량</span>'
+        f'<strong class="qs-value">{p["read"]}분 읽기</strong><span class="qs-sub">소제목 {len(heads)}개 · 약 {qs_chars:,}자</span></div>'
+        f'<div class="qs-metric d-{"good" if source_count else "fair"}"><span class="qs-label">공식 출처</span>'
+        f'<strong class="qs-value">{source_count}개</strong><span class="qs-sub">본문 링크 기준</span></div>'
+    )
+    qs_chips = ""
+    if heads:
+        qs_chips = ('<div class="qs-chips"><span class="qs-chips-label">핵심 항목</span>'
+                    + "".join(f'<a class="qs-chip" href="#sec-{i+1}">{esc(h)}</a>' for i, h in enumerate(heads[:3]))
+                    + '</div>')
+    qs_card = (f'<section class="qs-card" aria-label="1초 핵심 요약"><div class="qs-head">'
+               f'<h2 class="qs-title">1초 핵심 요약</h2>{qs_pill}</div>'
+               f'<p class="qs-lead">{esc(p["summary"])}</p>'
+               f'<div class="qs-grid">{qs_metrics}</div>{qs_chips}</section>')
     toc = ('<nav class="toc" aria-label="이 글의 목차"><div class="toc-title">이 글에서 확인할 것</div><ol>'
            + "".join(f'<li><a href="#sec-{i+1}">{h}</a></li>' for i, h in enumerate(heads))
            + '</ol></nav>') if heads else ""
@@ -442,6 +500,7 @@ for p in posts:
         '<section class="next-step" aria-label="유지비·구매 가이드·소식"><h2>이어서 확인할 가이드</h2>'
         '<p class="next-sub">이 글과 함께 보면 판단이 쉬워지는 기준을 모았습니다.</p>'
         '<div class="next-grid">'
+        '<a class="next-card" href="../../calculator/" data-track="next_step_click"><strong>유지비 비교 계산기</strong><span>내연기관 vs 전기차 1년 비용</span></a>'
         '<a class="next-card" href="../../category/car-info/" data-track="next_step_click"><strong>유지비·세금·보험</strong><span>연비·자동차세·보유 비용 기준</span></a>'
         '<a class="next-card" href="../../category/buying-guide/" data-track="next_step_click"><strong>신차 구매 체크리스트</strong><span>견적·할인·출고 기간 확인 순서</span></a>'
         '<a class="next-card" href="../../#suggestSec" data-track="next_step_click"><strong>글감 제안·정정 요청</strong><span>궁금한 주제를 남겨 주세요</span></a>'
@@ -502,7 +561,7 @@ for p in posts:
 <a class="cat-badge" href="../../category/{CAT_SLUG.get(p['cat'],'')}/">{esc(p['cat'])}</a>
 <h1>{esc(p['title'])}</h1>
 <div class="meta">드라이브노트 편집팀 · 발행 <time datetime="{p['date']}">{p['date']}</time> · 수정 <time datetime="{lastmod}">{lastmod}</time> · {p['read']}분 읽기</div>
-<p class="summary">{esc(p['summary'])}</p>
+{qs_card}
 {trust_row}
 {toc}
 {figure}
@@ -516,7 +575,7 @@ for p in posts:
 <footer><div class="footer-in">
 <a href="../../">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
 사진은 제조사 공식 이미지만 사용하며, 기자 촬영 사진은 사용하지 않습니다. 번호판이 보이는 사진은 가리고 모든 사진에 출처를 표기합니다.<br>
-© 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="../../about/">소개</a> · <a href="../../contact/">문의</a> · <a href="../../privacy/">개인정보처리방침</a>
+© 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="../../calculator/">유지비 계산기</a> · <a href="../../about/">소개</a> · <a href="../../contact/">문의</a> · <a href="../../privacy/">개인정보처리방침</a>
 </div></footer>
 {post_script}
 </body>
@@ -567,11 +626,420 @@ def static_page(path, title, desc, body_html, depth=1, crumbs=None, items=None):
 <main>{body_html}
 <a class="back" href="{rel}">← DRIVENOTE 홈으로 돌아가기</a></main>
 <footer><div class="footer-in"><a href="{rel}">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
-© 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="{rel}about/">소개</a> · <a href="{rel}contact/">문의</a> · <a href="{rel}privacy/">개인정보처리방침</a>
+© 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="{rel}calculator/">유지비 계산기</a> · <a href="{rel}about/">소개</a> · <a href="{rel}contact/">문의</a> · <a href="{rel}privacy/">개인정보처리방침</a>
 </div></footer></body></html>
 """
     d=SITE/path; d.mkdir(parents=True,exist_ok=True)
     (d/"index.html").write_text(page,encoding="utf-8")
+    return url
+
+# ---- 자동차 유지비 계산기 (/calculator/): 100% 클라이언트 계산 정적 도구 페이지 ----
+CALC_TITLE = "자동차 유지비 계산기: 내연기관차 vs 전기차 연간 비용 비교"
+CALC_DESC = ("월 주행거리·연비·유가·충전요금을 넣으면 내연기관차와 전기차의 1년 에너지비와 "
+             "세금·보험 등 고정비를 나란히 비교하는 무료 계산기입니다. 입력값은 브라우저 안에서만 계산됩니다.")
+CALC_FAQS = [
+    ("전기차가 유지비가 정말 더 싼가요?",
+     "에너지비만 보면 같은 주행거리에서 전기차가 낮게 나오는 경우가 많습니다. 다만 차량 가격·감가, "
+     "보험료, 타이어·정비비, 충전 환경에 따라 실제 부담은 달라집니다. 이 계산기는 에너지비와 세금·보험 등 "
+     "연간 고정비만 단순 비교합니다."),
+    ("기본값은 어떤 기준인가요?",
+     "월 1,200km, 복합연비 13km/L, 휘발유 1,650원/L, 전비 5.5km/kWh, 충전요금 300원/kWh처럼 "
+     "단순 참고용 예상치를 넣어 두었습니다. 실제 금액은 차량 표시값·주유 영수증·보험 및 세금 고지서의 "
+     "숫자로 바꿔 주세요."),
+    ("완속·급속 충전요금이 다른데 어떻게 넣나요?",
+     "주로 이용하는 충전 방식의 평균 단가를 넣으세요. 완속과 급속 요금이 다르면 실제로 더 많이 쓰는 "
+     "요금에 가깝게 넣으면 됩니다."),
+]
+
+def calculator_page():
+    url = BASE + "/calculator/"
+    faq_ld = {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+        for q, a in CALC_FAQS]}
+    graph = [ORG,
+             {"@type": "WebPage", "@id": url + "#webpage", "name": CALC_TITLE, "description": CALC_DESC,
+              "url": url, "inLanguage": "ko",
+              "breadcrumb": {"@id": url + "#breadcrumb"},
+              "isPartOf": {"@type": "WebSite", "name": "DRIVENOTE", "url": BASE + "/",
+                           "publisher": {"@id": BASE + "/#org"}}},
+             {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+                 {"@type": "ListItem", "position": 1, "name": "홈", "item": BASE + "/"},
+                 {"@type": "ListItem", "position": 2, "name": "유지비 계산기", "item": url}]},
+             faq_ld]
+    ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    og_wh = og_image_size_tags(STATIC_OG_IMG)
+    faq_html = "".join(f"<dt>{esc(q)}</dt><dd>{esc(a)}</dd>" for q, a in CALC_FAQS)
+    _kw = ("유지비", "전기차", "자동차세", "보험", "연비", "보조금")
+    _rel = [p for p in posts if any(k in p["title"] or k in p["summary"] for k in _kw)][:2]
+    rel_html = "".join(
+        f'<li><a href="../posts/{p["id"]}/" data-track="next_step_click">{esc(p["title"])}</a></li>' for p in _rel)
+    calc_css = """
+:root{--bg:#f5f7fa;--surface:#fff;--surface2:#edf1f6;--text:#111827;--muted:#64748b;--border:#dde3ec;--accent:#2563eb;--accent-soft:#e8effe;--shadow:0 8px 28px rgba(15,23,42,.09)}
+html[data-theme="dark"]{--bg:#070b12;--surface:#0e141f;--surface2:#151e2c;--text:#f4f7fb;--muted:#9aa8ba;--border:#223047;--accent:#5b9bff;--accent-soft:#122743;--shadow:0 10px 30px rgba(0,0,0,.32)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px)}
+.header-in{max-width:820px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;gap:10px}
+.logo{font-weight:900;font-size:20px;letter-spacing:.4px;white-space:nowrap}
+.logo .badge{background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:6px}
+.home-link{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--muted);border:1px solid var(--border);padding:7px 14px;border-radius:99px}
+.icon-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--border);flex:none}
+.icon-btn svg{width:18px;height:18px;stroke:var(--text);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:820px;margin:0 auto;padding:32px 20px 60px}
+.crumbs{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.crumbs a{text-decoration:underline;text-underline-offset:3px}
+.cat-badge{display:inline-block;font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:99px}
+h1{font-size:clamp(26px,4.5vw,36px);line-height:1.3;letter-spacing:-.02em;margin:12px 0 10px;font-weight:900}
+.summary{font-size:16px;color:var(--muted);margin:0 0 14px;word-break:keep-all}
+.trust-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.trust-badge{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--border);padding:4px 10px;border-radius:99px}
+.trust-badge.warm{color:#b45309;background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.38)}
+html[data-theme="dark"] .trust-badge.warm{color:#fbbf24}
+a.trust-badge:hover{border-color:var(--accent);color:var(--accent)}
+.calc-card,.result-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
+.calc-card{padding:20px 18px 12px}
+.result-card{padding:20px 18px;margin-top:18px}
+.calc-block{padding:14px 0 10px;border-top:1px dashed var(--border)}
+.calc-block:first-child{border-top:0;padding-top:0}
+.calc-block h2{font-size:16px;font-weight:850;display:flex;align-items:center;gap:8px}
+.calc-block h2 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:900;background:var(--accent-soft);color:var(--accent);flex:none}
+.calc-block p.hint{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 4px}
+.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:12.5px;font-weight:700;color:var(--muted)}
+.field .inp{display:flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);padding:0 12px}
+.field .inp:focus-within{border-color:var(--accent)}
+.field input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--text);font:inherit;font-weight:800;font-size:17px;padding:11px 0;outline:none;font-variant-numeric:tabular-nums}
+.field .unit{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.calc-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0 8px}
+.calc-actions p{font-size:12px;color:var(--muted)}
+.reset-btn{font-size:12.5px;font-weight:700;border:1px solid var(--border);border-radius:99px;padding:7px 14px;color:var(--muted)}
+.reset-btn:hover{border-color:var(--accent);color:var(--accent)}
+.res-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.res-head h2{font-size:17px;font-weight:850}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.pill.tone-good{background:rgba(34,197,94,.15);color:#15803d}
+.pill.tone-warm{background:rgba(245,158,11,.16);color:#b45309}
+.pill.tone-cool{background:var(--accent-soft);color:var(--accent)}
+.pill.tone-fair{background:var(--surface2);color:var(--muted)}
+html[data-theme="dark"] .pill.tone-good{background:rgba(34,197,94,.16);color:#4ade80}
+html[data-theme="dark"] .pill.tone-warm{background:rgba(245,158,11,.16);color:#fbbf24}
+.res-lead{font-size:13.5px;color:var(--muted);margin:0 0 14px;word-break:keep-all}
+.res-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.res-metric{background:var(--surface2);border-radius:13px;padding:11px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.res-metric span{font-size:11.5px;color:var(--muted)}
+.res-metric strong{font-size:16.5px;font-weight:850;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.res-metric strong.good{color:#15803d}
+html[data-theme="dark"] .res-metric strong.good{color:#4ade80}
+.res-metric strong.warm{color:#b45309}
+html[data-theme="dark"] .res-metric strong.warm{color:#fbbf24}
+.res-metric small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:14px;line-height:1.55}
+caption{caption-side:top;text-align:left;font-size:13px;font-weight:700;color:var(--muted);padding:11px 13px 8px}
+th,td{padding:10px 12px;border-top:1px solid var(--border);text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+thead th{background:var(--surface2);font-weight:800;border-top:0}
+tbody th{font-weight:700}
+tbody td small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+tbody tr.sum th,tbody tr.sum td{font-weight:850}
+tbody tr.sum th{color:var(--accent)}
+.res-note{font-size:12px;line-height:1.65;color:var(--muted);margin-top:12px;word-break:keep-all}
+.calc-faq{margin-top:34px}
+.calc-faq h2{font-size:19px;font-weight:850;margin-bottom:8px}
+.calc-faq dt{font-size:15px;font-weight:800;margin-top:14px}
+.calc-faq dd{font-size:14px;color:var(--muted);margin:4px 0 0;word-break:keep-all}
+.calc-info{margin-top:28px;border-top:1px solid var(--border);padding-top:18px}
+.calc-info h2{font-size:16.5px;font-weight:850;margin-bottom:8px}
+.calc-info ul{padding-left:18px;color:var(--muted);font-size:13.5px;display:grid;gap:4px}
+.calc-info a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.back{display:inline-block;margin-top:30px;font-weight:700;font-size:14px;border:1px solid var(--border);padding:10px 20px;border-radius:99px}
+footer{border-top:1px solid var(--border);background:var(--surface);margin-top:46px}
+.footer-in{max-width:820px;margin:0 auto;padding:24px 20px;color:var(--muted);font-size:12.5px}
+footer a{font-weight:800;color:var(--text)}
+@media(max-width:620px){.fields,.fields.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field input{font-size:16px}.res-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-card,.result-card{padding:16px 14px}}
+"""
+    calc_js = """
+(function(){
+  var DEFAULTS={drive:1200,years:5,iceEff:13,fuelPrice:1650,iceFixed:900000,evEff:5.5,elecPrice:300,evFixed:800000};
+  var IDS=Object.keys(DEFAULTS);
+  var $=function(id){return document.getElementById(id);};
+  var fmt=function(n){return Math.round(n).toLocaleString('ko-KR');};
+  var won=function(n){return fmt(n)+'원';};
+  function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0;}
+  function compute(v){
+    var years=Math.max(1,v.years||1);
+    var annual=v.drive*12;
+    var iceE=v.iceEff>0?annual/v.iceEff*v.fuelPrice:null;
+    var evE=v.evEff>0?annual/v.evEff*v.elecPrice:null;
+    var iceT=iceE===null?null:iceE+v.iceFixed;
+    var evT=evE===null?null:evE+v.evFixed;
+    var diff=(iceT===null||evT===null)?null:iceT-evT;
+    return {annual:annual,years:years,
+      iceEnergy:iceE,evEnergy:evE,iceTotal:iceT,evTotal:evT,diff:diff,
+      icePer100:(iceE===null||!annual)?null:iceE/annual*100,
+      evPer100:(evE===null||!annual)?null:evE/annual*100,
+      icePeriod:iceT===null?null:iceT*years,evPeriod:evT===null?null:evT*years};
+  }
+  function cellDiff(d){
+    if(d===null||!isFinite(d)||Math.round(d)===0) return '-';
+    var label=d>0?'전기차 저렴':'내연기관차 저렴';
+    return fmt(d)+'원<small>'+label+'</small>';
+  }
+  function render(v){
+    var r=compute(v);
+    var pill=$('verdictPill'), lead=$('verdictLead');
+    var ok=r.diff!==null&&isFinite(r.diff);
+    var base=ok?Math.max(r.iceTotal,r.evTotal):0;
+    if(!ok){pill.className='pill tone-cool';pill.textContent='연비·전비를 1 이상 입력해 주세요';}
+    else if(Math.abs(r.diff)<base*0.01){pill.className='pill tone-cool';pill.textContent='1년 비용이 거의 같아요';}
+    else if(r.diff>0){pill.className='pill tone-good';pill.textContent='전기차가 1년에 '+won(r.diff)+' 저렴';}
+    else{pill.className='pill tone-warm';pill.textContent='내연기관차가 1년에 '+won(-r.diff)+' 저렴';}
+    if(ok&&Math.abs(r.diff)>=base*0.01){
+      lead.textContent='월 '+fmt(v.drive)+'km(연 '+fmt(r.annual)+'km) 기준, '+r.years+'년 누적 차이는 '+won(Math.abs(r.diff)*r.years)+'입니다. 차량 가격·감가·정비비는 제외한 단순 참고용 예상치입니다.';
+    }else if(ok){
+      lead.textContent='입력한 조건에서는 1년 비용 차이가 거의 없습니다. 단순 참고용 예상치입니다.';
+    }else{
+      lead.textContent='연비나 전비가 0이면 에너지비를 계산할 수 없습니다.';
+    }
+    var dcls=ok?(r.diff>0?'good':'warm'):'';
+    $('mIce').textContent=r.iceTotal===null?'-':won(r.iceTotal);
+    $('mIceSub').textContent=r.iceTotal===null?'연비를 확인해 주세요':'에너지 '+won(r.iceEnergy)+' + 고정비 '+won(v.iceFixed);
+    $('mEv').textContent=r.evTotal===null?'-':won(r.evTotal);
+    $('mEvSub').textContent=r.evTotal===null?'전비를 확인해 주세요':'에너지 '+won(r.evEnergy)+' + 고정비 '+won(v.evFixed);
+    $('mDiff').textContent=ok?won(Math.abs(r.diff)):'-';
+    $('mDiff').className=dcls;
+    $('mDiffSub').textContent=ok?(Math.abs(r.diff)<base*0.01?'거의 같음':(r.diff>0?'전기차가 저렴':'내연기관차가 저렴')):'-';
+    $('mPer').textContent=ok?won(Math.abs(r.diff)*r.years):'-';
+    $('mPer').className=dcls;
+    $('mPerSub').textContent=r.years+'년 단순 합산';
+    $('tAnnual').textContent=fmt(r.annual)+'km';
+    $('tIceRate').textContent=fmt(v.fuelPrice)+'원/L';
+    $('tEvRate').textContent=fmt(v.elecPrice)+'원/kWh';
+    $('tIce100').textContent=r.icePer100===null?'-':won(r.icePer100);
+    $('tEv100').textContent=r.evPer100===null?'-':won(r.evPer100);
+    $('tD100').innerHTML=cellDiff(r.icePer100===null||r.evPer100===null?null:r.icePer100-r.evPer100);
+    $('tIceE').textContent=r.iceEnergy===null?'-':won(r.iceEnergy);
+    $('tEvE').textContent=r.evEnergy===null?'-':won(r.evEnergy);
+    $('tDE').innerHTML=cellDiff(r.iceEnergy===null||r.evEnergy===null?null:r.iceEnergy-r.evEnergy);
+    $('tIceF').textContent=won(v.iceFixed);
+    $('tEvF').textContent=won(v.evFixed);
+    $('tDF').innerHTML=cellDiff(v.iceFixed-v.evFixed);
+    $('tIceT').textContent=r.iceTotal===null?'-':won(r.iceTotal);
+    $('tEvT').textContent=r.evTotal===null?'-':won(r.evTotal);
+    $('tDT').innerHTML=cellDiff(r.diff);
+    $('tIceP').textContent=r.icePeriod===null?'-':won(r.icePeriod);
+    $('tEvP').textContent=r.evPeriod===null?'-':won(r.evPeriod);
+    $('tDP').innerHTML=cellDiff(ok?r.diff*r.years:null);
+    $('tIceM').textContent=r.iceTotal===null?'-':won(r.iceTotal/12);
+    $('tEvM').textContent=r.evTotal===null?'-':won(r.evTotal/12);
+    $('tDM').innerHTML=cellDiff(ok?r.diff/12:null);
+    $('tCap').textContent=String(r.years)+'년 기준 비교 (연 주행 '+fmt(r.annual)+'km)';
+    return r;
+  }
+  function read(){
+    var v={};IDS.forEach(function(id){v[id]=num(id);});
+    v.years=Math.max(1,Math.round(v.years));
+    return v;
+  }
+  var timer=null;
+  function schedule(){
+    if(timer)clearTimeout(timer);
+    timer=setTimeout(function(){
+      var r=render(read());
+      if(r.diff!==null){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'calculator_calc',ice_annual:Math.round(r.iceTotal),ev_annual:Math.round(r.evTotal),annual_diff:Math.round(r.diff)});}
+    },600);
+  }
+  IDS.forEach(function(id){$(id).addEventListener('input',schedule);});
+  $('resetBtn').addEventListener('click',function(){IDS.forEach(function(id){$(id).value=DEFAULTS[id];});render(read());});
+  document.querySelectorAll('[data-track]').forEach(function(el){
+    el.addEventListener('click',function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:el.getAttribute('data-track'),page_path:location.pathname,link_url:el.getAttribute('href')||'',link_text:(el.textContent||'').trim().slice(0,80)});});
+  });
+  function setTheme(t){document.documentElement.dataset.theme=t;$('themeToggle').innerHTML=t==='dark'?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';try{localStorage.setItem('drivenote-theme',t);}catch(e){}}
+  $('themeToggle').addEventListener('click',function(){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');});
+  var saved=null;try{saved=localStorage.getItem('drivenote-theme');}catch(e){}
+  setTheme(saved||'dark');
+  render(read());
+})();
+"""
+    page = ("""<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<script>try{var t=localStorage.getItem('drivenote-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+__GTM_HEAD__
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__TITLE__ | DRIVENOTE</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__URL__">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="DRIVENOTE RSS" href="../rss.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DRIVENOTE">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__URL__">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="__BASE__/__OGIMG__">__OGWH__
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">__LD__</script>
+<style>__CSS__</style>
+</head>
+<body>
+__GTM_BODY__
+<header><div class="header-in">
+<a class="logo" href="../">DRIVENOTE<span class="badge">도구</span></a>
+<a class="home-link" href="../">홈으로</a>
+<button class="icon-btn" id="themeToggle" type="button" aria-label="다크 모드 전환"></button>
+</div></header>
+<main>
+<nav class="crumbs" aria-label="위치"><a href="../">홈</a> › <span>유지비 계산기</span></nav>
+<span class="cat-badge">자동차 도구</span>
+<h1>내연기관차 vs 전기차<br>연간 유지비 계산기</h1>
+<p class="summary">월 주행거리와 연비·유가·충전요금을 넣으면 내연기관차와 전기차의 1년 에너지비와 세금·보험 등 고정비를 나란히 비교합니다. 입력값은 서버로 보내지 않고 브라우저 안에서만 계산합니다.</p>
+<div class="trust-row"><span class="trust-badge warm">단순 참고용 예상치</span><span class="trust-badge">브라우저에서만 계산</span><span class="trust-badge">업데이트 2026-12-24</span><a class="trust-badge" href="../about/">편집 원칙</a></div>
+
+<section class="calc-card" aria-label="유지비 입력">
+<div class="calc-block">
+<h2><span class="n">1</span>주행 조건</h2>
+<div class="fields">
+<div class="field"><label for="drive">월 평균 주행거리</label><div class="inp"><input id="drive" type="number" inputmode="numeric" min="0" step="50" value="1200"><span class="unit">km</span></div></div>
+<div class="field"><label for="years">비교 기간</label><div class="inp"><input id="years" type="number" inputmode="numeric" min="1" max="20" step="1" value="5"><span class="unit">년</span></div></div>
+</div>
+</div>
+<div class="calc-block">
+<h2><span class="n">2</span>내연기관차</h2>
+<p class="hint">차량 표시 복합연비와 주유소 가격을 넣으세요.</p>
+<div class="fields">
+<div class="field"><label for="iceEff">복합연비</label><div class="inp"><input id="iceEff" type="number" inputmode="decimal" min="0" step="0.1" value="13"><span class="unit">km/L</span></div></div>
+<div class="field"><label for="fuelPrice">휘발유 가격</label><div class="inp"><input id="fuelPrice" type="number" inputmode="numeric" min="0" step="10" value="1650"><span class="unit">원/L</span></div></div>
+<div class="field"><label for="iceFixed">1년 세금·보험 등 고정비</label><div class="inp"><input id="iceFixed" type="number" inputmode="numeric" min="0" step="10000" value="900000"><span class="unit">원</span></div></div>
+</div>
+</div>
+<div class="calc-block">
+<h2><span class="n">3</span>전기차</h2>
+<p class="hint">차량 표시 전비와 주로 쓰는 충전요금을 넣으세요.</p>
+<div class="fields">
+<div class="field"><label for="evEff">전비</label><div class="inp"><input id="evEff" type="number" inputmode="decimal" min="0" step="0.1" value="5.5"><span class="unit">km/kWh</span></div></div>
+<div class="field"><label for="elecPrice">충전 전기요금</label><div class="inp"><input id="elecPrice" type="number" inputmode="numeric" min="0" step="10" value="300"><span class="unit">원/kWh</span></div></div>
+<div class="field"><label for="evFixed">1년 세금·보험 등 고정비</label><div class="inp"><input id="evFixed" type="number" inputmode="numeric" min="0" step="10000" value="800000"><span class="unit">원</span></div></div>
+</div>
+</div>
+<div class="calc-actions"><p>기본값은 단순 참고용 예상치입니다. 실제 고지서·표시값으로 바꿔 보세요.</p><button class="reset-btn" id="resetBtn" type="button">기본값으로 되돌리기</button></div>
+</section>
+
+<section class="result-card" aria-label="비교 결과">
+<div class="res-head"><h2>비교 결과</h2><span class="pill tone-fair" id="verdictPill" aria-live="polite">계산 중…</span></div><p class="res-lead" id="verdictLead" aria-live="polite"></p>
+<div class="res-grid">
+<div class="res-metric"><span>내연기관차 1년 합계</span><strong id="mIce">-</strong><small id="mIceSub"></small></div>
+<div class="res-metric"><span>전기차 1년 합계</span><strong id="mEv">-</strong><small id="mEvSub"></small></div>
+<div class="res-metric"><span>1년 차이</span><strong id="mDiff">-</strong><small id="mDiffSub"></small></div>
+<div class="res-metric"><span>누적 차이</span><strong id="mPer">-</strong><small id="mPerSub"></small></div>
+</div>
+<div class="tbl-wrap"><table>
+<caption id="tCap">비교</caption>
+<thead><tr><th scope="col">항목</th><th scope="col">내연기관차</th><th scope="col">전기차</th><th scope="col">차이(내연−전기)</th></tr></thead>
+<tbody>
+<tr><th scope="row">연간 주행거리</th><td id="tAnnual">-</td><td>같음</td><td>-</td></tr>
+<tr><th scope="row">에너지 단가</th><td id="tIceRate">-</td><td id="tEvRate">-</td><td>-</td></tr>
+<tr><th scope="row">100km당 에너지비</th><td id="tIce100">-</td><td id="tEv100">-</td><td id="tD100">-</td></tr>
+<tr><th scope="row">1년 에너지비</th><td id="tIceE">-</td><td id="tEvE">-</td><td id="tDE">-</td></tr>
+<tr><th scope="row">1년 고정비(세금·보험 등)</th><td id="tIceF">-</td><td id="tEvF">-</td><td id="tDF">-</td></tr>
+<tr class="sum"><th scope="row">1년 합계</th><td id="tIceT">-</td><td id="tEvT">-</td><td id="tDT">-</td></tr>
+<tr class="sum"><th scope="row">누적 합계</th><td id="tIceP">-</td><td id="tEvP">-</td><td id="tDP">-</td></tr>
+<tr><th scope="row">월 평균(1년 합계÷12)</th><td id="tIceM">-</td><td id="tEvM">-</td><td id="tDM">-</td></tr>
+</tbody>
+</table></div>
+<p class="res-note">계산식: 연간 주행거리 = 월 주행거리 × 12 · 에너지비 = 연간 주행거리 ÷ 연비(전비) × 단가 · 합계 = 에너지비 + 고정비. 차량 구입 가격, 감가, 정비·타이어·소모품, 세금·보험료의 연도별 변동, 충전 손실은 반영하지 않았습니다. 기본값은 단순 참고용 예상치이므로 계약·예산 판단은 실제 고지서와 견적으로 확인하세요.</p>
+</section>
+
+<section class="calc-faq">
+<h2>자주 묻는 질문</h2>
+<dl>__FAQ__</dl>
+</section>
+
+<div class="calc-info">
+<h2>같이 보면 좋은 글</h2>
+<ul>
+<li><a href="../category/car-info/" data-track="next_step_click">자동차정보: 유지비·세금·보험·소모품 기준</a></li>
+<li><a href="../category/buying-guide/" data-track="next_step_click">신차구매 가이드: 견적·할인·출고 기간 확인 순서</a></li>
+__REL__
+</ul>
+</div>
+<a class="back" href="../">← DRIVENOTE 홈으로 돌아가기</a>
+</main>
+<footer><div class="footer-in">
+<a href="../">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
+© 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="../calculator/">유지비 계산기</a> · <a href="../about/">소개</a> · <a href="../contact/">문의</a> · <a href="../privacy/">개인정보처리방침</a>
+</div></footer>
+<script>__JS__</script>
+</body>
+</html>
+""".replace("__GTM_HEAD__", GTM_HEAD).replace("__GTM_BODY__", GTM_BODY)
+      .replace("__TITLE__", esc(CALC_TITLE)).replace("__DESC__", esc(CALC_DESC))
+      .replace("__URL__", url).replace("__BASE__", BASE).replace("__OGIMG__", STATIC_OG_IMG)
+      .replace("__OGWH__", og_wh).replace("__LD__", ld_json)
+      .replace("__CSS__", calc_css).replace("__FAQ__", faq_html).replace("__REL__", rel_html)
+      .replace("__JS__", calc_js))
+    # JS 없이(크롤러·느린 연결)도 기본값 결과가 보이도록 초기 HTML에 기본값 계산 결과를 미리 채운다.
+    # 계산 규칙은 페이지 안 스크립트의 compute()와 같다.
+    D = dict(drive=1200, years=5, iceEff=13.0, fuelPrice=1650, iceFixed=900000, evEff=5.5, elecPrice=300, evFixed=800000)
+    wonf = lambda n: f"{int(n + 0.5):,}원"
+    _ann = D["drive"] * 12
+    _ie = _ann / D["iceEff"] * D["fuelPrice"]
+    _ve = _ann / D["evEff"] * D["elecPrice"]
+    _it = _ie + D["iceFixed"]
+    _vt = _ve + D["evFixed"]
+    _df = _it - _vt
+    _dcls = "good" if _df > 0 else "warm"
+    _dsub = "전기차가 저렴" if _df > 0 else "내연기관차가 저렴"
+    _pilltxt = (f"전기차가 1년에 {wonf(_df)} 저렴" if _df > 0 else f"내연기관차가 1년에 {wonf(-_df)} 저렴")
+    _leadtxt = (f"월 {D['drive']:,}km(연 {_ann:,}km) 기준, {D['years']}년 누적 차이는 {wonf(abs(_df) * D['years'])}입니다. "
+                "차량 가격·감가·정비비는 제외한 단순 참고용 예상치입니다.")
+    _dc = lambda d: f"{int(d + 0.5):,}원<small>{_dsub}</small>"
+    for _a, _b in [
+        ('<span class="pill tone-fair" id="verdictPill" aria-live="polite">계산 중…</span>',
+         f'<span class="pill tone-{_dcls}" id="verdictPill">{_pilltxt}</span>'),
+        ('<p class="res-lead" id="verdictLead" aria-live="polite"></p>',
+         f'<p class="res-lead" id="verdictLead" aria-live="polite">{_leadtxt}</p>'),
+        ('<strong id="mIce">-</strong>', f'<strong id="mIce">{wonf(_it)}</strong>'),
+        ('<small id="mIceSub"></small>', f'<small id="mIceSub">에너지 {wonf(_ie)} + 고정비 {wonf(D["iceFixed"])}</small>'),
+        ('<strong id="mEv">-</strong>', f'<strong id="mEv">{wonf(_vt)}</strong>'),
+        ('<small id="mEvSub"></small>', f'<small id="mEvSub">에너지 {wonf(_ve)} + 고정비 {wonf(D["evFixed"])}</small>'),
+        ('<strong id="mDiff">-</strong>', f'<strong id="mDiff" class="{_dcls}">{wonf(abs(_df))}</strong>'),
+        ('<small id="mDiffSub"></small>', f'<small id="mDiffSub">{_dsub}</small>'),
+        ('<strong id="mPer">-</strong>', f'<strong id="mPer" class="{_dcls}">{wonf(abs(_df) * D["years"])}</strong>'),
+        ('<small id="mPerSub"></small>', f'<small id="mPerSub">{D["years"]}년 단순 합산</small>'),
+        ('<caption id="tCap">비교</caption>', f'<caption id="tCap">{D["years"]}년 기준 비교 (연 주행 {_ann:,}km)</caption>'),
+        ('<td id="tAnnual">-</td>', f'<td id="tAnnual">{_ann:,}km</td>'),
+        ('<td id="tIceRate">-</td>', f'<td id="tIceRate">{D["fuelPrice"]:,}원/L</td>'),
+        ('<td id="tEvRate">-</td>', f'<td id="tEvRate">{D["elecPrice"]:,}원/kWh</td>'),
+        ('<td id="tIce100">-</td>', f'<td id="tIce100">{wonf(_ie / _ann * 100)}</td>'),
+        ('<td id="tEv100">-</td>', f'<td id="tEv100">{wonf(_ve / _ann * 100)}</td>'),
+        ('<td id="tD100">-</td>', f'<td id="tD100">{_dc(_ie / _ann * 100 - _ve / _ann * 100)}</td>'),
+        ('<td id="tIceE">-</td>', f'<td id="tIceE">{wonf(_ie)}</td>'),
+        ('<td id="tEvE">-</td>', f'<td id="tEvE">{wonf(_ve)}</td>'),
+        ('<td id="tDE">-</td>', f'<td id="tDE">{_dc(_ie - _ve)}</td>'),
+        ('<td id="tIceF">-</td>', f'<td id="tIceF">{wonf(D["iceFixed"])}</td>'),
+        ('<td id="tEvF">-</td>', f'<td id="tEvF">{wonf(D["evFixed"])}</td>'),
+        ('<td id="tDF">-</td>', f'<td id="tDF">{_dc(D["iceFixed"] - D["evFixed"])}</td>'),
+        ('<td id="tIceT">-</td>', f'<td id="tIceT">{wonf(_it)}</td>'),
+        ('<td id="tEvT">-</td>', f'<td id="tEvT">{wonf(_vt)}</td>'),
+        ('<td id="tDT">-</td>', f'<td id="tDT">{_dc(_df)}</td>'),
+        ('<td id="tIceP">-</td>', f'<td id="tIceP">{wonf(_it * D["years"])}</td>'),
+        ('<td id="tEvP">-</td>', f'<td id="tEvP">{wonf(_vt * D["years"])}</td>'),
+        ('<td id="tDP">-</td>', f'<td id="tDP">{_dc(_df * D["years"])}</td>'),
+        ('<td id="tIceM">-</td>', f'<td id="tIceM">{wonf(_it / 12)}</td>'),
+        ('<td id="tEvM">-</td>', f'<td id="tEvM">{wonf(_vt / 12)}</td>'),
+        ('<td id="tDM">-</td>', f'<td id="tDM">{_dc(_df / 12)}</td>'),
+    ]:
+        page = page.replace(_a, _b)
+    d = SITE / "calculator"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(page, encoding="utf-8")
     return url
 
 def post_list(items, rel):
@@ -609,13 +1077,14 @@ extra_urls.append((static_page("privacy/","개인정보처리방침","드라이�
   <h2>외부 링크</h2><p>글에 포함된 외부 사이트 링크의 개인정보 처리는 해당 사이트의 방침을 따릅니다.</p>
   <p>이 방침은 2026년 12월 16일부터 적용되며, 2026년 12월 19일 방문 통계 측정 도구 내용을 반영해 개정했고, 내용이 바뀌면 이 페이지에 공지합니다.</p></div>""",
   crumbs=[("홈", BASE+"/"), ("개인정보처리방침", BASE+"/privacy/")]),STATIC_LASTMOD["privacy/"],"0.6"))
+extra_urls.append((calculator_page(),STATIC_LASTMOD["calculator/"],"0.7"))
 
 # llms.txt
 llms=["# DRIVENOTE","","> 좋은 차보다, 나에게 맞는 차를 고르는 법. 수입차·국산차 신차 소식, 신차 구매 가이드, 자동차정보, 중고차 정보를 판단 기준 중심으로 정리하는 한국어 자동차 블로그.","",
 "사진은 제조사 공식 이미지만 사용하고 출처를 표기합니다. 가격·시세 등 변하는 숫자는 글의 기준일 현재 참고 자료입니다.","",
 "## 카테고리",""]+[f"- [{n}]({BASE}/category/{s}/): {d}" for n,s,d in CATS]+["","## 전체 글",""]+[
  f"- [{p['title']}]({BASE}/posts/{p['id']}/): {p['summary']}" for p in posts]+["","## 안내","",
- f"- [소개]({BASE}/about/)",f"- [문의]({BASE}/contact/)",f"- [개인정보처리방침]({BASE}/privacy/)",f"- [RSS]({BASE}/rss.xml)",
+ f"- [소개]({BASE}/about/)",f"- [유지비 계산기]({BASE}/calculator/)",f"- [문의]({BASE}/contact/)",f"- [개인정보처리방침]({BASE}/privacy/)",f"- [RSS]({BASE}/rss.xml)",
  f"- [전체 글 본문(llms-full.txt)]({BASE}/llms-full.txt)",""]
 (SITE/"llms.txt").write_text("\n".join(llms),encoding="utf-8")
 
