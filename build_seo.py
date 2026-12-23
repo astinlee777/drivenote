@@ -10,6 +10,14 @@ SITE = pathlib.Path.home() / "workspace/drivenote/site"
 BASE = "https://car.grepmoney.com"
 esc = lambda s: html.escape(str(s), quote=True)
 TODAY = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
+
+# sitemap lastmod용 글 날짜: posts.js에 updated(실제 수정일)가 있으면 그 값, 없으면 발행일.
+# 예전에는 max(발행일, TODAY)를 써서 재빌드할 때마다 모든 글·정적 페이지가 빌드일로 바뀌었다.
+def post_lastmod(p):
+    return p.get("updated") or p.get("date") or TODAY
+
+# 정적 페이지는 내용이 실제로 바뀐 날짜를 고정으로 둔다 (빌드할 때마다 TODAY로 바뀌지 않게)
+STATIC_LASTMOD = {"about/": "2026-12-16", "contact/": "2026-12-16", "privacy/": "2026-12-19"}
 CATS = [("수입차소식","imported","수입 신차 출시·가격·트림 변화를 정리합니다."),
 ("국산차소식","domestic","현대·기아·제네시스 등 국산 신차 소식을 전합니다."),
 ("신차구매 가이드","buying-guide","견적·할인·출고 기간, 사기 전에 확인할 기준."),
@@ -73,6 +81,17 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:right;margin-top:7px}
 .related a{display:flex;justify-content:space-between;gap:14px;padding:13px 4px;border-bottom:1px solid var(--border);font-size:15px;transition:color .18s}
 .related a:hover{color:var(--accent)}
 .related a span{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.next-step{margin-top:34px;border:1px solid var(--border);border-radius:16px;padding:20px;background:var(--surface)}
+.next-step h2{font-size:18px;margin:0 0 6px}
+.next-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.next-card{display:block;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);transition:border-color .18s,transform .18s}
+.next-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.next-card strong{display:block;font-size:14.5px;margin-bottom:4px}
+.next-card span{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+.next-rss{margin:14px 0 0;color:var(--muted);font-size:13px}
+.next-rss a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.next-grid{grid-template-columns:1fr}}
 .back{display:inline-block;margin-top:34px;font-weight:700;font-size:14px;border:1px solid var(--border);padding:10px 20px;border-radius:99px;transition:transform .2s,box-shadow .2s}
 .back:hover{transform:translateY(-2px)}
 footer{border-top:1px solid var(--border);background:var(--surface)}
@@ -270,10 +289,23 @@ def body_images(body):
     return [m.group(1) for t in body
             if (m := re.match(r"\[사진:\s*([^|\]]+?)\s*\|", t.strip()))]
 
+# 관련 가이드: 같은 카테고리만 반복하지 않고 제목·요약의 주제어가 겹치는 글을 우선한다.
+_STOPWORDS = set("그리고 그러나 하지만 때문 경우 위해 대해 대한 것이 있는 없는 같은 다른 모든 어떤 이런 그런 이번 기준 확인 비교 순서 정리 방법 글 차 자동차".split())
+def _guide_tokens(text):
+    return {w for w in re.findall(r"[가-힣A-Za-z0-9]{2,}", text or "") if w not in _STOPWORDS}
+_GUIDE_TOKENS = {x["id"]: _guide_tokens(x["title"] + " " + x["summary"]) for x in posts}
+def related_guides(p, n=3):
+    mine = _GUIDE_TOKENS[p["id"]]
+    scored = []
+    for x in posts:
+        if x["id"] == p["id"]: continue
+        overlap = len(mine & _GUIDE_TOKENS[x["id"]])
+        scored.append((overlap * 3 + (1 if x["cat"] == p["cat"] else 0), x["date"], x["id"], x))
+    scored.sort(key=lambda t: (t[0], t[1], t[2]), reverse=True)
+    return [t[3] for t in scored[:n]]
+
 for p in posts:
-    rel = [x for x in posts if x["id"] != p["id"] and x["cat"] == p["cat"]][:3]
-    if len(rel) < 3:
-        rel += [x for x in posts if x["id"] != p["id"] and x not in rel][:3 - len(rel)]
+    rel = related_guides(p, 3)
     url = f"{BASE}/posts/{p['id']}/"
     img_abs = f"{BASE}/{p['img']}" if p.get("img") else ""
     og_wh = og_image_size_tags(p.get("img", ""))
@@ -281,7 +313,7 @@ for p in posts:
     ld = {
         "@type": "BlogPosting",
         "headline": p["title"], "description": p["summary"],
-        "datePublished": p["date"], "dateModified": max(p["date"], TODAY),
+        "datePublished": p["date"], "dateModified": post_lastmod(p),
         "author": {"@id": BASE+"/#org"},
         "publisher": {"@id": BASE+"/#org"},
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
@@ -308,6 +340,18 @@ for p in posts:
         f'<a href="../{r["id"]}/"><span style="color:inherit;font-size:15px;white-space:normal">{esc(r["title"])}</span>'
         f'<span>{esc(r["cat"])}</span></a>' for r in rel)
     body = render_body(p["body"])
+    lastmod = post_lastmod(p)
+    next_step = (
+        '<section class="next-step" aria-label="유지비·구매 가이드·소식"><h2>이어서 확인할 가이드</h2>'
+        '<p class="next-sub">이 글과 함께 보면 판단이 쉬워지는 기준을 모았습니다.</p>'
+        '<div class="next-grid">'
+        '<a class="next-card" href="../../category/car-info/"><strong>유지비·세금·보험</strong><span>연비·자동차세·보유 비용 기준</span></a>'
+        '<a class="next-card" href="../../category/buying-guide/"><strong>신차 구매 체크리스트</strong><span>견적·할인·출고 기간 확인 순서</span></a>'
+        '<a class="next-card" href="../../#suggestSec"><strong>글감 제안·정정 요청</strong><span>궁금한 주제를 남겨 주세요</span></a>'
+        '</div>'
+        '<p class="next-rss">새 글 소식은 <a href="../../rss.xml">RSS 피드</a>에서 받아볼 수 있습니다.</p>'
+        '</section>'
+    )
     page = f"""<!DOCTYPE html>
 <html lang="ko" data-theme="dark">
 <head>
@@ -327,7 +371,7 @@ for p in posts:
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="{img_abs}">{og_wh}
 <meta property="article:published_time" content="{p['date']}">
-<meta property="article:modified_time" content="{max(p['date'],TODAY)}">
+<meta property="article:modified_time" content="{lastmod}">
 <meta property="article:section" content="{esc(p['cat'])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(p['title'])}">
@@ -346,13 +390,14 @@ for p in posts:
 <article>
 <a class="cat-badge" href="../../category/{CAT_SLUG.get(p['cat'],'')}/">{esc(p['cat'])}</a>
 <h1>{esc(p['title'])}</h1>
-<div class="meta">드라이브노트 편집팀 · 발행 <time datetime="{p['date']}">{p['date']}</time> · 수정 <time datetime="{max(p['date'],TODAY)}">{max(p['date'],TODAY)}</time> · {p['read']}분 읽기</div>
+<div class="meta">드라이브노트 편집팀 · 발행 <time datetime="{p['date']}">{p['date']}</time> · 수정 <time datetime="{lastmod}">{lastmod}</time> · {p['read']}분 읽기</div>
 <p class="summary">{esc(p['summary'])}</p>
 {figure}
 <div class="body">{body}</div>
 </article>
 <section class="cta"><h2>차 고르기, 숫자부터 확인하세요</h2><p>가격·제원·보조금은 기준일에 따라 달라집니다. 계약 전 제조사 공식 가격표로 다시 확인하세요.</p><a href="../../category/{CAT_SLUG.get(p['cat'],'')}/">{esc(p['cat'])} 글 더 보기</a><button onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='링크 복사됐어요'">이 글 링크 복사</button></section>
-<section class="related"><h2>함께 읽으면 좋은 글</h2>{related}</section>
+<section class="related"><h2>관련 가이드</h2>{related}</section>
+{next_step}
 <a class="back" href="../../">← DRIVENOTE 홈으로 돌아가기</a>
 </main>
 <footer><div class="footer-in">
@@ -421,33 +466,35 @@ def post_list(items, rel):
       for p in items)+"</div>"
 
 extra_urls=[]
+LATEST = max(post_lastmod(x) for x in posts)
 extra_urls.append((static_page("posts/","전체 글 목록","드라이브노트 전체 글 목록",
   f"<h1>전체 글 목록</h1><p class=\"summary\">최신순 {len(posts)}편</p>"+post_list(posts,"../"),
-  crumbs=[("홈", BASE+"/"), ("전체 글 목록", BASE+"/posts/")], items=posts),TODAY,"0.9"))
+  crumbs=[("홈", BASE+"/"), ("전체 글 목록", BASE+"/posts/")], items=posts),LATEST,"0.9"))
 for name,slug,desc in CATS:
     items=[p for p in posts if p["cat"]==name]
+    cat_last = max((post_lastmod(x) for x in items), default=LATEST)
     extra_urls.append((static_page(f"category/{slug}/",name,desc,
       f'<h1>{esc(name)}</h1><p class="summary">{esc(desc)}</p>'+post_list(items,"../../"),depth=2,
-      crumbs=[("홈", BASE+"/"), (name, f"{BASE}/category/{slug}/")], items=items),TODAY,"0.8"))
+      crumbs=[("홈", BASE+"/"), (name, f"{BASE}/category/{slug}/")], items=items),cat_last,"0.8"))
 extra_urls.append((static_page("about/","블로그 소개","드라이브노트 소개와 운영 원칙, 사진 출처 규칙",
   """<h1>블로그 소개</h1><div class="body">
   <p>드라이브노트는 수입차·국산차 신차 소식부터 신차 구매 가이드, 자동차정보, 중고차 시세와 감가까지, 차를 고르는 순간에 필요한 판단 기준을 정리하는 블로그입니다.</p>
   <h2>운영 원칙</h2><p>가격·제원·출시 일정은 제조사 공식 발표와 공공기관 안내를 기준으로 쓰고 확인 시점을 함께 적습니다. 시세·할인처럼 시점마다 달라지는 숫자는 단정하지 않고 판단 기준과 확인 순서를 알려드립니다. 특정 제조사나 업체를 편들지 않고 차급·방식·조건으로 비교합니다.</p>
   <h2>사진 출처 규칙</h2><p>사진은 제조사 공식 이미지만 사용하고 기자가 촬영한 사진은 사용하지 않습니다. 번호판이 보이는 사진은 가리고 모든 사진에 출처를 표기합니다.</p>
   <p>안내 캐릭터는 AI로 만든 가상 캐릭터이며 실존 인물이 아닙니다.</p></div>""",
-  crumbs=[("홈", BASE+"/"), ("블로그 소개", BASE+"/about/")]),TODAY,"0.6"))
+  crumbs=[("홈", BASE+"/"), ("블로그 소개", BASE+"/about/")]),STATIC_LASTMOD["about/"],"0.6"))
 extra_urls.append((static_page("contact/","문의","드라이브노트 정정 요청·출처 문의·글감 제안 안내",
   """<h1>문의</h1><div class="body">
   <p>정정 요청, 출처 문의, 글감 제안은 홈의 글감 제안에서 제안 문구를 복사해 남겨 주세요. 확인이 필요한 내용은 공식 자료를 다시 확인한 뒤 반영합니다.</p>
   <p>별도 문의 접수 채널은 준비 중입니다. 준비되는 대로 이 페이지에 안내하겠습니다.</p></div>""",
-  crumbs=[("홈", BASE+"/"), ("문의", BASE+"/contact/")]),TODAY,"0.6"))
+  crumbs=[("홈", BASE+"/"), ("문의", BASE+"/contact/")]),STATIC_LASTMOD["contact/"],"0.6"))
 extra_urls.append((static_page("privacy/","개인정보처리방침","드라이브노트 개인정보처리방침",
   """<h1>개인정보처리방침</h1><div class="body">
   <p>드라이브노트(car.grepmoney.com)는 방문자의 개인정보를 직접 수집하지 않습니다. 회원 가입, 댓글 계정, 문의 폼을 통한 개인정보 수집이 없습니다.</p>
   <h2>쿠키와 광고</h2><p>이 사이트는 다크 모드 설정 같은 화면 표시 설정을 방문자 브라우저에 저장할 수 있습니다. 방문 통계 측정을 위해 Google Tag Manager를 사용하며, 이를 통해 연결된 측정 도구가 쿠키를 사용할 수 있습니다. 향후 Google AdSense 등 제3자 광고가 도입되면 광고 사업자가 쿠키를 사용해 맞춤형 광고를 제공할 수 있습니다. 쿠키 사용 여부는 브라우저 설정에서 변경할 수 있습니다.</p>
   <h2>외부 링크</h2><p>글에 포함된 외부 사이트 링크의 개인정보 처리는 해당 사이트의 방침을 따릅니다.</p>
   <p>이 방침은 2026년 12월 16일부터 적용되며, 2026년 12월 19일 방문 통계 측정 도구 내용을 반영해 개정했고, 내용이 바뀌면 이 페이지에 공지합니다.</p></div>""",
-  crumbs=[("홈", BASE+"/"), ("개인정보처리방침", BASE+"/privacy/")]),TODAY,"0.6"))
+  crumbs=[("홈", BASE+"/"), ("개인정보처리방침", BASE+"/privacy/")]),STATIC_LASTMOD["privacy/"],"0.6"))
 
 # llms.txt
 llms=["# DRIVENOTE","","> 좋은 차보다, 나에게 맞는 차를 고르는 법. 수입차·국산차 신차 소식, 신차 구매 가이드, 자동차정보, 중고차 정보를 판단 기준 중심으로 정리하는 한국어 자동차 블로그.","",
@@ -545,8 +592,8 @@ _body_js = ("// 자동 생성 파일(build_seo.py): 글 본문(홈 검색·모�
 """,encoding="utf-8")
 
 # sitemap: 홈 + 글 전부
-urls = [(BASE + "/", TODAY, "1.0")] + extra_urls + [
-    (f"{BASE}/posts/{p['id']}/", max(p["date"],TODAY), "0.8") for p in posts]
+urls = [(BASE + "/", LATEST, "1.0")] + extra_urls + [
+    (f"{BASE}/posts/{p['id']}/", post_lastmod(p), "0.8") for p in posts]
 sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
            + "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n"
