@@ -52,3 +52,4 @@
 - [문의](https://car.grepmoney.com/contact/)
 - [개인정보처리방침](https://car.grepmoney.com/privacy/)
 - [RSS](https://car.grepmoney.com/rss.xml)
+- [전체 글 본문(llms-full.txt)](https://car.grepmoney.com/llms-full.txt)

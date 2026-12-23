@@ -105,13 +105,67 @@ footer a{font-weight:800;color:var(--text)}
 .body table thead th{background:var(--surface2);color:var(--text);font-weight:800;border-top:0;white-space:nowrap}
 .body table tbody th{font-weight:700;color:var(--text);background:color-mix(in srgb,var(--surface2) 55%,transparent)}
 @media(max-width:620px){.body table{font-size:13.5px;min-width:440px}.body table th,.body table td{padding:9px 10px}}
+.body h2{scroll-margin-top:16px}
+.toc{margin:22px 0 6px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.toc-title{font-size:14px;font-weight:800;margin-bottom:8px;color:var(--accent)}
+.toc ol{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;padding:0;margin:0;counter-reset:toc}
+.toc li{counter-increment:toc;font-size:14px;line-height:1.5}
+.toc a{display:flex;gap:8px;padding:4px 0;color:#c7d2e0}
+.toc a::before{content:counter(toc);color:var(--accent);font-weight:800;font-size:12px;min-width:16px}
+.toc a:hover{color:var(--accent)}
+@media(max-width:620px){.toc ol{grid-template-columns:1fr}}
+.trust-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.trust-badge{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#c7d2e0;background:var(--surface2);border:1px solid var(--border);padding:4px 10px;border-radius:99px}
+a.trust-badge:hover{border-color:var(--accent);color:var(--accent)}
+.trust-note{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.inline-guide{margin:30px 0 6px;padding:14px 16px;border:1px solid var(--accent);border-left:4px solid var(--accent);border-radius:12px;background:var(--accent-soft)}
+.inline-guide .inline-tag{display:block;font-size:11.5px;font-weight:800;color:var(--accent);margin-bottom:4px;letter-spacing:.02em}
+.inline-guide a{display:block}
+.inline-guide strong{display:block;font-size:15.5px;line-height:1.45}
+.inline-guide a>span:last-child{display:block;font-size:13px;color:var(--muted);line-height:1.55;margin-top:4px}
 """
 
+ORG_DESC = "좋은 차보다, 나에게 맞는 차를 고르는 법. 수입차·국산차 신차 소식, 신차 구매 가이드, 자동차정보, 중고차 정보를 판단 기준 중심으로 정리하는 한국어 자동차 블로그."
+# 조직 정보는 저장소에 실제로 있는 값만 쓴다: 소개/문의 페이지, 홈 설명, favicon.svg(로고 PNG 파생),
+# 그리고 운영 중인 채널(grepmoney.com, blog.naver.com/autovive). 이메일·전화는 저장소에 없어 넣지 않는다.
 ORG = {"@type":"Organization","@id":BASE+"/#org","name":"DRIVENOTE",
-       "alternateName":"드라이브노트","url":BASE+"/","logo":BASE+"/favicon.svg",
-       "sameAs":["https://grepmoney.com/"],
+       "alternateName":"드라이브노트","url":BASE+"/",
+       "description":ORG_DESC,
+       "logo":{"@type":"ImageObject","@id":BASE+"/#logo","url":BASE+"/logo-512.png",
+               "contentUrl":BASE+"/logo-512.png","width":512,"height":512,"caption":"DRIVENOTE 로고"},
+       "image":{"@id":BASE+"/#logo"},
+       "contactPoint":{"@type":"ContactPoint","contactType":"editorial",
+                       "url":BASE+"/contact/","availableLanguage":"ko"},
+       "sameAs":["https://grepmoney.com/","https://blog.naver.com/autovive"],
+       "knowsAbout":["자동차","신차 구매 가이드","전기차","중고차"],
        "parentOrganization":{"@type":"Organization","name":"그렙머니",
                              "alternateName":"grepmoney","url":"https://grepmoney.com/"}}
+# 글의 작성자 표기는 모든 글에 있는 '드라이브노트 편집팀'(홈 Blog JSON-LD와 같은 명칭)만 사용한다.
+EDITORIAL = {"@type":"Organization","@id":BASE+"/#editorial","name":"드라이브노트 편집팀",
+             "url":BASE+"/about/","parentOrganization":{"@id":BASE+"/#org"}}
+
+def ensure_logo_png():
+    """favicon.svg와 같은 도형의 512px PNG 로고(logo-512.png)를 만든다."""
+    out = SITE / "logo-512.png"
+    if out.exists(): return
+    try:
+        from PIL import Image, ImageDraw
+        S = 4; W = 512 * S; k = W / 64.0
+        im = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle([0, 0, W - 1, W - 1], radius=14 * k, fill=(14, 20, 31, 255))
+        d.ellipse([12 * k, 12 * k, 52 * k, 52 * k], outline=(91, 155, 255, 255), width=round(5 * k))
+        r = 6 * k
+        d.ellipse([32 * k - r, 32 * k - r, 32 * k + r, 32 * k + r], fill=(91, 155, 255, 255))
+        w = round(5 * k); cap = w / 2
+        for x1, y1, x2, y2 in [(13, 27, 26, 27), (38, 27, 51, 27), (32, 38, 32, 51)]:
+            d.line([x1 * k, y1 * k, x2 * k, y2 * k], fill=(91, 155, 255, 255), width=w)
+            for cx, cy in [(x1 * k, y1 * k), (x2 * k, y2 * k)]:
+                d.ellipse([cx - cap, cy - cap, cx + cap, cy + cap], fill=(91, 155, 255, 255))
+        im.resize((512, 512), Image.LANCZOS).save(out, "PNG", optimize=True)
+    except Exception as e:
+        print("logo-512.png 생성 실패:", e)
+ensure_logo_png()
 def img_dims(src):
     try:
         from PIL import Image
@@ -159,7 +213,7 @@ LINK_RE = re.compile(r"\[\[링크:\s*([^|\]\n]+?)\s*\|\s*(https?://[^\s\]|]+)\s*
 def linkify(escaped):
     """이스케이프된 문장 안의 [[링크: 문구 | URL]]을 외부 링크 <a>로 바꾼다."""
     return LINK_RE.sub(
-        lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener noreferrer">{m.group(1)}</a>',
+        lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener noreferrer" data-track="source_click">{m.group(1)}</a>',
         escaped)
 
 def highlight(text):
@@ -289,6 +343,24 @@ def body_images(body):
     return [m.group(1) for t in body
             if (m := re.match(r"\[사진:\s*([^|\]]+?)\s*\|", t.strip()))]
 
+def add_h2_ids(body_html):
+    """본문 h2에 sec-N id를 붙이고 목차용 소제목 목록을 돌려준다."""
+    heads = []
+    def repl(m):
+        hid = f"sec-{len(heads)+1}"
+        heads.append(re.sub(r"<[^>]+>", "", m.group(1)))
+        return f'<h2 id="{hid}">{m.group(1)}</h2>'
+    return re.sub(r"<h2>(.*?)</h2>", repl, body_html, flags=re.S), heads
+
+def insert_after_section(body_html, sec_no, snippet):
+    """sec_no번째 h2 섹션 뒤(다음 h2 앞)에 snippet을 넣는다. 다음 h2가 없으면 끝에 붙인다."""
+    if not snippet: return body_html
+    marks = [m.start() for m in re.finditer(r'<h2 id="sec-', body_html)]
+    if len(marks) > sec_no:
+        pos = marks[sec_no]
+        return body_html[:pos] + snippet + body_html[pos:]
+    return body_html + snippet
+
 # 관련 가이드: 같은 카테고리만 반복하지 않고 제목·요약의 주제어가 겹치는 글을 우선한다.
 _STOPWORDS = set("그리고 그러나 하지만 때문 경우 위해 대해 대한 것이 있는 없는 같은 다른 모든 어떤 이런 그런 이번 기준 확인 비교 순서 정리 방법 글 차 자동차".split())
 def _guide_tokens(text):
@@ -305,7 +377,10 @@ def related_guides(p, n=3):
     return [t[3] for t in scored[:n]]
 
 for p in posts:
-    rel = related_guides(p, 3)
+    # 가장 잘 맞는 1편은 본문 중간 인라인 카드로, 나머지 3편은 하단 관련 가이드로(중복 없음)
+    rel_all = related_guides(p, 4)
+    inline_guide = rel_all[0] if rel_all else None
+    rel = rel_all[1:4]
     url = f"{BASE}/posts/{p['id']}/"
     img_abs = f"{BASE}/{p['img']}" if p.get("img") else ""
     og_wh = og_image_size_tags(p.get("img", ""))
@@ -314,7 +389,7 @@ for p in posts:
         "@type": "BlogPosting",
         "headline": p["title"], "description": p["summary"],
         "datePublished": p["date"], "dateModified": post_lastmod(p),
-        "author": {"@id": BASE+"/#org"},
+        "author": {"@id": BASE+"/#editorial"},
         "publisher": {"@id": BASE+"/#org"},
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
         "articleSection": p["cat"], "inLanguage": "ko",
@@ -322,7 +397,7 @@ for p in posts:
     all_imgs = ([img_abs] if img_abs else []) + [f"{BASE}/{s}" for s in body_images(p["body"])]
     if all_imgs:
         ld["image"] = all_imgs
-    graph=[ORG,ld,
+    graph=[ORG,EDITORIAL,ld,
       {"@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"홈","item":BASE+"/"},
         {"@type":"ListItem","position":2,"name":p["cat"],"item":f"{BASE}/category/{CAT_SLUG.get(p['cat'],'')}/"},
@@ -337,21 +412,57 @@ for p in posts:
         figure = (f'<figure>{picture(p["img"],"../../",alt,loading="eager",extra=" fetchpriority=\"high\"")}'
                   f'<figcaption>{esc(p.get("src", ""))}</figcaption></figure>')
     related = "".join(
-        f'<a href="../{r["id"]}/"><span style="color:inherit;font-size:15px;white-space:normal">{esc(r["title"])}</span>'
+        f'<a href="../{r["id"]}/" data-track="related_click" data-position="bottom"><span style="color:inherit;font-size:15px;white-space:normal">{esc(r["title"])}</span>'
         f'<span>{esc(r["cat"])}</span></a>' for r in rel)
-    body = render_body(p["body"])
+    body_html, heads = add_h2_ids(render_body(p["body"]))
     lastmod = post_lastmod(p)
+    # 기준일: 요약·본문에 명시된 '기준일 YYYY-MM-DD' / 'YYYY-MM-DD 기준'을 우선 쓰고, 없으면 글 날짜
+    _full = p["summary"] + "\n" + "\n".join(p["body"])
+    _dm = re.search(r"기준일\s*(\d{4}-\d{2}-\d{2})|(\d{4}-\d{2}-\d{2})\s*기준", _full)
+    base_date = (_dm.group(1) or _dm.group(2)) if _dm else lastmod
+    source_count = sum(len(LINK_RE.findall(t)) for t in p["body"])
+    trust_badges = [f'<span class="trust-badge">기준일 {base_date}</span>']
+    if source_count:
+        trust_badges.append(f'<span class="trust-badge">공식 출처 링크 {source_count}개</span>')
+    trust_badges.append('<a class="trust-badge" href="../../about/">편집 원칙</a>')
+    trust_row = ('<div class="trust-row">' + "".join(trust_badges) + '</div>'
+                 '<p class="trust-note">제조사 공식 발표·공공기관 자료를 기준으로 정리했습니다. '
+                 '가격·시세는 기준일 현재 참고용이며, 계약 전 공식 가격표를 다시 확인하세요.</p>')
+    toc = ('<nav class="toc" aria-label="이 글의 목차"><div class="toc-title">이 글에서 확인할 것</div><ol>'
+           + "".join(f'<li><a href="#sec-{i+1}">{h}</a></li>' for i, h in enumerate(heads))
+           + '</ol></nav>') if heads else ""
+    inline_html = ""
+    if inline_guide:
+        inline_html = (f'<aside class="inline-guide"><span class="inline-tag">이어서 읽을 가이드</span>'
+                       f'<a href="../{inline_guide["id"]}/" data-track="related_click" data-position="inline">'
+                       f'<strong>{esc(inline_guide["title"])}</strong>'
+                       f'<span>{esc(inline_guide["summary"])}</span></a></aside>')
+    body = insert_after_section(body_html, 2, inline_html)
     next_step = (
         '<section class="next-step" aria-label="유지비·구매 가이드·소식"><h2>이어서 확인할 가이드</h2>'
         '<p class="next-sub">이 글과 함께 보면 판단이 쉬워지는 기준을 모았습니다.</p>'
         '<div class="next-grid">'
-        '<a class="next-card" href="../../category/car-info/"><strong>유지비·세금·보험</strong><span>연비·자동차세·보유 비용 기준</span></a>'
-        '<a class="next-card" href="../../category/buying-guide/"><strong>신차 구매 체크리스트</strong><span>견적·할인·출고 기간 확인 순서</span></a>'
-        '<a class="next-card" href="../../#suggestSec"><strong>글감 제안·정정 요청</strong><span>궁금한 주제를 남겨 주세요</span></a>'
+        '<a class="next-card" href="../../category/car-info/" data-track="next_step_click"><strong>유지비·세금·보험</strong><span>연비·자동차세·보유 비용 기준</span></a>'
+        '<a class="next-card" href="../../category/buying-guide/" data-track="next_step_click"><strong>신차 구매 체크리스트</strong><span>견적·할인·출고 기간 확인 순서</span></a>'
+        '<a class="next-card" href="../../#suggestSec" data-track="next_step_click"><strong>글감 제안·정정 요청</strong><span>궁금한 주제를 남겨 주세요</span></a>'
         '</div>'
         '<p class="next-rss">새 글 소식은 <a href="../../rss.xml">RSS 피드</a>에서 받아볼 수 있습니다.</p>'
         '</section>'
     )
+    # GTM dataLayer 이벤트: 관련 가이드·외부 출처·다음 단계 클릭, 링크 복사
+    post_script = ('<script>(function(){window.dataLayer=window.dataLayer||[];'
+        'document.querySelectorAll("[data-track]").forEach(function(el){'
+        'el.addEventListener("click",function(){window.dataLayer.push({event:el.getAttribute("data-track"),'
+        'post_id:%d,link_url:el.getAttribute("href")||"",'
+        'link_text:(el.textContent||"").trim().slice(0,80),'
+        'position:el.getAttribute("data-position")||""});});});'
+        'var b=document.getElementById("copyLinkBtn");'
+        'if(b){b.addEventListener("click",function(){'
+        'var ok=function(){window.dataLayer.push({event:"copy_link",post_id:%d,page_path:location.pathname});};'
+        'if(navigator.clipboard&&navigator.clipboard.writeText){'
+        'navigator.clipboard.writeText(location.href).then(ok,function(){});}else{ok();}'
+        'b.textContent="링크 복사됐어요";});}'
+        '})();</script>') % (p["id"], p["id"])
     page = f"""<!DOCTYPE html>
 <html lang="ko" data-theme="dark">
 <head>
@@ -392,10 +503,12 @@ for p in posts:
 <h1>{esc(p['title'])}</h1>
 <div class="meta">드라이브노트 편집팀 · 발행 <time datetime="{p['date']}">{p['date']}</time> · 수정 <time datetime="{lastmod}">{lastmod}</time> · {p['read']}분 읽기</div>
 <p class="summary">{esc(p['summary'])}</p>
+{trust_row}
+{toc}
 {figure}
 <div class="body">{body}</div>
 </article>
-<section class="cta"><h2>차 고르기, 숫자부터 확인하세요</h2><p>가격·제원·보조금은 기준일에 따라 달라집니다. 계약 전 제조사 공식 가격표로 다시 확인하세요.</p><a href="../../category/{CAT_SLUG.get(p['cat'],'')}/">{esc(p['cat'])} 글 더 보기</a><button onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='링크 복사됐어요'">이 글 링크 복사</button></section>
+<section class="cta"><h2>차 고르기, 숫자부터 확인하세요</h2><p>가격·제원·보조금은 기준일에 따라 달라집니다. 계약 전 제조사 공식 가격표로 다시 확인하세요.</p><a href="../../category/{CAT_SLUG.get(p['cat'],'')}/" data-track="category_click">{esc(p['cat'])} 글 더 보기</a><button type="button" id="copyLinkBtn">이 글 링크 복사</button></section>
 <section class="related"><h2>관련 가이드</h2>{related}</section>
 {next_step}
 <a class="back" href="../../">← DRIVENOTE 홈으로 돌아가기</a>
@@ -405,6 +518,7 @@ for p in posts:
 사진은 제조사 공식 이미지만 사용하며, 기자 촬영 사진은 사용하지 않습니다. 번호판이 보이는 사진은 가리고 모든 사진에 출처를 표기합니다.<br>
 © 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="../../about/">소개</a> · <a href="../../contact/">문의</a> · <a href="../../privacy/">개인정보처리방침</a>
 </div></footer>
+{post_script}
 </body>
 </html>
 """
@@ -501,7 +615,8 @@ llms=["# DRIVENOTE","","> 좋은 차보다, 나에게 맞는 차를 고르는 �
 "사진은 제조사 공식 이미지만 사용하고 출처를 표기합니다. 가격·시세 등 변하는 숫자는 글의 기준일 현재 참고 자료입니다.","",
 "## 카테고리",""]+[f"- [{n}]({BASE}/category/{s}/): {d}" for n,s,d in CATS]+["","## 전체 글",""]+[
  f"- [{p['title']}]({BASE}/posts/{p['id']}/): {p['summary']}" for p in posts]+["","## 안내","",
- f"- [소개]({BASE}/about/)",f"- [문의]({BASE}/contact/)",f"- [개인정보처리방침]({BASE}/privacy/)",f"- [RSS]({BASE}/rss.xml)",""]
+ f"- [소개]({BASE}/about/)",f"- [문의]({BASE}/contact/)",f"- [개인정보처리방침]({BASE}/privacy/)",f"- [RSS]({BASE}/rss.xml)",
+ f"- [전체 글 본문(llms-full.txt)]({BASE}/llms-full.txt)",""]
 (SITE/"llms.txt").write_text("\n".join(llms),encoding="utf-8")
 
 # llms-full.txt: 글 본문 전체(마커 제거)
@@ -773,9 +888,9 @@ if 'og:site_name' not in idx:
         '<meta property="og:type" content="website">\n<meta property="og:site_name" content="DRIVENOTE">')
 home_ld = json.dumps({"@context":"https://schema.org","@graph":[
   {"@type":"WebSite","name":"DRIVENOTE","url":BASE+"/","inLanguage":"ko",
-   "description":"수입차·국산차 신차 소식부터 신차 구매 가이드, 자동차정보, 중고차 시세와 감가까지. 드라이브노트가 판단 기준을 정리합니다.",
-   "publisher":{"@id":BASE+"/#org"}},
-  ORG]}, ensure_ascii=False)
+   "description":ORG_DESC,
+   "publisher":{"@id":BASE+"/#org"}, "author":{"@id":BASE+"/#editorial"}},
+  ORG, EDITORIAL]}, ensure_ascii=False)
 idx = re.sub(r'<script type="application/ld\+json">.*?</script>',
              '<script type="application/ld+json">'+home_ld+'</script>', idx, count=1, flags=re.S)
 # 홈 스크립트를 경량 목록(posts-list.js)으로 (본문은 검색·모달에서 지연 로딩)
