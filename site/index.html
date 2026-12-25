@@ -167,6 +167,26 @@ a.card.lux-card{display:flex;height:100%}
 .hero-latest-card.lux-card .card-link{font-size:13px}
 @media(max-width:620px){.card-body{padding:22px}.feat-card.lux-card .card-body{padding:24px 22px 26px}.feat-card.lux-card h3{font-size:24px}.latest-item.lux-card .ph{width:104px}.latest-item.lux-card .card-body{padding:16px 17px 16px 2px}.card-actions{gap:17px}.card-btn{padding:12px 20px}}
 @media(prefers-reduced-motion:reduce){.lux-card:hover,.lux-card:focus-visible{transform:none}.lux-card:hover .ph img,.lux-card:focus-visible .ph img{transform:none}}
+/* 낮 테마: 카드 내부도 밝게 */
+html:not([data-theme="dark"]) .lux-card,html:not([data-theme="dark"]) .cat-card,html:not([data-theme="dark"]) .principle,html:not([data-theme="dark"]) .suggest,html:not([data-theme="dark"]) .tool-card{background:#fff;color:var(--text);border-color:var(--border);box-shadow:var(--shadow)}
+html:not([data-theme="dark"]) .lux-card:hover,html:not([data-theme="dark"]) .cat-card:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--border))}
+html:not([data-theme="dark"]) .lux-card .ph,html:not([data-theme="dark"]) .cat-card .cat-img,html:not([data-theme="dark"]) .cat-card img{background:#fff}
+html:not([data-theme="dark"]) .lux-card .ph::after{background:linear-gradient(180deg,rgba(255,255,255,0),#fff 90%)}
+html:not([data-theme="dark"]) .latest-item.lux-card .ph::after{background:linear-gradient(90deg,rgba(255,255,255,0) 30%,#fff 97%)}
+html:not([data-theme="dark"]) .cat-card .cat-img::after{background:linear-gradient(180deg,rgba(255,255,255,0),#fff 90%)}
+html:not([data-theme="dark"]) .lux-card h3,html:not([data-theme="dark"]) .cat-card h3,html:not([data-theme="dark"]) .principle h3,html:not([data-theme="dark"]) .tool-card h3{color:var(--text)}
+html:not([data-theme="dark"]) .card-summary,html:not([data-theme="dark"]) .cat-card p,html:not([data-theme="dark"]) .principle p,html:not([data-theme="dark"]) .suggest p,html:not([data-theme="dark"]) .tool-card p{color:var(--muted)}
+html:not([data-theme="dark"]) .lux-card .meta{color:var(--muted)}
+html:not([data-theme="dark"]) .lux-card .cat-badge{color:var(--accent);background:var(--accent-soft);border-color:var(--border)}
+html:not([data-theme="dark"]) .card-link,html:not([data-theme="dark"]) .cat-card .cnt{color:var(--text);text-decoration-color:rgba(17,24,39,.45)}
+html:not([data-theme="dark"]) .lux-card:hover *,html:not([data-theme="dark"]) .lux-card:focus-visible *{text-decoration-color:rgba(17,24,39,.45)}
+html:not([data-theme="dark"]) .hero-latest-card.lux-card{background:rgba(255,255,255,.92)}
+html:not([data-theme="dark"]) .principle .num{color:var(--accent)}
+html:not([data-theme="dark"]) .chip{background:var(--surface2);border-color:var(--border);color:var(--text)}
+html:not([data-theme="dark"]) .suggest input{background:#fff;border-color:var(--border);color:var(--text)}
+html:not([data-theme="dark"]) .suggest input::placeholder{color:var(--muted)}
+html:not([data-theme="dark"]) .tool-card-arrow{background:var(--accent-soft);border-color:var(--border);color:var(--accent)}
+@media(max-width:620px){html:not([data-theme="dark"]) .latest-item.lux-card .ph::after{background:linear-gradient(180deg,rgba(255,255,255,0),#fff 90%)}}
 @media(max-width:980px){.hero-in{grid-template-columns:1fr;gap:36px;min-height:0;padding:58px 24px 48px}.hero-latest{display:grid;grid-template-columns:1fr 1fr}.featured{grid-template-columns:1fr}.grid,.cat-grid{grid-template-columns:repeat(2,1fr)}.about-btn{display:none}}
 @media(max-width:620px){.wrap{padding:0 16px}.header-in{padding:12px 16px}.hero-in{padding:44px 18px 42px}.hero h1{font-size:36px}.stats{flex-wrap:wrap;gap:18px}.stat{padding:0 18px}.stat:first-child{padding-left:0}.hero-latest{grid-template-columns:1fr}.grid,.cat-grid,.principles{grid-template-columns:1fr}.modal{padding:22px}}
 /* 모바일 전용 (≤768px): 데스크톱 디자인 유지, 작은 화면만 재배치 */
