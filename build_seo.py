@@ -237,9 +237,14 @@ def picture(src, prefix, alt, loading="lazy", extra=""):
     return (f'<picture><source type="image/webp" srcset="{srcset}" '
             f'sizes="(max-width:860px) 100vw, 820px">{img}</picture>')
 LINK_RE = re.compile(r"\[\[링크:\s*([^|\]\n]+?)\s*\|\s*(https?://[^\s\]|]+)\s*\]\]")
+# 내부 링크: [[내부링크: 문구 | ../../calculator/]] — 같은 사이트의 상대 경로로 연결한다. 외부 출처 개수에는 넣지 않는다.
+INTERNAL_RE = re.compile(r"\[\[내부링크:\s*([^|\]\n]+?)\s*\|\s*([^\s\]|]+)\s*\]\]")
 
 def linkify(escaped):
-    """이스케이프된 문장 안의 [[링크: 문구 | URL]]을 외부 링크 <a>로 바꾼다."""
+    """이스케이프된 문장 안의 [[링크: 문구 | URL]]을 외부 링크 <a>로, [[내부링크: 문구 | 경로]]를 내부 링크로 바꾼다."""
+    escaped = INTERNAL_RE.sub(
+        lambda m: f'<a href="{m.group(2)}" data-track="next_step_click">{m.group(1)}</a>',
+        escaped)
     return LINK_RE.sub(
         lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener noreferrer" data-track="source_click">{m.group(1)}</a>',
         escaped)
@@ -1090,7 +1095,8 @@ llms=["# DRIVENOTE","","> 좋은 차보다, 나에게 맞는 차를 고르는 �
 
 # llms-full.txt: 글 본문 전체(마커 제거)
 def plain_text(text):
-    t = LINK_RE.sub(lambda m: f"{m.group(1)} ({m.group(2)})", text)
+    t = INTERNAL_RE.sub(lambda m: f"{m.group(1)} ({m.group(2)})", text)
+    t = LINK_RE.sub(lambda m: f"{m.group(1)} ({m.group(2)})", t)
     return re.sub(r"==(.+?)==", r"\1", t, flags=re.S)
 
 def plain_body(body):
