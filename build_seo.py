@@ -1099,6 +1099,7 @@ extra_urls.append((static_page("privacy/","개인정보처리방침","드라이�
   <p>이 방침은 2026년 12월 16일부터 적용되며, 2026년 12월 19일 방문 통계 측정 도구 내용을 반영해 개정했고, 내용이 바뀌면 이 페이지에 공지합니다.</p></div>""",
   crumbs=[("홈", BASE+"/"), ("개인정보처리방침", BASE+"/privacy/")]),STATIC_LASTMOD["privacy/"],"0.6"))
 extra_urls.append((calculator_page(),STATIC_LASTMOD["calculator/"],"0.7"))
+extra_urls.append((BASE+"/tools/car-tax/","2026-12-26","0.7"))
 
 # llms.txt
 llms=["# DRIVENOTE","","> 좋은 차보다, 나에게 맞는 차를 고르는 법. 수입차·국산차 신차 소식, 신차 구매 가이드, 자동차정보, 중고차 정보를 판단 기준 중심으로 정리하는 한국어 자동차 블로그.","",

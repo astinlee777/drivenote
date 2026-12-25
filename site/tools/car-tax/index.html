@@ -1,0 +1,48 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차세 계산기 — 1월 연납하면 얼마 아낄까 | DRIVENOTE</title>
+<style>
+body{margin:0;background:#faf6ec;color:#111;font-family:-apple-system,'Malgun Gothic',sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 18px 56px}
+h1{font-size:28px;line-height:1.25;margin:6px 0 8px}.sub{color:#555;line-height:1.6}
+.card{background:#000;color:#fff;border-radius:18px;padding:22px;margin:18px 0}
+label{display:block;font-size:13px;color:#bbb;margin:14px 0 6px}
+input,select{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #333;background:#151e2c;color:#fff;font-size:17px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.box{background:#151e2c;border-radius:12px;padding:16px}.box small{color:#9fb0c3}.box b{display:block;font-size:22px;margin-top:6px}
+.big{grid-column:1/-1;background:#fff;color:#000}.big b{font-size:30px}
+.note{font-size:13px;color:#666;line-height:1.7}
+a{color:#111;font-weight:700}
+html[data-theme="dark"] body{background:#070b12;color:#f4f7fb}html[data-theme="dark"] .sub,html[data-theme="dark"] .note{color:#9aa8ba}html[data-theme="dark"] a{color:#9fc6ff}</style><script>try{var t=localStorage.getItem('drivenote-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script><meta name="description" content="배기량과 차령으로 자동차세 연세액, 지방교육세, 2027년 1월 연납 예상 납부액을 계산합니다."><link rel="canonical" href="https://car.grepmoney.com/tools/car-tax/"></head><body><main>
+<small><a href="../../">DRIVENOTE</a> · 무료 계산기</small>
+<h1>자동차세 계산기<br>1월 연납하면 얼마 아낄까?</h1>
+<p class="sub">배기량과 차령만 넣으면 연세액, 지방교육세, 2027년 1월 연납 예상액을 바로 보여줍니다. 입력값은 브라우저 안에서만 계산됩니다.</p>
+<section class="card">
+<div class="row"><div><label>차종</label><select id="type"><option value="ice">내연기관·하이브리드</option><option value="ev">전기·수소차</option></select></div>
+<div><label>배기량 (cc)</label><input id="cc" type="number" value="2000" min="0" step="1"></div></div>
+<label>차령 (등록 후 몇 년차인가요?)</label><select id="age"></select>
+<div class="out">
+<div class="box"><small>자동차세 본세</small><b id="base">-</b></div>
+<div class="box"><small>지방교육세 30%</small><b id="edu">-</b></div>
+<div class="box"><small>연 합계</small><b id="total">-</b></div>
+<div class="box"><small>1월 연납 절감액 (약 4.58%)</small><b id="save">-</b></div>
+<div class="box big"><small>2027년 1월 연납 예상 납부액</small><b id="pay">-</b></div>
+</div></section>
+<p class="note">기준: 비영업용 승용, 지방세법 제127조 cc당 80원(1,000cc 이하)·140원(1,600cc 이하)·200원(1,600cc 초과), 전기·수소차 정액 10만 원. 차령 경감은 3년차부터 매년 5%, 최대 50%이며 전기·수소차는 경감이 없습니다. 1월 연납 공제는 이자율 5%를 남은 기간에 적용한 실효 약 4.58%로 계산한 예상치라 실제 고지액과 다를 수 있습니다. 연납 기간·환급 기준은 <a href="https://car.grepmoney.com/posts/31/">2027 자동차세 1월 연납 글</a>에서 확인하세요.</p>
+</main><script>
+const age=document.getElementById('age');
+for(let i=1;i<=15;i++){const o=document.createElement('option');o.value=i;o.textContent=i>=15?'15년차 이상':i+'년차';age.appendChild(o)}
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){
+ const ev=document.getElementById('type').value==='ev';
+ const cc=Math.max(0,+document.getElementById('cc').value||0);
+ const a=+age.value; document.getElementById('cc').disabled=ev;
+ let base;
+ if(ev) base=100000;
+ else{const rate=cc<=1000?80:cc<=1600?140:200;const red=a>=3?Math.min(.5,(a-2)*.05):0;base=cc*rate*(1-red)}
+ const edu=base*.3,total=base+edu,save=total*.05*334/365;
+ baseEl.textContent=won(base);eduEl.textContent=won(edu);totalEl.textContent=won(total);saveEl.textContent=won(save);payEl.textContent=won(total-save);
+}
+const baseEl=document.getElementById('base'),eduEl=document.getElementById('edu'),totalEl=document.getElementById('total'),saveEl=document.getElementById('save'),payEl=document.getElementById('pay');
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
+</script></body></html>
