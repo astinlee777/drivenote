@@ -49,7 +49,7 @@ posts.sort(key=lambda p: (p["date"], p["id"]), reverse=True)
 
 CSS = """
 :root{--bg:#faf6ec;--surface:#fff;--surface2:#f1ead9;--text:#111827;--muted:#64748b;--border:#e7ddc8;--accent:#2563eb;--accent-soft:#e8effe}
-html[data-theme="dark"]{--bg:#070b12;--surface:#0e141f;--surface2:#151e2c;--text:#f4f7fb;--muted:#9aa8ba;--border:#223047;--accent:#5b9bff;--accent-soft:#122743}
+html[data-theme="dark"]{--bg:#070b12;--surface:#0e141f;--surface2:#151e2c;--text:#f4f7fb;--muted:#9aa8ba;--border:#223047;--accent:#e6d7b8;--accent-soft:#2e281a}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
 a{color:inherit;text-decoration:none}
@@ -143,9 +143,9 @@ a.qs-metric:hover{border-color:var(--accent)}
 .qs-chips-label{font-size:11.5px;font-weight:800;color:var(--muted);margin-right:2px}
 .qs-chip{font-size:12.5px;font-weight:700;color:var(--text);background:var(--surface2);border:1px solid var(--border);padding:4px 10px;border-radius:99px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qs-chip:hover{border-color:var(--accent);color:var(--accent)}
-.qs-metric.d-cool{--qs-dot:#7db4ff}.qs-metric.d-good{--qs-dot:#4ade80}.qs-metric.d-mild{--qs-dot:#a3e635}.qs-metric.d-fair{--qs-dot:#9aa8ba}.qs-metric.d-warm{--qs-dot:#fbbf24}
+.qs-metric.d-cool{--qs-dot:#e6d7b8}.qs-metric.d-good{--qs-dot:#4ade80}.qs-metric.d-mild{--qs-dot:#a3e635}.qs-metric.d-fair{--qs-dot:#9aa8ba}.qs-metric.d-warm{--qs-dot:#fbbf24}
 .qs-metric.d-good .qs-value{color:#4ade80}.qs-metric.d-fair .qs-value{color:var(--muted)}
-.tone-cool{background:rgba(91,155,255,.18);color:#7db4ff}
+.tone-cool{background:rgba(230,215,184,.16);color:#e6d7b8}
 .tone-good{background:rgba(34,197,94,.16);color:#4ade80}
 .tone-mild{background:rgba(132,204,22,.15);color:#a3e635}
 .tone-fair{background:var(--surface2);color:var(--muted)}
@@ -158,7 +158,7 @@ html:not([data-theme="dark"]) .qs-label,html:not([data-theme="dark"]) .qs-sub,ht
 html:not([data-theme="dark"]) .qs-metric,html:not([data-theme="dark"]) .next-card{background:#151e2c;border-color:rgba(255,255,255,.09)}
 html:not([data-theme="dark"]) .qs-chips{border-top-color:rgba(255,255,255,.14)}
 html:not([data-theme="dark"]) .qs-chip,html:not([data-theme="dark"]) .trust-badge{background:#151e2c;color:#fff;border-color:rgba(255,255,255,.14)}
-html:not([data-theme="dark"]) .toc-title{color:#9fc6ff}
+html:not([data-theme="dark"]) .toc-title{color:#e6d7b8}
 html:not([data-theme="dark"]) .body table th,html:not([data-theme="dark"]) .body table td{border-top-color:rgba(255,255,255,.14);color:#fff}
 html:not([data-theme="dark"]) .body table thead th{background:#151e2c;color:#fff}
 html:not([data-theme="dark"]) .body table tbody th{background:rgba(21,30,44,.55);color:#fff}
@@ -696,7 +696,7 @@ def calculator_page():
         f'<li><a href="../posts/{p["id"]}/" data-track="next_step_click">{esc(p["title"])}</a></li>' for p in _rel)
     calc_css = """
 :root{--bg:#faf6ec;--surface:#fff;--surface2:#f1ead9;--text:#111827;--muted:#64748b;--border:#e7ddc8;--accent:#2563eb;--accent-soft:#e8effe;--shadow:0 8px 28px rgba(15,23,42,.09)}
-html[data-theme="dark"]{--bg:#070b12;--surface:#0e141f;--surface2:#151e2c;--text:#f4f7fb;--muted:#9aa8ba;--border:#223047;--accent:#5b9bff;--accent-soft:#122743;--shadow:0 10px 30px rgba(0,0,0,.32)}
+html[data-theme="dark"]{--bg:#070b12;--surface:#0e141f;--surface2:#151e2c;--text:#f4f7fb;--muted:#9aa8ba;--border:#223047;--accent:#e6d7b8;--accent-soft:#2e281a;--shadow:0 10px 30px rgba(0,0,0,.32)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
 a{color:inherit;text-decoration:none}
