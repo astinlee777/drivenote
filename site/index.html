@@ -371,7 +371,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- 전체 글 -->
   <section id="postsSec">
-    <div class="sec-head"><span class="en">Articles</span><h2 id="postsTitle">이번 달 인기 차종</h2><span class="more" id="postsCount"><!--seo-pre:postsCount:start-->31편<!--seo-pre:postsCount:end--></span></div>
+    <div class="sec-head"><span class="en">Articles</span><h2 id="postsTitle">최신 글</h2><span class="more" id="postsCount"><!--seo-pre:postsCount:start-->31편<!--seo-pre:postsCount:end--></span></div>
     <div class="grid" id="postGrid"><!--seo-pre:postGrid:start--><a class="card lux-card" href="posts/31/"><div class="ph" style="background:linear-gradient(135deg,hsl(28,55%,42%),hsl(73,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-casper-640.webp 640w, images/hyundai-casper.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-casper.jpg" alt="현대 캐스퍼" width="1200" height="562" loading="eager" decoding="async"></picture></div><div class="card-body">
     <div class="card-topline"><span class="cat-badge">자동차정보</span><div class="meta">2026-12-25 · 7분 읽기</div></div>
     <h3>2027 자동차세 1월 연납, 1월 16일~2월 1일…2,000cc는 23,790원 아낀다</h3><p class="card-summary">2026-12-25 기준, 2027년 자동차세 1월 연납 기간은 1월 16일(토)~2월 1일(월)입니다. 공제 이자율 5%는 2월 1일부터 연말까지 334일분에만 붙어 실효 공제율은 약 4.58%이고, 2,000cc는 연세액 520,000원이 496,210원으로 줄어듭니다. 전기차(130,000원→124,050원)까지 배기량별 금액과 환급·승계 기준을 표로 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
@@ -664,7 +664,7 @@ function filtered(){
 }
 function renderPosts(){
   const list = filtered();
-  $("#postsTitle").textContent = query ? `검색 결과` : (filter==="전체" ? "이번 달 인기 차종" : filter);
+  $("#postsTitle").textContent = query ? `검색 결과` : (filter==="전체" ? "최신 글" : filter);
   $("#postsCount").textContent = list.length + "편";
   $("#postGrid").innerHTML = list.length
     ? list.slice(0,shown).map(cardHTML).join("")
