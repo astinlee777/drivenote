@@ -166,6 +166,12 @@ html[data-theme="dark"] .main-nav a.active{background:#eef2f7;color:#0b1220}
 .main-nav{margin-left:8px;padding-right:4px}
 .main-nav a{padding:7px 10px}
 @media(max-width:1280px){.main-nav a{font-size:13.5px;padding:7px 8px}.header-in.wide{gap:8px}}
+
+.nav-wrap{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.nav-wrap .main-nav{flex:1}
+.nav-arrow{flex:none;width:30px;height:30px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2}
+.nav-arrow.show{display:inline-flex}
+.main-nav{scroll-behavior:smooth}
 </style>
 </head>
 <body>
@@ -175,7 +181,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <header><div class="header-in wide">
 <a class="logo" href="../../">DRIVENOTE<span class="badge">블로그</span></a>
-<nav class="main-nav" aria-label="메인 메뉴"><a class="" href="../../posts/">전체</a><a class="" href="../../category/imported/">수입차소식</a><a class="active" href="../../category/domestic/">국산차소식</a><a class="" href="../../category/buying-guide/">신차구매 가이드</a><a class="" href="../../category/car-info/">자동차정보</a><a class="" href="../../category/used-car/">중고차정보</a><a class="" href="../../category/blog-news/">블로그소식</a></nav></div></header>
+<span class="nav-wrap"><button class="nav-arrow nav-prev" aria-label="메뉴 이전">‹</button><nav class="main-nav" aria-label="메인 메뉴"><a class="" href="../../posts/">전체</a><a class="" href="../../category/imported/">수입차소식</a><a class="active" href="../../category/domestic/">국산차소식</a><a class="" href="../../category/buying-guide/">신차구매 가이드</a><a class="" href="../../category/car-info/">자동차정보</a><a class="" href="../../category/used-car/">중고차정보</a><a class="" href="../../category/blog-news/">블로그소식</a></nav><button class="nav-arrow nav-next" aria-label="메뉴 다음">›</button></span></div></header>
 <main>
 <article>
 <a class="back-top" href="../../category/domestic/">← 국산차소식 목록으로</a><br>
@@ -199,5 +205,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 © 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="../../calculator/">유지비 계산기</a> · <a href="../../about/">소개</a> · <a href="../../contact/">문의</a> · <a href="../../privacy/">개인정보처리방침</a>
 </div></footer>
 <script>(function(){window.dataLayer=window.dataLayer||[];document.querySelectorAll("[data-track]").forEach(function(el){el.addEventListener("click",function(){window.dataLayer.push({event:el.getAttribute("data-track"),post_id:15,link_url:el.getAttribute("href")||"",link_text:(el.textContent||"").trim().slice(0,80),position:el.getAttribute("data-position")||""});});});var b=document.getElementById("copyLinkBtn");if(b){b.addEventListener("click",function(){var ok=function(){window.dataLayer.push({event:"copy_link",post_id:15,page_path:location.pathname});};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(ok,function(){});}else{ok();}b.textContent="링크 복사됐어요";});}})();</script>
-</body>
+<script>(function(){document.querySelectorAll('.nav-wrap').forEach(function(w){var n=w.querySelector('.main-nav'),l=w.querySelector('.nav-prev'),r=w.querySelector('.nav-next');function upd(){var o=n.scrollWidth>n.clientWidth+4;l.classList.toggle('show',o&&n.scrollLeft>4);r.classList.toggle('show',o&&n.scrollLeft<n.scrollWidth-n.clientWidth-4);}l.onclick=function(){n.scrollBy({left:-220,behavior:'smooth'});};r.onclick=function(){n.scrollBy({left:220,behavior:'smooth'});};n.addEventListener('scroll',upd);window.addEventListener('resize',upd);upd();var a=n.querySelector('a.active');if(a)a.scrollIntoView({block:'nearest',inline:'center'});setTimeout(upd,300);});})();</script></body>
 </html>

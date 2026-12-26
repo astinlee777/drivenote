@@ -297,6 +297,12 @@ a.card.lux-card{display:flex;height:100%}
 
 nav{padding-right:4px}nav a,nav button{padding:7px 10px}
 @media(max-width:1280px){nav a,nav button{font-size:13.5px;padding:7px 8px}}
+
+.nav-wrap{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.nav-wrap #nav{flex:1}
+.nav-arrow{flex:none;width:30px;height:30px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2}
+.nav-arrow.show{display:inline-flex}
+#nav{scroll-behavior:smooth}
 </style>
 </head>
 <body>
@@ -308,7 +314,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header>
   <div class="header-in">
     <a class="logo" href="#" onclick="setFilter('전체');return false;">DRIVENOTE<span class="badge">블로그</span></a>
-    <nav id="nav"><!--seo-pre:nav:start--><a class="active" href="posts/">전체</a><a class="" href="category/imported/">수입차소식</a><a class="" href="category/domestic/">국산차소식</a><a class="" href="category/buying-guide/">신차구매 가이드</a><a class="" href="category/car-info/">자동차정보</a><a class="" href="category/used-car/">중고차정보</a><a class="" href="category/blog-news/">블로그소식</a><!--seo-pre:nav:end--></nav>
+    <span class="nav-wrap"><button class="nav-arrow nav-prev" aria-label="메뉴 이전">‹</button><nav id="nav"><!--seo-pre:nav:start--><a class="active" href="posts/">전체</a><a class="" href="category/imported/">수입차소식</a><a class="" href="category/domestic/">국산차소식</a><a class="" href="category/buying-guide/">신차구매 가이드</a><a class="" href="category/car-info/">자동차정보</a><a class="" href="category/used-car/">중고차정보</a><a class="" href="category/blog-news/">블로그소식</a><!--seo-pre:nav:end--></nav><button class="nav-arrow nav-next" aria-label="메뉴 다음">›</button></span>
     <button class="icon-btn" id="searchToggle" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
     <button class="icon-btn" id="themeToggle" aria-label="다크 모드 전환"></button>
     <a class="about-btn" href="about/">블로그 소개</a>
@@ -879,5 +885,5 @@ $("#themeToggle").onclick = () =>
 
 [renderNav, renderStats, renderFeatured, renderPicks, initTopRails, renderCatRails, renderPosts, renderCats, renderSuggest].forEach(fn => { try { fn(); } catch (e) { console.error(fn.name, e); } });
 </script>
-</body>
+<script>(function(){document.querySelectorAll('.nav-wrap').forEach(function(w){var n=w.querySelector('#nav'),l=w.querySelector('.nav-prev'),r=w.querySelector('.nav-next');function upd(){var o=n.scrollWidth>n.clientWidth+4;l.classList.toggle('show',o&&n.scrollLeft>4);r.classList.toggle('show',o&&n.scrollLeft<n.scrollWidth-n.clientWidth-4);}l.onclick=function(){n.scrollBy({left:-220,behavior:'smooth'});};r.onclick=function(){n.scrollBy({left:220,behavior:'smooth'});};n.addEventListener('scroll',upd);window.addEventListener('resize',upd);upd();var a=n.querySelector('.active');if(a)a.scrollIntoView({block:'nearest',inline:'center'});setTimeout(upd,300);});})();</script></body>
 </html>

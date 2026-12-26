@@ -89,6 +89,12 @@ html[data-theme="dark"] .main-nav a.active{background:#eef2f7;color:#0b1220}
 .main-nav{margin-left:8px;padding-right:4px}
 .main-nav a{padding:7px 10px}
 @media(max-width:1280px){.main-nav a{font-size:13.5px;padding:7px 8px}.header-in.wide{gap:8px}}
+
+.nav-wrap{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.nav-wrap .main-nav{flex:1}
+.nav-arrow{flex:none;width:30px;height:30px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2}
+.nav-arrow.show{display:inline-flex}
+.main-nav{scroll-behavior:smooth}
 @media(max-width:980px){.header-in.wide{flex-wrap:wrap}.main-nav{order:3;flex:1 1 100%;margin-left:0;padding:2px 0 4px}}
 
 .back-top{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;font-size:13.5px;font-weight:700;color:var(--muted);border:1px solid var(--border);padding:7px 14px;border-radius:99px;transition:color .2s,transform .2s}
@@ -578,7 +584,7 @@ for p in posts:
         '})();</script>') % (p["id"], p["id"])
     _nav_cats=[("전체","posts"),("수입차소식","category/imported"),("국산차소식","category/domestic"),("신차구매 가이드","category/buying-guide"),("자동차정보","category/car-info"),("중고차정보","category/used-car"),("블로그소식","category/blog-news")]
     _cur="category/"+CAT_SLUG.get(p['cat'],'')
-    post_nav='<nav class="main-nav" aria-label="메인 메뉴">'+"".join(f'<a class="{"active" if slug==_cur else ""}" href="../../{slug}/">{name}</a>' for name,slug in _nav_cats)+"</nav>"
+    post_nav='<span class="nav-wrap"><button class="nav-arrow nav-prev" aria-label="메뉴 이전">‹</button><nav class="main-nav" aria-label="메인 메뉴">'+"".join(f'<a class="{"active" if slug==_cur else ""}" href="../../{slug}/">{name}</a>' for name,slug in _nav_cats)+'</nav><button class="nav-arrow nav-next" aria-label="메뉴 다음">›</button></span>'
     page = f"""<!DOCTYPE html>
 <html lang="ko" data-theme="dark">
 <head>
@@ -667,8 +673,8 @@ def static_page(path, title, desc, body_html, depth=1, crumbs=None, items=None):
     if True:
         _cats=[("전체","posts"),("수입차소식","category/imported"),("국산차소식","category/domestic"),("신차구매 가이드","category/buying-guide"),("자동차정보","category/car-info"),("중고차정보","category/used-car"),("블로그소식","category/blog-news")]
         _cur = path.rstrip("/")
-        main_nav = '<nav class="main-nav" aria-label="메인 메뉴">'+"".join(
-            f'<a class="{"active" if slug==_cur else ""}" href="{rel}{slug}/">{name}</a>' for name,slug in _cats)+"</nav>"
+        main_nav = '<span class="nav-wrap"><button class="nav-arrow nav-prev" aria-label="메뉴 이전">‹</button><nav class="main-nav" aria-label="메인 메뉴">'+"".join(
+            f'<a class="{"active" if slug==_cur else ""}" href="{rel}{slug}/">{name}</a>' for name,slug in _cats)+'</nav><button class="nav-arrow nav-next" aria-label="메뉴 다음">›</button></span>'
     og_wh = og_image_size_tags(STATIC_OG_IMG)
     page=f"""<!DOCTYPE html>
 <html lang="ko" data-theme="dark"><head>
