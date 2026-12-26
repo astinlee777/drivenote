@@ -400,7 +400,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="card-topline"><span class="cat-badge">국산차소식</span><div class="meta">2026-12-12 · 7분 읽기</div></div>
     <h3>투싼 풀체인지 소식이 뜨거운 이유</h3><p class="card-summary">준중형 SUV 시장의 중심 모델이 바뀔 준비를 하고 있습니다. 구매 타이밍 판단 기준을 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
   </div></a><!--seo-pre:postGrid:end--></div>
-    <div class="load-wrap"><button class="load-btn" id="loadMore">더 보기</button></div>
+    <div class="load-wrap"><button class="load-btn" id="loadMore">더 보기</button><button class="load-btn" id="loadLess" style="display:none">접기</button></div>
   </section>
 
   <!-- 분야별 탐색 -->
@@ -670,8 +670,10 @@ function renderPosts(){
     ? list.slice(0,shown).map(cardHTML).join("")
     : `<div class="empty">조건에 맞는 글이 없습니다. 검색어나 카테고리를 바꿔보세요.</div>`;
   $("#loadMore").style.display = list.length > shown ? "" : "none";
+  $("#loadLess").style.display = shown > PAGE_SIZE ? "" : "none";
 }
 $("#loadMore").onclick = () => { shown += PAGE_SIZE; renderPosts(); };
+$("#loadLess").onclick = () => { shown = PAGE_SIZE; renderPosts(); document.querySelector("#postsSec,#postGrid").scrollIntoView({behavior:"smooth",block:"start"}); };
 
 /* 검색 */
 $("#searchToggle").onclick = () => {
