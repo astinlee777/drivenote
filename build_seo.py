@@ -78,6 +78,14 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:right;margin-top:7px}
 
 /* 메뉴(카테고리·전체 글) 카드 그리드: 홈 lux-card 스타일 */
 main.wide,.header-in.wide,.footer-in.wide{max-width:1240px}
+
+.main-nav{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:18px}
+.main-nav::-webkit-scrollbar{display:none}
+.main-nav a{flex:none;padding:7px 12px;border-radius:99px;font-size:14.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.main-nav a:hover{color:var(--text);background:var(--surface2)}
+.main-nav a.active{color:#fff;background:#1f2937}
+html[data-theme="dark"] .main-nav a.active{background:#eef2f7;color:#0b1220}
+@media(max-width:980px){.header-in.wide{flex-wrap:wrap}.main-nav{order:3;flex:1 1 100%;margin-left:0;padding:2px 0 4px}}
 .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
 @media(max-width:980px){.card-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.card-grid{grid-template-columns:1fr}}
@@ -644,6 +652,12 @@ def static_page(path, title, desc, body_html, depth=1, crumbs=None, items=None):
             "itemListOrder":"https://schema.org/ItemListOrderDescending",
             "itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{BASE}/posts/{p['id']}/","name":p["title"]}
                                for i,p in enumerate(items)]})
+    main_nav = ""
+    if items is not None:
+        _cats=[("전체","posts"),("수입차소식","category/imported"),("국산차소식","category/domestic"),("신차구매 가이드","category/buying-guide"),("자동차정보","category/car-info"),("중고차정보","category/used-car"),("블로그소식","category/blog-news")]
+        _cur = path.rstrip("/")
+        main_nav = '<nav class="main-nav" aria-label="메인 메뉴">'+"".join(
+            f'<a class="{"active" if slug==_cur else ""}" href="{rel}{slug}/">{name}</a>' for name,slug in _cats)+"</nav>"
     og_wh = og_image_size_tags(STATIC_OG_IMG)
     page=f"""<!DOCTYPE html>
 <html lang="ko" data-theme="dark"><head>
@@ -663,7 +677,7 @@ def static_page(path, title, desc, body_html, depth=1, crumbs=None, items=None):
 <style>{CSS}</style></head><body>
 {GTM_BODY}
 <header><div class="header-in{" wide" if items is not None else ""}"><a class="logo" href="{rel}">DRIVENOTE<span class="badge">블로그</span></a>
-<a class="home-link" href="{rel}">홈으로</a></div></header>
+{main_nav}<a class="home-link" href="{rel}">홈으로</a></div></header>
 <main{" class=\"wide\"" if items is not None else ""}>{body_html}
 <a class="back" href="{rel}">← DRIVENOTE 홈으로 돌아가기</a></main>
 <footer><div class="footer-in{" wide" if items is not None else ""}"><a href="{rel}">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
