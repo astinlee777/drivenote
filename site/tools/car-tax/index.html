@@ -27,6 +27,18 @@ main.wide,.header-in.wide,.footer-in.wide{max-width:1240px}
 .main-nav{margin-left:8px;padding-right:4px}
 .main-nav a{padding:7px 10px}
 @media(max-width:1280px){.main-nav a{font-size:13.5px;padding:7px 8px}.header-in.wide{gap:8px}}
+
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px)}
+.header-in.wide{gap:18px;padding:14px 24px;max-width:1240px}
+.logo{font-size:21px;white-space:nowrap}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--border);flex:none;cursor:pointer;color:var(--text)}
+.icon-btn svg{width:19px;height:19px;stroke:var(--text);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.about-btn{flex:none;font-size:13.5px;font-weight:700;border:1px solid var(--border);padding:8px 14px;border-radius:99px}
+.searchbar{display:none;padding:0 24px 14px;max-width:1240px;margin:0 auto}
+.searchbar.open{display:block}
+.searchbar input{width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);font-size:15px;outline:none}
+@media(max-width:980px){.about-btn{display:none}}
+@media(max-width:1150px){.about-btn{display:none}}
 </style><script>try{var t=localStorage.getItem('drivenote-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script><meta name="description" content="배기량과 차령으로 자동차세 연세액, 지방교육세, 2027년 1월 연납 예상 납부액을 계산합니다."><link rel="canonical" href="https://car.grepmoney.com/tools/car-tax/"></head><body><main>
 <small><a href="../../">DRIVENOTE</a> · 무료 계산기</small>
 <h1>자동차세 계산기<br>1월 연납하면 얼마 아낄까?</h1>
@@ -59,4 +71,4 @@ function calc(){
 }
 const baseEl=document.getElementById('base'),eduEl=document.getElementById('edu'),totalEl=document.getElementById('total'),saveEl=document.getElementById('save'),payEl=document.getElementById('pay');
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
-</script></body></html>
+</script><script>(function(){var t=document.getElementById('themeToggle');function icon(){t.innerHTML=document.documentElement.dataset.theme==='dark'?'☀':'☾';}icon();t.onclick=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('drivenote-theme',n);}catch(e){}icon();};var b=document.getElementById('searchbar'),i=document.getElementById('searchInput');document.getElementById('searchToggle').onclick=function(){b.classList.toggle('open');if(b.classList.contains('open'))i.focus();};i.addEventListener('keydown',function(e){if(e.key==='Enter'&&i.value.trim())location.href='../../?q='+encodeURIComponent(i.value.trim());});})();</script></body></html>
