@@ -139,13 +139,23 @@ html:not([data-theme="dark"]) .body table tbody th{background:rgba(21,30,44,.55)
 html:not([data-theme="dark"]) .body table caption{color:rgba(255,255,255,.62)}
 html:not([data-theme="dark"]) .cta button{border-color:rgba(255,255,255,.22);color:#fff}
 @media(max-width:620px){.qs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qs-lead{font-size:15px}}
+
+.main-nav{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:18px}
+.main-nav::-webkit-scrollbar{display:none}
+.main-nav a{flex:none;padding:7px 12px;border-radius:99px;font-size:14.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.main-nav a:hover{color:var(--text);background:var(--surface2)}
+.main-nav a.active{color:#fff;background:#1f2937}
+html[data-theme="dark"] .main-nav a.active{background:#eef2f7;color:#0b1220}
+@media(max-width:980px){.header-in.wide{flex-wrap:wrap}.main-nav{order:3;flex:1 1 100%;margin-left:0;padding:2px 0 4px}}
+
+main.wide,.header-in.wide,.footer-in.wide{max-width:1240px}
 </style></head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFBTK23N"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<header><div class="header-in"><a class="logo" href="../">DRIVENOTE<span class="badge">블로그</span></a>
-<a class="home-link" href="../">홈으로</a></div></header>
+<header><div class="header-in wide"><a class="logo" href="../">DRIVENOTE<span class="badge">블로그</span></a>
+<nav class="main-nav" aria-label="메인 메뉴"><a href="../posts/">전체</a><a href="../category/imported/">수입차소식</a><a href="../category/domestic/">국산차소식</a><a href="../category/buying-guide/">신차구매 가이드</a><a href="../category/car-info/">자동차정보</a><a href="../category/used-car/">중고차정보</a><a href="../category/blog-news/">블로그소식</a></nav></div></header>
 <main><h1>문의</h1><div class="body">
   <p>정정 요청, 출처 문의, 글감 제안은 홈의 글감 제안에서 제안 문구를 복사해 남겨 주세요. 확인이 필요한 내용은 공식 자료를 다시 확인한 뒤 반영합니다.</p>
   <p>별도 문의 접수 채널은 준비 중입니다. 준비되는 대로 이 페이지에 안내하겠습니다.</p></div>

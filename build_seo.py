@@ -608,7 +608,7 @@ for p in posts:
 {GTM_BODY}
 <header><div class="header-in wide">
 <a class="logo" href="../../">DRIVENOTE<span class="badge">블로그</span></a>
-{post_nav}<a class="home-link" href="../../">홈으로</a>
+{post_nav}
 </div></header>
 <main>
 <article>
@@ -660,7 +660,7 @@ def static_page(path, title, desc, body_html, depth=1, crumbs=None, items=None):
             "itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{BASE}/posts/{p['id']}/","name":p["title"]}
                                for i,p in enumerate(items)]})
     main_nav = ""
-    if items is not None:
+    if True:
         _cats=[("전체","posts"),("수입차소식","category/imported"),("국산차소식","category/domestic"),("신차구매 가이드","category/buying-guide"),("자동차정보","category/car-info"),("중고차정보","category/used-car"),("블로그소식","category/blog-news")]
         _cur = path.rstrip("/")
         main_nav = '<nav class="main-nav" aria-label="메인 메뉴">'+"".join(
@@ -684,7 +684,7 @@ def static_page(path, title, desc, body_html, depth=1, crumbs=None, items=None):
 <style>{CSS}</style></head><body>
 {GTM_BODY}
 <header><div class="header-in{" wide" if items is not None else ""}"><a class="logo" href="{rel}">DRIVENOTE<span class="badge">블로그</span></a>
-{main_nav}<a class="home-link" href="{rel}">홈으로</a></div></header>
+{main_nav}</div></header>
 <main{" class=\"wide\"" if items is not None else ""}>{body_html}
 <a class="back" href="{rel}">← DRIVENOTE 홈으로 돌아가기</a></main>
 <footer><div class="footer-in{" wide" if items is not None else ""}"><a href="{rel}">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>

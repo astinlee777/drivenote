@@ -13,7 +13,17 @@ input,select{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;bo
 .big{grid-column:1/-1;background:#fff;color:#000}.big b{font-size:30px}
 .note{font-size:13px;color:#666;line-height:1.7}
 a{color:#111;font-weight:700}
-html[data-theme="dark"] body{background:#070b12;color:#f4f7fb}html[data-theme="dark"] .sub,html[data-theme="dark"] .note{color:#9aa8ba}html[data-theme="dark"] a{color:#9fc6ff}</style><script>try{var t=localStorage.getItem('drivenote-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script><meta name="description" content="배기량과 차령으로 자동차세 연세액, 지방교육세, 2027년 1월 연납 예상 납부액을 계산합니다."><link rel="canonical" href="https://car.grepmoney.com/tools/car-tax/"></head><body><main>
+html[data-theme="dark"] body{background:#070b12;color:#f4f7fb}html[data-theme="dark"] .sub,html[data-theme="dark"] .note{color:#9aa8ba}html[data-theme="dark"] a{color:#9fc6ff}
+.main-nav{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:18px}
+.main-nav::-webkit-scrollbar{display:none}
+.main-nav a{flex:none;padding:7px 12px;border-radius:99px;font-size:14.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.main-nav a:hover{color:var(--text);background:var(--surface2)}
+.main-nav a.active{color:#fff;background:#1f2937}
+html[data-theme="dark"] .main-nav a.active{background:#eef2f7;color:#0b1220}
+@media(max-width:980px){.header-in.wide{flex-wrap:wrap}.main-nav{order:3;flex:1 1 100%;margin-left:0;padding:2px 0 4px}}
+
+main.wide,.header-in.wide,.footer-in.wide{max-width:1240px}
+</style><script>try{var t=localStorage.getItem('drivenote-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script><meta name="description" content="배기량과 차령으로 자동차세 연세액, 지방교육세, 2027년 1월 연납 예상 납부액을 계산합니다."><link rel="canonical" href="https://car.grepmoney.com/tools/car-tax/"></head><body><main>
 <small><a href="../../">DRIVENOTE</a> · 무료 계산기</small>
 <h1>자동차세 계산기<br>1월 연납하면 얼마 아낄까?</h1>
 <p class="sub">배기량과 차령만 넣으면 연세액, 지방교육세, 2027년 1월 연납 예상액을 바로 보여줍니다. 입력값은 브라우저 안에서만 계산됩니다.</p>
