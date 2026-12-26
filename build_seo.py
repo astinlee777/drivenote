@@ -86,6 +86,9 @@ main.wide,.header-in.wide,.footer-in.wide{max-width:1240px}
 .main-nav a.active{color:#fff;background:#1f2937}
 html[data-theme="dark"] .main-nav a.active{background:#eef2f7;color:#0b1220}
 @media(max-width:980px){.header-in.wide{flex-wrap:wrap}.main-nav{order:3;flex:1 1 100%;margin-left:0;padding:2px 0 4px}}
+
+.back-top{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;font-size:13.5px;font-weight:700;color:var(--muted);border:1px solid var(--border);padding:7px 14px;border-radius:99px;transition:color .2s,transform .2s}
+.back-top:hover{color:var(--text);transform:translateX(-2px)}
 .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
 @media(max-width:980px){.card-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.card-grid{grid-template-columns:1fr}}
@@ -569,6 +572,9 @@ for p in posts:
         'navigator.clipboard.writeText(location.href).then(ok,function(){});}else{ok();}'
         'b.textContent="링크 복사됐어요";});}'
         '})();</script>') % (p["id"], p["id"])
+    _nav_cats=[("전체","posts"),("수입차소식","category/imported"),("국산차소식","category/domestic"),("신차구매 가이드","category/buying-guide"),("자동차정보","category/car-info"),("중고차정보","category/used-car"),("블로그소식","category/blog-news")]
+    _cur="category/"+CAT_SLUG.get(p['cat'],'')
+    post_nav='<nav class="main-nav" aria-label="메인 메뉴">'+"".join(f'<a class="{"active" if slug==_cur else ""}" href="../../{slug}/">{name}</a>' for name,slug in _nav_cats)+"</nav>"
     page = f"""<!DOCTYPE html>
 <html lang="ko" data-theme="dark">
 <head>
@@ -600,12 +606,13 @@ for p in posts:
 </head>
 <body>
 {GTM_BODY}
-<header><div class="header-in">
+<header><div class="header-in wide">
 <a class="logo" href="../../">DRIVENOTE<span class="badge">블로그</span></a>
-<a class="home-link" href="../../">홈으로</a>
+{post_nav}<a class="home-link" href="../../">홈으로</a>
 </div></header>
 <main>
 <article>
+<a class="back-top" href="../../category/{CAT_SLUG.get(p['cat'],'')}/">← {esc(p['cat'])} 목록으로</a><br>
 <a class="cat-badge" href="../../category/{CAT_SLUG.get(p['cat'],'')}/">{esc(p['cat'])}</a>
 <h1>{esc(p['title'])}</h1>
 <div class="meta">드라이브노트 편집팀 · 발행 <time datetime="{p['date']}">{p['date']}</time> · 수정 <time datetime="{lastmod}">{lastmod}</time> · {p['read']}분 읽기</div>

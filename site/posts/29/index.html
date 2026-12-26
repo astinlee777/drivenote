@@ -151,6 +151,17 @@ html:not([data-theme="dark"]) .body table tbody th{background:rgba(21,30,44,.55)
 html:not([data-theme="dark"]) .body table caption{color:rgba(255,255,255,.62)}
 html:not([data-theme="dark"]) .cta button{border-color:rgba(255,255,255,.22);color:#fff}
 @media(max-width:620px){.qs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qs-lead{font-size:15px}}
+
+.main-nav{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:18px}
+.main-nav::-webkit-scrollbar{display:none}
+.main-nav a{flex:none;padding:7px 12px;border-radius:99px;font-size:14.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.main-nav a:hover{color:var(--text);background:var(--surface2)}
+.main-nav a.active{color:#fff;background:#1f2937}
+html[data-theme="dark"] .main-nav a.active{background:#eef2f7;color:#0b1220}
+@media(max-width:980px){.header-in.wide{flex-wrap:wrap}.main-nav{order:3;flex:1 1 100%;margin-left:0;padding:2px 0 4px}}
+
+.back-top{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;font-size:13.5px;font-weight:700;color:var(--muted);border:1px solid var(--border);padding:7px 14px;border-radius:99px;transition:color .2s,transform .2s}
+.back-top:hover{color:var(--text);transform:translateX(-2px)}
 </style>
 </head>
 <body>
@@ -158,12 +169,13 @@ html:not([data-theme="dark"]) .cta button{border-color:rgba(255,255,255,.22);col
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFBTK23N"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<header><div class="header-in">
+<header><div class="header-in wide">
 <a class="logo" href="../../">DRIVENOTE<span class="badge">블로그</span></a>
-<a class="home-link" href="../../">홈으로</a>
+<nav class="main-nav" aria-label="메인 메뉴"><a class="" href="../../posts/">전체</a><a class="active" href="../../category/imported/">수입차소식</a><a class="" href="../../category/domestic/">국산차소식</a><a class="" href="../../category/buying-guide/">신차구매 가이드</a><a class="" href="../../category/car-info/">자동차정보</a><a class="" href="../../category/used-car/">중고차정보</a><a class="" href="../../category/blog-news/">블로그소식</a></nav><a class="home-link" href="../../">홈으로</a>
 </div></header>
 <main>
 <article>
+<a class="back-top" href="../../category/imported/">← 수입차소식 목록으로</a><br>
 <a class="cat-badge" href="../../category/imported/">수입차소식</a>
 <h1>국내에서 가장 빠른 차 TOP3, 제로백 2.2초의 세계</h1>
 <div class="meta">드라이브노트 편집팀 · 발행 <time datetime="2026-12-18">2026-12-18</time> · 수정 <time datetime="2026-12-18">2026-12-18</time> · 7분 읽기</div>
