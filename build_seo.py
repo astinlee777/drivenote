@@ -152,7 +152,7 @@ a.qs-metric:hover{border-color:var(--accent)}
 .tone-warm{background:rgba(245,158,11,.16);color:#fbbf24}
 .tone-hot{background:rgba(239,68,68,.16);color:#f87171}
 /* 낮 테마: 바깥 배경만 밝게, 내부 카드는 검정 유지 */
-html:not([data-theme="dark"]) .qs-card,html:not([data-theme="dark"]) .toc,html:not([data-theme="dark"]) .cta,html:not([data-theme="dark"]) .next-step,html:not([data-theme="dark"]) .tbl-wrap{background:#000;color:#fff;border-color:rgba(255,255,255,.09)}
+html:not([data-theme="dark"]) .qs-card,html:not([data-theme="dark"]) .toc,html:not([data-theme="dark"]) .cta,html:not([data-theme="dark"]) .next-step,html:not([data-theme="dark"]) .tbl-wrap{background:#23262d;color:#fff;border-color:rgba(255,255,255,.09)}
 html:not([data-theme="dark"]) .qs-title,html:not([data-theme="dark"]) .qs-lead,html:not([data-theme="dark"]) .qs-value,html:not([data-theme="dark"]) .toc a,html:not([data-theme="dark"]) .cta h2,html:not([data-theme="dark"]) .next-step h2,html:not([data-theme="dark"]) .next-card strong{color:#fff}
 html:not([data-theme="dark"]) .qs-label,html:not([data-theme="dark"]) .qs-sub,html:not([data-theme="dark"]) .qs-chips-label,html:not([data-theme="dark"]) .cta p,html:not([data-theme="dark"]) .next-sub,html:not([data-theme="dark"]) .next-card span{color:rgba(255,255,255,.62)}
 html:not([data-theme="dark"]) .qs-metric,html:not([data-theme="dark"]) .next-card{background:#151e2c;border-color:rgba(255,255,255,.09)}
