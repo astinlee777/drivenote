@@ -283,6 +283,16 @@ a.card.lux-card{display:flex;height:100%}
 .modal .body table tbody th{font-weight:700}
 .hero .hero-slogan{display:block;color:#fff;font-weight:800;font-size:19px;margin-bottom:6px;letter-spacing:-.01em}
 @media(max-width:620px){.hero .hero-slogan{font-size:17px}.modal .body table{font-size:13px;min-width:440px}}
+.rank-card{background:#000;color:#fff;border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:26px;box-shadow:0 14px 36px rgba(0,0,0,.28)}
+.rank-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 36px}
+.rank-list li{display:flex;align-items:center;gap:12px}
+.rank-no{flex:none;width:26px;height:26px;border-radius:50%;background:#23262d;color:#e6d7b8;font-weight:900;display:grid;place-items:center;font-size:13px}
+.rank-name{flex:none;min-width:104px;font-weight:800}
+.rank-bar{flex:1;height:8px;border-radius:99px;background:#23262d;overflow:hidden}
+.rank-bar i{display:block;height:100%;background:#e6d7b8;border-radius:99px}
+.rank-num{flex:none;color:rgba(255,255,255,.72);font-weight:700;font-size:14px}
+.rank-note{margin-top:18px;color:rgba(255,255,255,.55);font-size:13px;line-height:1.6}
+@media(max-width:820px){.rank-list{grid-template-columns:1fr}.rank-name{min-width:92px}}
 </style>
 </head>
 <body>
@@ -368,6 +378,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="rail-dots" id="pickDots"></div>
   </section>
 
+
+  <!-- 신규등록 순위 -->
+  <section id="rankSec" aria-label="신규등록 순위">
+    <div class="sec-head"><span class="en">Ranking</span><h2>이번 달 인기 차종</h2><span class="more">2026년 11월 신규등록</span></div>
+    <div class="rank-card"><ol class="rank-list"><li><span class="rank-no">1</span><span class="rank-name">테슬라 모델 Y</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-num">11,866대</span></li><li><span class="rank-no">2</span><span class="rank-name">현대 아반떼</span><span class="rank-bar"><i style="width:67%"></i></span><span class="rank-num">7,926대</span></li><li><span class="rank-no">3</span><span class="rank-name">기아 스포티지</span><span class="rank-bar"><i style="width:59%"></i></span><span class="rank-num">7,003대</span></li><li><span class="rank-no">4</span><span class="rank-name">기아 쏘렌토</span><span class="rank-bar"><i style="width:57%"></i></span><span class="rank-num">6,740대</span></li><li><span class="rank-no">5</span><span class="rank-name">기아 셀토스</span><span class="rank-bar"><i style="width:53%"></i></span><span class="rank-num">6,275대</span></li><li><span class="rank-no">6</span><span class="rank-name">현대 투싼</span><span class="rank-bar"><i style="width:52%"></i></span><span class="rank-num">6,223대</span></li><li><span class="rank-no">7</span><span class="rank-name">기아 레이</span><span class="rank-bar"><i style="width:49%"></i></span><span class="rank-num">5,800대</span></li><li><span class="rank-no">8</span><span class="rank-name">기아 카니발</span><span class="rank-bar"><i style="width:47%"></i></span><span class="rank-num">5,529대</span></li><li><span class="rank-no">9</span><span class="rank-name">현대 쏘나타</span><span class="rank-bar"><i style="width:42%"></i></span><span class="rank-num">4,975대</span></li><li><span class="rank-no">10</span><span class="rank-name">현대 그랜저</span><span class="rank-bar"><i style="width:40%"></i></span><span class="rank-num">4,744대</span></li></ol>
+    <p class="rank-note">국토교통부 자동차 등록 정보를 종합한 카이즈유데이터연구소 집계 기준(2026년 11월). 제조사 출고 실적이 아닌 실제 신규등록 대수입니다.</p></div>
+  </section>
 
   <!-- 전체 글 -->
   <section id="postsSec">
