@@ -75,6 +75,26 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:right;margin-top:7px}
 .body h3{font-size:17px;margin:24px 0 6px;font-weight:800}
 .list a{display:block;padding:14px 12px;border-bottom:1px solid var(--border);border-radius:12px;transition:background .25s,transform .25s,box-shadow .25s}.list a:hover,.list a:focus-visible{background:var(--surface);transform:translateX(6px);box-shadow:inset 3px 0 0 var(--accent)}@media(prefers-reduced-motion:reduce){.list a:hover{transform:none}}
 .list span{color:var(--muted);font-size:12.5px}
+
+/* 메뉴(카테고리·전체 글) 카드 그리드: 홈 lux-card 스타일 */
+main.wide,.header-in.wide,.footer-in.wide{max-width:1240px}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+@media(max-width:980px){.card-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.card-grid{grid-template-columns:1fr}}
+.lux-card{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;background:#000;color:#fff;border:1px solid rgba(255,255,255,.09);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.28);height:100%}
+.lux-card .ph{position:relative;overflow:hidden;aspect-ratio:4/3;flex:none;background:#000;margin-bottom:-1px}
+.lux-card .ph::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:calc(54% + 1px);z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0),#000 90%)}
+.lux-card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.lux-card:hover .ph img{transform:scale(1.20)}
+.lux-card .cap{position:absolute;top:12px;left:12px;z-index:2;background:rgba(0,0,0,.46);backdrop-filter:blur(6px);color:rgba(255,255,255,.85);font-size:11.5px;padding:3px 9px;border-radius:99px}
+.lux-card .card-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.lux-card .card-topline{display:flex;align-items:center;gap:10px}
+.lux-card .cat-badge{color:#e6d7b8;background:rgba(230,215,184,.16);border:1px solid rgba(230,215,184,.32)}
+.lux-card .meta{margin:0;color:rgba(255,255,255,.56);font-size:12.5px;white-space:nowrap}
+.lux-card h3{font-size:20px;line-height:1.4;letter-spacing:-.02em;font-weight:800;margin:0}
+.lux-card .card-summary{color:rgba(255,255,255,.68);font-size:14px;line-height:1.65;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lux-card .card-link{margin-top:auto;color:#e6d7b8;font-weight:800;font-size:14px}
+@media(prefers-reduced-motion:reduce){.lux-card:hover .ph img{transform:none}}
 .body mark{background:rgba(253,224,71,.88);color:#111827;padding:1px 4px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .body figure{margin:28px 0}
 .cta{margin-top:36px;border:1px solid var(--border);border-radius:16px;padding:20px;background:var(--surface)}.cta h2{font-size:18px;margin:0 0 8px}.cta p{color:var(--muted);font-size:14px;margin:0 0 14px}.cta a,.cta button{display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border-radius:999px;background:#0078d6;color:#fff;font-weight:700;font-size:14px;border:0;cursor:pointer}.cta button{background:transparent;border:1px solid var(--border);color:var(--text)}
@@ -642,11 +662,11 @@ def static_page(path, title, desc, body_html, depth=1, crumbs=None, items=None):
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
 {GTM_BODY}
-<header><div class="header-in"><a class="logo" href="{rel}">DRIVENOTE<span class="badge">블로그</span></a>
+<header><div class="header-in{" wide" if items is not None else ""}"><a class="logo" href="{rel}">DRIVENOTE<span class="badge">블로그</span></a>
 <a class="home-link" href="{rel}">홈으로</a></div></header>
-<main>{body_html}
+<main{" class=\"wide\"" if items is not None else ""}>{body_html}
 <a class="back" href="{rel}">← DRIVENOTE 홈으로 돌아가기</a></main>
-<footer><div class="footer-in"><a href="{rel}">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
+<footer><div class="footer-in{" wide" if items is not None else ""}"><a href="{rel}">DRIVENOTE</a> · 좋은 차보다, 나에게 맞는 차를 고르는 법<br>
 © 2026 DRIVENOTE · car.grepmoney.com · <a href="https://grepmoney.com/">그렙머니</a> · <a href="{rel}calculator/">유지비 계산기</a> · <a href="{rel}about/">소개</a> · <a href="{rel}contact/">문의</a> · <a href="{rel}privacy/">개인정보처리방침</a>
 </div></footer></body></html>
 """
@@ -1064,9 +1084,15 @@ __REL__
     return url
 
 def post_list(items, rel):
-    return '<div class="list">'+"".join(
-      f'<a href="{rel}posts/{p["id"]}/">{esc(p["title"])}<br><span>{esc(p["cat"])} · {p["date"]} · {esc(p["summary"])}</span></a>'
-      for p in items)+"</div>"
+    def card(p):
+        return (f'<a class="lux-card" href="{rel}posts/{p["id"]}/">'
+          f'<span class="ph"><img src="{rel}{esc(p["img"])}" alt="{esc(p.get("alt",""))}" loading="lazy">'
+          f'<span class="cap">{esc(p.get("src",""))}</span></span>'
+          f'<span class="card-body"><span class="card-topline"><span class="cat-badge">{esc(p["cat"])}</span>'
+          f'<span class="meta">{p["date"]} · {p.get("read","")}분 읽기</span></span>'
+          f'<h3>{esc(p["title"])}</h3><span class="card-summary">{esc(p["summary"])}</span>'
+          f'<span class="card-link">자세히 보기 →</span></span></a>')
+    return '<div class="card-grid">'+"".join(card(p) for p in items)+"</div>"
 
 extra_urls=[]
 LATEST = max(post_lastmod(x) for x in posts)
