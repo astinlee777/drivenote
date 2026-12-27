@@ -92,6 +92,7 @@ html[data-theme="dark"] .main-nav a.active{background:#eef2f7;color:#0b1220}
 
 .nav-wrap{position:relative;flex:1;min-width:0;display:flex;align-items:center}
 .nav-wrap .main-nav{flex:1}
+@media(max-width:980px){.header-in.wide .nav-wrap{order:3;flex:1 1 100%}.header-in.wide .logo{margin-right:auto}}
 .nav-arrow{flex:none;width:30px;height:30px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2}
 .nav-arrow.show{display:inline-flex}
 .main-nav{scroll-behavior:smooth}
@@ -1145,12 +1146,12 @@ extra_urls.append((static_page("about/","블로그 소개","드라이브노트 �
   crumbs=[("홈", BASE+"/"), ("블로그 소개", BASE+"/about/")]),STATIC_LASTMOD["about/"],"0.6"))
 extra_urls.append((static_page("contact/","문의","드라이브노트 정정 요청·출처 문의·글감 제안 안내",
   """<h1>문의</h1><div class="body">
-  <p>정정 요청, 출처 문의, 글감 제안은 홈의 글감 제안에서 제안 문구를 복사해 남겨 주세요. 확인이 필요한 내용은 공식 자료를 다시 확인한 뒤 반영합니다.</p>
-  <p>별도 문의 접수 채널은 준비 중입니다. 준비되는 대로 이 페이지에 안내하겠습니다.</p></div>""",
+  <p>정정 요청, 출처 문의, 글감 제안, 제휴 문의는 <a href="mailto:juslang.team@gmail.com">juslang.team@gmail.com</a>으로 보내 주세요.</p>
+  <p>정정 요청은 글 주소와 틀린 부분을 함께 적어 주시면 빨리 확인할 수 있습니다. 공식 자료를 다시 확인한 뒤 반영합니다.</p></div>""",
   crumbs=[("홈", BASE+"/"), ("문의", BASE+"/contact/")]),STATIC_LASTMOD["contact/"],"0.6"))
 extra_urls.append((static_page("privacy/","개인정보처리방침","드라이브노트 개인정보처리방침",
   """<h1>개인정보처리방침</h1><div class="body">
-  <p>드라이브노트(car.grepmoney.com)는 방문자의 개인정보를 직접 수집하지 않습니다. 회원 가입, 댓글 계정, 문의 폼을 통한 개인정보 수집이 없습니다.</p>
+  <p>드라이브노트(car.grepmoney.com)는 방문자의 개인정보를 직접 수집하지 않습니다. 회원 가입, 댓글 계정, 문의 폼을 통한 개인정보 수집이 없습니다. 이메일로 문의하시면 답변을 위해 메일 주소와 내용을 확인하며, 다른 용도로 쓰지 않습니다.</p>
   <h2>쿠키와 광고</h2><p>이 사이트는 다크 모드 설정 같은 화면 표시 설정을 방문자 브라우저에 저장할 수 있습니다. 방문 통계 측정을 위해 Google Tag Manager를 사용하며, 이를 통해 연결된 측정 도구가 쿠키를 사용할 수 있습니다. 향후 Google AdSense 등 제3자 광고가 도입되면 광고 사업자가 쿠키를 사용해 맞춤형 광고를 제공할 수 있습니다. 쿠키 사용 여부는 브라우저 설정에서 변경할 수 있습니다.</p>
   <h2>외부 링크</h2><p>글에 포함된 외부 사이트 링크의 개인정보 처리는 해당 사이트의 방침을 따릅니다.</p>
   <p>이 방침은 2026년 12월 16일부터 적용되며, 2026년 12월 19일 방문 통계 측정 도구 내용을 반영해 개정했고, 내용이 바뀌면 이 페이지에 공지합니다.</p></div>""",
@@ -1647,3 +1648,6 @@ if idx != orig:
 
 print(f"{len(posts)} post pages, sitemap {len(urls)} urls, rss {len(posts)} items, "
       f"404, favicon, index patched={idx != orig}")
+
+# 차종 페이지는 별도 스크립트가 만들고, 위에서 새로 쓴 sitemap.xml·llms.txt에 다시 등록한다
+import build_cars

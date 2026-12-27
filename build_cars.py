@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""차종 페이지(site/cars/*) 생성. 가격·연비가 바뀌면 CARS와 ASOF만 고쳐 다시 실행한다: python build_cars.py"""
+import html, json, pathlib, re
+
+SITE = pathlib.Path(__file__).parent / "site"
+BASE = "https://car.grepmoney.com"
+ASOF = "2026-12-27"
+ASOF_KO = "2026년 12월 27일"
+KIA = "https://www.kia.com/kr/vehicles/{}/price"
+HY = "https://www.hyundai.com/kr/ko/e/vehicles/{}/intro"
+BEFORE = "세제혜택 적용 전"
+AFTER = "세제혜택 적용 후"
+
+# prices: (구분, 만원, 비고) / specs: (항목, 값) / mpg: (구분, km/L, 조건) / tax: (구분, 배기량cc 또는 None=전기차)
+# compare: (가솔린 연비, 하이브리드 연비, 가솔린 가격, 하이브리드 가격, 가격 조건)
+CARS = {
+"hyundai-avante": dict(name="현대 아반떼", short="아반떼", kind="준중형 세단",
+  intro="완전변경된 디 올 뉴 아반떼입니다. 가솔린은 2.0으로 커졌고, 하이브리드는 1.6을 씁니다.",
+  prices=[("2.0 가솔린 모던",2398,""),("2.0 가솔린 프리미엄",2771,""),("2.0 가솔린 인스퍼레이션",3152,""),
+          ("1.6 하이브리드 모던",3042,BEFORE),("1.6 하이브리드 프리미엄",3361,BEFORE),("1.6 하이브리드 인스퍼레이션",3699,BEFORE)],
+  specs=[("엔진","2.0 가솔린 149마력 · 1.6 하이브리드 157마력(합산)"),("전장×전폭","4,765 × 1,855mm"),("휠베이스","2,750mm"),("승차정원","5인승")],
+  mpg=[("2.0 가솔린",14.3,"16인치"),("1.6 하이브리드",21.2,"17인치")], tax=[("2.0 가솔린",1999),("1.6 하이브리드",1580)],
+  compare=(14.3,21.2,2398,3042,"하이브리드는 세제혜택 적용 전"), posts=[8,9,25,31], old_photo="사진은 이전 세대 아반떼입니다. 신형 공식 사진으로 바꿀 예정입니다.",
+  src=[("현대차 아반떼",HY.format("the-all-new-avante")),("현대차그룹 출시 보도자료","https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-company-all-new-avante")]),
+"hyundai-tucson": dict(name="현대 투싼", short="투싼", kind="준중형 SUV",
+  intro="완전변경된 디 올 뉴 투싼입니다. 1.6 가솔린 터보와 1.6 하이브리드 두 가지이며 디젤은 없습니다.",
+  prices=[("1.6 터보 H-Pick",3140,""),("1.6 터보 익스클루시브",3530,""),("1.6 터보 인스퍼레이션",3790,""),
+          ("하이브리드 H-Pick",3615,AFTER),("하이브리드 익스클루시브",3990,AFTER),("하이브리드 인스퍼레이션",4270,AFTER)],
+  specs=[("엔진","1.6 가솔린 터보 193마력 · 1.6 터보 하이브리드 245마력(합산)"),("크기","이전 모델보다 전장 60mm, 전폭 40mm, 휠베이스 30mm 증가"),("트렁크","645L"),("승차정원","5인승")],
+  mpg=[("1.6 터보 하이브리드",17.4,"17인치 2WD")], tax=[("1.6 터보 · 하이브리드",1598)],
+  compare=None, posts=[9,14,25,31], old_photo="사진은 이전 세대 투싼입니다. 신형 공식 사진으로 바꿀 예정입니다.",
+  src=[("현대차 투싼",HY.format("the-all-new-tucson")),("신형 투싼 출시 기사(오토뷰)","https://www.autoview.co.kr/ko-kr/articles/102161")]),
+"hyundai-sonata": dict(name="현대 쏘나타", short="쏘나타", kind="중형 세단",
+  intro="쏘나타 디 엣지입니다. 2.0과 1.6 터보 가솔린, LPG, 하이브리드, 2.5 터보 N 라인까지 고를 수 있습니다.",
+  prices=[("가솔린 프리미엄",2943,""),("가솔린 S",3095,""),("가솔린 익스클루시브",3388,""),("가솔린 인스퍼레이션",3681,""),
+          ("하이브리드 프리미엄",3428,""),("하이브리드 S",3550,""),("하이브리드 익스클루시브",3842,""),("하이브리드 인스퍼레이션",4152,"")],
+  specs=[("엔진","2.0 가솔린 160마력 · 1.6 터보 180마력 · 2.5 터보 290마력 · 2.0 LPG 146마력 · 2.0 하이브리드 195마력(합산)"),("전장×전폭×전고","약 4,910 × 1,860 × 1,445mm"),("승차정원","5인승")],
+  mpg=[("2.0 가솔린",12.6,"17인치"),("1.6 가솔린 터보",13.5,"17인치"),("2.5 가솔린 터보",11.1,"19인치"),("2.0 LPG",9.7,"17인치"),("2.0 하이브리드",19.4,"16인치")],
+  tax=[("2.0 가솔린 · LPG · 하이브리드",1999),("1.6 가솔린 터보",1598),("2.5 가솔린 터보",2497)],
+  compare=(12.6,19.4,2943,3428,"공식 홈페이지 표시 가격"), posts=[9,4,25,31], old_photo="",
+  src=[("현대차 쏘나타 디 엣지",HY.format("sonata-the-edge")),("2027 쏘나타 공식 가격표(PDF)","https://www.hyundai.com/contents/repn-car/catalog/sonata-2027-price.pdf")]),
+"hyundai-grandeur": dict(name="현대 그랜저", short="그랜저", kind="준대형 세단",
+  intro="2026년 5월에 부분변경된 더 뉴 그랜저입니다. 2.5와 3.5 가솔린, 3.5 LPG, 1.6 하이브리드가 있습니다.",
+  prices=[("가솔린 프리미엄",4245,""),("가솔린 익스클루시브",4694,""),("가솔린 캘리그래피",5310,""),
+          ("하이브리드 프리미엄",4933,""),("하이브리드 익스클루시브",5382,""),("하이브리드 캘리그래피",5999,"")],
+  specs=[("엔진","2.5 가솔린 198마력 · 3.5 가솔린 300마력 · 3.5 LPG 240마력 · 1.6 터보 하이브리드 239마력(합산)"),("전장×전폭","5,050 × 1,880mm"),("휠베이스","2,895mm"),("승차정원","5인승")],
+  mpg=[("2.5 가솔린",11.6,"18인치 2WD"),("3.5 가솔린",10.0,"18인치 2WD"),("3.5 LPG",7.7,"18인치"),("1.6 터보 하이브리드",18.4,"18인치")],
+  tax=[("1.6 터보 하이브리드",1598),("2.5 가솔린",2497),("3.5 가솔린 · LPG",3470)],
+  compare=(11.6,18.4,4245,4933,"공식 홈페이지 표시 가격"), posts=[9,4,25,31], old_photo="사진은 부분변경 전 모델일 수 있습니다. 현행 디자인은 공식 홈페이지에서 확인하세요.",
+  src=[("현대차 그랜저",HY.format("the-new-grandeur")),("그랜저 공식 제원표(PDF)","https://www.hyundai.com/contents/repn-car/catalog/spec/grandeur-hybrid-27fl-spec.pdf")]),
+"kia-sorento": dict(name="기아 쏘렌토", short="쏘렌토", kind="중형 SUV",
+  intro="2027년형 쏘렌토입니다. 2.5 가솔린 터보와 1.6 하이브리드가 있고 5·6·7인승을 고를 수 있습니다.",
+  prices=[("2.5 터보 프레스티지",3641,""),("2.5 터보 노블레스",3966,""),("2.5 터보 시그니처",4247,""),("2.5 터보 X-Line",4341,""),
+          ("하이브리드 프레스티지",3963,AFTER),("하이브리드 노블레스",4299,AFTER),("하이브리드 시그니처",4576,AFTER),("하이브리드 X-Line",4670,AFTER)],
+  specs=[("엔진","2.5 가솔린 터보 281마력 · 1.6 터보 하이브리드"),("전장×전폭×전고","4,815 × 1,900 × 1,695mm"),("휠베이스","2,815mm"),("승차정원","5·6·7인승")],
+  mpg=[("2.5 가솔린 터보",10.8,"18인치 2WD"),("1.6 터보 하이브리드",15.7,"5인승 2WD"),("1.6 터보 하이브리드",14.8,"6·7인승 2WD")],
+  tax=[("1.6 터보 하이브리드",1598),("2.5 가솔린 터보",2497)], compare=(10.8,15.7,3641,3963,"하이브리드는 세제혜택 적용 후"), posts=[14,9,25,31], old_photo="",
+  src=[("기아 쏘렌토 가격",KIA.format("sorento")),("기아 쏘렌토 제원",KIA.format("sorento").replace("price","specification"))]),
+"kia-sportage": dict(name="기아 스포티지", short="스포티지", kind="준중형 SUV",
+  intro="2027년형 스포티지입니다. 1.6 가솔린 터보, 2.0 LPG, 1.6 하이브리드 가운데 고를 수 있습니다.",
+  prices=[("1.6 터보 프레스티지",2944,""),("1.6 터보 노블레스",3322,""),("1.6 터보 시그니처",3557,""),("2.0 LPG 프레스티지",3009,""),
+          ("하이브리드 프레스티지",3436,AFTER),("하이브리드 노블레스",3803,AFTER),("하이브리드 시그니처",4038,AFTER)],
+  specs=[("엔진","1.6 가솔린 터보 180마력 · 2.0 LPG 146마력 · 1.6 터보 하이브리드"),("전장×전폭×전고","4,685 × 1,865 × 1,660mm"),("휠베이스","2,755mm"),("승차정원","5인승")],
+  mpg=[("1.6 가솔린 터보",12.3,"17인치 2WD"),("2.0 LPG",9.2,"17인치 2WD"),("1.6 터보 하이브리드",16.3,"공식 최고값")],
+  tax=[("1.6 터보 · 하이브리드",1598),("2.0 LPG",1999)], compare=(12.3,16.3,2944,3436,"하이브리드는 세제혜택 적용 후"), posts=[14,9,25,31], old_photo="",
+  src=[("기아 스포티지 가격",KIA.format("sportage")),("기아 스포티지 제원",KIA.format("sportage").replace("price","specification"))]),
+"kia-seltos": dict(name="기아 셀토스", short="셀토스", kind="소형 SUV",
+  intro="2027년형 셀토스입니다. 1.6 가솔린 터보와 1.6 하이브리드가 있습니다.",
+  prices=[("1.6 터보 트렌디",2575,""),("1.6 터보 프레스티지",2938,""),("1.6 터보 시그니처",3175,""),("1.6 터보 X-Line",3293,""),
+          ("하이브리드 트렌디",2973,AFTER),("하이브리드 프레스티지",3313,AFTER),("하이브리드 시그니처",3550,AFTER),("하이브리드 X-Line",3666,AFTER)],
+  specs=[("엔진","1.6 가솔린 터보 193마력 · 1.6 하이브리드"),("전장×전폭×전고","4,430 × 1,830 × 1,600mm (16인치)"),("휠베이스","2,690mm"),("승차정원","5인승")],
+  mpg=[("1.6 가솔린 터보",12.5,"16인치 2WD"),("1.6 하이브리드",19.5,"16인치 2WD")],
+  tax=[("1.6 가솔린 터보",1598),("1.6 하이브리드",1580)], compare=(12.5,19.5,2575,2973,"하이브리드는 세제혜택 적용 후"), posts=[8,9,25,31], old_photo="",
+  src=[("기아 셀토스 가격",KIA.format("seltos")),("기아 셀토스 제원",KIA.format("seltos").replace("price","specification"))]),
+"kia-ray": dict(name="기아 레이", short="레이", kind="경형 박스카",
+  intro="2027년형 레이입니다. 1.0 가솔린 한 가지이고, 승용 모델과 짐칸을 넓힌 밴이 있습니다.",
+  prices=[("승용 트렌디",1555,""),("승용 프레스티지",1815,""),("승용 시그니처",1955,""),("승용 X-Line",2060,""),("1인승 밴 트렌디",1480,"")],
+  specs=[("엔진","1.0 가솔린 76마력"),("전장×전폭×전고","3,595 × 1,595 × 1,700mm"),("휠베이스","2,520mm")],
+  mpg=[("1.0 가솔린",12.9,"14인치"),("1.0 가솔린",12.6,"15인치")], tax=[("1.0 가솔린",998)],
+  compare=None, posts=[8,2,30,31], old_photo="",
+  src=[("기아 레이 가격",KIA.format("ray")),("기아 레이 제원",KIA.format("ray").replace("price","specification"))]),
+"kia-carnival": dict(name="기아 카니발", short="카니발", kind="대형 미니밴",
+  intro="2027년형 카니발입니다. 3.5 가솔린이 기본이고, 455만원(9인승 기준)을 더하면 1.6 하이브리드로 바꿀 수 있습니다.",
+  prices=[("9인승 가솔린 프레스티지",3686,""),("9인승 가솔린 노블레스",4121,""),("9인승 가솔린 시그니처",4456,""),("7인승 가솔린 노블레스",4382,""),("7인승 가솔린 시그니처",4738,""),
+          ("9인승 하이브리드 프레스티지",4141,"455만원 추가"),("9인승 하이브리드 노블레스",4576,"455만원 추가")],
+  specs=[("엔진","3.5 가솔린 294마력 · 1.6 터보 하이브리드 245마력(합산)"),("전장×전폭×전고","5,155 × 1,995 × 1,775mm (하이브리드 1,785mm)"),("휠베이스","3,090mm"),("승차정원","7·9인승")],
+  mpg=[("3.5 가솔린",9.0,"9인승 18인치"),("1.6 터보 하이브리드",14.0,"9인승 18인치")],
+  tax=[("1.6 터보 하이브리드",1598),("3.5 가솔린",3470)], compare=(9.0,14.0,3686,4141,"9인승 프레스티지"), posts=[4,9,14,31], old_photo="",
+  src=[("기아 카니발 가격",KIA.format("carnival")),("기아 카니발 제원",KIA.format("carnival").replace("price","specification"))]),
+"tesla-model-y": dict(name="테슬라 모델 Y", short="모델 Y", kind="중형 전기 SUV",
+  intro="후륜(RWD), 롱레인지 사륜(AWD), 6인승 모델 Y L 세 가지가 팔립니다. 아래 숫자는 언론·전문 매체 자료 기준이라 주문 화면에서 다시 확인하세요.",
+  prices=[("프리미엄 RWD",4999,""),("프리미엄 롱레인지 AWD",6699,""),("모델 Y L AWD (6인승)",7299,"")],
+  specs=[("구동","후륜(RWD) · 사륜(AWD)"),("전장×전폭×전고","약 4,790 × 1,982 × 1,624mm (5인승)"),("승차정원","5인승 · 6인승(모델 Y L)")],
+  mpg=[], ev=[("프리미엄 RWD","400km","5.6km/kWh"),("프리미엄 롱레인지 AWD","505km","5.4km/kWh"),("모델 Y L AWD","543km","확인 필요")], tax=[("전 트림",None)],
+  compare=None, posts=[20,24,11,6], old_photo="",
+  src=[("테슬라코리아 모델 Y","https://www.tesla.com/ko_kr/modely"),("트림별 가격·주행거리 정리(EV DBs)","https://www.evdbs.com/info-table/tesla-info/2026-10-04-model-y-juniper-compare/")]),
+}
+
+def tax(cc):
+    """새 차 기준 연 자동차세(교육세 30% 포함)와 1월 연납액, 10원 단위"""
+    base = 100000 if cc is None else cc * (80 if cc <= 1000 else 140 if cc <= 1600 else 200)
+    year = base * 1.3
+    r10 = lambda n: int(n / 10 + .5) * 10
+    return r10(year), r10(year - year * .05 * 334 / 365)
+assert tax(2000) == (520000, 496210) and tax(None) == (130000, 124050)  # posts/31 표와 같아야 한다
+
+esc = lambda s: html.escape(str(s), quote=True)
+won = lambda n: f"{n:,}원"
+man = lambda n: f"{n:,}만원"
+def table(cap, head, rows):
+    return (f'<div class="tbl-wrap"><table class="car-tbl"><caption>{esc(cap)}</caption><thead><tr>' + "".join(f'<th scope="col">{esc(h)}</th>' for h in head) + "</tr></thead><tbody>"
+            + "".join("<tr>" + f'<th scope="row">{esc(r[0])}</th>' + "".join(f"<td>{esc(c)}</td>" for c in r[1:]) + "</tr>" for r in rows) + "</tbody></table></div>")
+
+CSS = """/*car*/
+.tbl-wrap{margin:14px 0}
+.car-tbl{width:100%;border-collapse:collapse}
+.car-tbl caption{text-align:left;font-size:13.5px;opacity:.8;padding:12px 14px 8px}
+.car-tbl th,.car-tbl td{padding:11px 14px;border-top:1px solid var(--border);text-align:left;font-size:15px;word-break:keep-all}
+.car-tbl thead th{opacity:.8;font-size:13.5px}
+.car-tbl td:last-child,.car-tbl thead th:last-child{text-align:right}
+.car-key{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.car-key div{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px}
+.car-key small{display:block;color:var(--muted);font-size:13px}.car-key b{font-size:18px;word-break:keep-all}
+.car-links{list-style:none;padding:0;margin:12px 0}.car-links li{border-top:1px solid var(--border)}
+.car-links a{display:block;padding:12px 2px;font-weight:700}
+.car-act{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.car-act a{background:var(--text);color:var(--bg);padding:11px 16px;border-radius:99px;font-weight:700;font-size:14.5px}
+main h2.ch{margin-top:34px}.car-src a{text-decoration:underline}
+@media(max-width:480px){.car-key b{font-size:16px}.car-key div{padding:11px 9px}}
+/*car-end*/"""
+
+def title_of(i):
+    s = (SITE / f"posts/{i}/index.html").read_text(encoding="utf-8")
+    return html.unescape(re.search(r"<title>(.*?)</title>", s)[1]).replace(" | DRIVENOTE", "")
+
+def build(slug, c):
+    p = SITE / "cars" / slug / "index.html"
+    s = p.read_text(encoding="utf-8")
+    url = f"{BASE}/cars/{slug}/"
+    lo, hi = min(x[1] for x in c["prices"]), max(x[1] for x in c["prices"])
+    lo_name = min(c["prices"], key=lambda x: x[1])[0]
+    if slug == "kia-ray": lo, lo_name = 1555, "승용 트렌디"
+    taxes = [tax(cc)[0] for _, cc in c["tax"]]
+    eff = f"최대 {max(m[1] for m in c['mpg'])}km/L" if c["mpg"] else "400~543km"
+    eff_label = "복합연비" if c["mpg"] else "인증 주행거리"
+    taxtxt = won(min(taxes)) + ("부터" if len(taxes) > 1 else "")
+    title = f"{c['name']} 가격·{'연비' if c['mpg'] else '주행거리'}·자동차세"
+    desc = f"{c['name']} 가격은 {man(lo)}부터({lo_name}), {eff_label} {eff}, 연 자동차세 {taxtxt}입니다. {ASOF_KO} 기준 트림별 가격과 제원을 표로 정리했습니다."
+    rank = re.search(r'<div class="meta">(2026년 11월 신규등록.*?)</div>', s)[1]
+    cat_href, cat = re.search(r'cat-badge" href="([^"]+)">([^<]+)', s).groups()
+    hero = re.search(r'<div class="car-hero"><img src="\.\./\.\./(images/[^"]+)"', s)
+    hero = hero and hero[1]
+    pics = re.findall(r'<figure><img src="\.\./\.\./(images/[^"]+)"', s)
+    og = f"{BASE}/{pics[0] if pics else hero or "logo-512.png"}"
+
+    b = [f'<a class="back-top" href="../../">← 홈으로</a><br>\n<a class="cat-badge" href="{cat_href}">{cat}</a>',
+         f"<h1>{esc(c['name'])} 가격·제원</h1>", f'<div class="meta">{rank}</div>']
+    if hero: b.append(f'<div class="car-hero"><img src="../../{hero}" alt="{esc(c["name"])}"></div>')
+    if c["old_photo"]: b.append(f'<p class="meta">{esc(c["old_photo"])}</p>')
+    b += [f'<p class="summary">{esc(c["intro"])}</p>',
+          f'<div class="car-key"><div><small>시작 가격</small><b>{man(lo)}</b></div><div><small>{eff_label}</small><b>{eff}</b></div><div><small>연 자동차세</small><b>{taxtxt}</b></div></div>',
+          '<h2 class="ch">트림별 가격</h2>',
+          table(f"{ASOF_KO} 확인, 옵션·탁송료·등록비 제외", ["트림", "비고", "가격"], [(n, k or "-", man(v)) for n, v, k in c["prices"]])]
+    if c["compare"]:
+        g, h, pg, ph, cond = c["compare"]
+        litre = round(15000 / g - 15000 / h)
+        b += ['<h2 class="ch">가솔린과 하이브리드, 얼마나 차이 날까</h2>',
+              f"<p>시작 가격은 하이브리드가 <strong>{man(ph - pg)}</strong> 비쌉니다({esc(cond)}). 1년에 15,000km를 타면 공인 복합연비 기준으로 기름을 약 <strong>{litre}L</strong> 덜 씁니다. 휘발유가 L당 1,650원이면 1년에 약 {round(litre * 1650 / 10000)}만원입니다.</p>"]
+    if c["mpg"]:
+        b += ['<h2 class="ch">복합연비</h2>', table("정부 신고 연비, 휠 크기와 구동 방식에 따라 다름", ["엔진", "조건", "복합연비"], [(n, k, f"{v}km/L") for n, v, k in c["mpg"]])]
+    else:
+        b += ['<h2 class="ch">인증 주행거리</h2>', table("복합 기준, 겨울에는 더 짧아집니다", ["트림", "전비", "주행거리"], [(n, e, d) for n, d, e in c["ev"]])]
+    cc0 = c["tax"][0][1]
+    b += ['<h2 class="ch">1년 자동차세</h2>',
+          table("새 차(1~2년차) 비영업용 기준, 지방교육세 포함", ["엔진", "1년 세금", "1월에 미리 내면"], [(n + (f" ({cc:,}cc)" if cc else ""), won(tax(cc)[0]), won(tax(cc)[1])) for n, cc in c["tax"]]),
+          "<p>1월에 한꺼번에 내면 약 4.58%를 아낍니다. 2027년 납부 기간은 1월 16일부터 2월 1일까지입니다.</p>",
+          f'<div class="car-act"><a href="../../tools/car-tax/?{"cc=%d" % cc0 if cc0 else "type=ev"}" data-track="car_tax_click">자동차세 계산하기</a><a href="../../calculator/" data-track="car_calc_click">유지비 비교하기</a></div>',
+          '<h2 class="ch">제원</h2>', '<table class="spec-tbl">' + "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in [("차급", c["kind"])] + c["specs"]) + "</table>"]
+    if pics:
+        b += ['<h2 class="ch">사진</h2>', '<div class="gallery">' + "".join(f'<figure><img src="../../{x}" alt="{esc(c["name"])} {"실내" if "interior" in x else "외관"}" loading="lazy"></figure>' for x in pics) + "</div>",
+              f'<p class="meta">사진 출처: {esc(c["name"].split()[0])} 공식 이미지</p>']
+    b += ['<h2 class="ch">사기 전에 읽어 볼 글</h2>', '<ul class="car-links">' + "".join(f'<li><a href="../../posts/{i}/" data-track="car_post_click">{esc(title_of(i))}</a></li>' for i in c["posts"]) + "</ul>",
+          f'<p class="meta car-src">기준일 {ASOF_KO}. 출처: ' + " · ".join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>' for n, u in c["src"]) + ". 가격과 구성은 바뀔 수 있으니 계약 전에 공식 가격표를 확인하세요.</p>",
+          '<a class="back" href="../../">← DRIVENOTE 홈으로 돌아가기</a>']
+    s = re.sub(r"<main>.*?</main>", lambda m: "<main>\n" + "\n".join(b) + "\n</main>", s, count=1, flags=re.S)
+
+    s = re.sub(r"<title>.*?</title>", f"<title>{esc(title)} | DRIVENOTE</title>", s, count=1)
+    def meta(s, attr, key, val):
+        s, n = re.subn(rf'(<meta {attr}="{re.escape(key)}" content=")[^"]*', lambda m: m[1] + esc(val), s); assert n == 1, (slug, key, n); return s
+    s = meta(s, "name", "description", desc)
+    for k, v in (("og:type", "website"), ("og:title", title), ("og:description", desc), ("og:url", url), ("og:image", og)): s = meta(s, "property", k, v)
+    for k, v in (("twitter:title", title), ("twitter:description", desc), ("twitter:image", og)): s = meta(s, "name", k, v)
+    s = re.sub(r'<meta property="(?:og:image:(?:width|height)|article:[a-z_]+)"[^>]*>\n?', "", s)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": "ko", "dateModified": ASOF, "primaryImageOfPage": og,
+         "publisher": {"@type": "Organization", "@id": BASE + "/#org", "name": "DRIVENOTE", "url": BASE + "/"}},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": c["name"], "item": url}]}]}
+    blocks = re.findall(r'<script type="application/ld\+json">.*?</script>', s, re.S); assert blocks
+    s = s.replace(blocks[0], '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", 1)
+    for x in blocks[1:]: s = s.replace(x, "", 1)
+    s = s.replace('class="" class="active"', 'class="active"').replace("post_id:27", f'car:"{slug}"')
+    s = re.sub(r"/\*car\*/.*?/\*car-end\*/\n?", "", s, flags=re.S).replace("</style>", CSS + "\n</style>", 1)
+    p.write_text(s, encoding="utf-8", newline="\n")
+    return title, url, desc
+
+done = [build(k, v) for k, v in CARS.items()]
+
+# 사이트맵·llms.txt에 차종 페이지 등록
+sm = SITE / "sitemap.xml"; t = sm.read_text(encoding="utf-8")
+t = re.sub(r"  <url>\n    <loc>[^<]*/cars/[^<]*</loc>.*?</url>\n", "", t, flags=re.S)
+t = t.replace("</urlset>", "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{ASOF}</lastmod>\n    <priority>0.8</priority>\n  </url>\n" for _, u, _ in done) + "</urlset>")
+sm.write_text(t, encoding="utf-8", newline="\n")
+ll = SITE / "llms.txt"; t = ll.read_text(encoding="utf-8")
+t = re.sub(r"## 차종별 가격·제원\n.*?(?=## 안내)", "", t, flags=re.S)
+t = t.replace("## 안내", "## 차종별 가격·제원\n\n" + "".join(f"- [{n}]({u}): {d}\n" for n, u, d in done) + "\n## 안내", 1)
+if "/tools/car-tax/" not in t: t = t.replace(f"- [문의]({BASE}/contact/)", f"- [자동차세 계산기]({BASE}/tools/car-tax/)\n- [문의]({BASE}/contact/)", 1)
+ll.write_text(t, encoding="utf-8", newline="\n")
+print(len(done), "차종 페이지 생성")

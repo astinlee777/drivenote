@@ -47,12 +47,12 @@
   </url>
   <url>
     <loc>https://car.grepmoney.com/contact/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/privacy/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -72,22 +72,22 @@
   </url>
   <url>
     <loc>https://car.grepmoney.com/posts/29/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/posts/28/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/posts/27/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/posts/26/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -217,7 +217,57 @@
   </url>
   <url>
     <loc>https://car.grepmoney.com/tools/car-tax/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/cars/hyundai-avante/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/cars/hyundai-tucson/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/cars/hyundai-sonata/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/cars/hyundai-grandeur/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/cars/kia-sorento/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/cars/kia-sportage/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/cars/kia-seltos/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/cars/kia-ray/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/cars/kia-carnival/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/cars/tesla-model-y/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>
