@@ -308,3 +308,9 @@ images/lamborghini-revuelto.jpg | 람보르기니 공식 | 원본: https://www.l
 - 글 11(겨울철 전기차 주행거리) 대표 이미지: hyundai-ioniq5-a07.jpg(전면 3/4) → hyundai-ioniq5-a04.jpg(현대 아이오닉 5 공식 측면 컷, 현대차그룹 미디어라이브러리). 글 20 대표(같은 아이오닉 5 전면 3/4)와 같은 차종·비슷한 각도가 홈 '인기 차종' 첫 화면에 나란히 보여 측면 각도로 교체(기존 보유 공식 사진 재사용, 번호판 노출 없음).
 - 사용하지 않게 된 porsche-taycan-turbo-gt.jpg, hyundai-ioniq5-a07.jpg는 파일은 남겨 두고 대표 이미지에서만 제외.
 - 홈 카드 썸네일(phHTML·분야 카드) loading="eager"로 변경(분야별 가로 레일에서 lazy 지연으로 이미지가 비어 보이던 문제 수정), .ph img 로딩 전 배경을 밝은 투명 처리, posts.js?v=20261220d.
+
+2026-12-27 신형 투싼·아반떼 사진 교체:
+- hyundai-tucson-n01~n03.jpg, hyundai-tucson-interior-n01.jpg: 현대차그룹 보도자료 https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-company-the-all-new-tucson-design-reveal , https://www.hyundaimotorgroup.com/ko/news/hyundai-all-new-tucson-orders-open-2027
+- hyundai-avante-n01~n02.jpg(번호판 블러 처리), hyundai-avante-interior-n01~n02.jpg: 현대차그룹 보도자료 https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-company-all-new-avante
+- hyundai-tucson-cutout, hyundai-avante-cutout: https://www.hyundai.com/contents/repn-car/side-45/tucson-27fc-45side.png , avante-27fc-45side.png
+- 나머지 *-cutout.webp: 기존 png를 WebP로 줄인 것

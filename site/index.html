@@ -93,7 +93,8 @@ section{padding:38px 0 8px}.sec-head{display:flex;align-items:baseline;gap:12px;
 .principle{padding:26px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.09);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.28)}.principle .num{color:#e6d7b8;font-weight:900;font-size:13px}.principle h3{font-size:19px;margin:8px 0;color:#fff}.principle p{color:rgba(255,255,255,.72);font-size:14.5px;line-height:1.65}
 .suggest{padding:26px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.09);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.28)}.suggest p{color:rgba(255,255,255,.72)}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:6px 14px;font-size:13px;background:rgba(255,255,255,.08);color:#fff}
 .suggest-row{display:flex;gap:10px;flex-wrap:wrap}.suggest input{flex:1;min-width:220px;padding:12px 16px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:14.5px;outline:none}.suggest input::placeholder{color:rgba(255,255,255,.55)}
-.copy-btn{background:var(--accent);color:#fff;font-weight:700;padding:12px 22px;border-radius:12px}.copy-msg{font-size:13px;color:var(--accent);margin-top:10px;min-height:18px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.hero-cta a{background:rgba(255,255,255,.94);color:#111;font-weight:800;font-size:14.5px;padding:12px 18px;border-radius:99px;text-decoration:none}.hero-cta a+a{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.copy-btn{background:var(--text);color:var(--bg);font-weight:700;padding:12px 22px;border-radius:12px}.copy-msg{font-size:13px;color:var(--accent);margin-top:10px;min-height:18px}
 /* 도구: 유지비 계산기 카드 */
 .tool-card{display:flex;align-items:center;gap:18px;padding:26px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.09);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.28);transition:border-color .18s,transform .18s}
 .tool-card:hover{border-color:rgba(255,255,255,.09);transform:translateY(-2px)}
@@ -308,6 +309,8 @@ nav{padding-right:4px}nav a,nav button{padding:7px 10px}
 #nav{scroll-behavior:smooth}
 
 .rank-name:hover{text-decoration:underline;text-underline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.footer-in .fh{font-size:14px;font-weight:700;margin-bottom:10px}
 </style>
 <link rel="stylesheet" href="/hover.css">
 </head>
@@ -320,7 +323,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header>
   <div class="header-in">
     <a class="logo" href="#" onclick="setFilter('전체');return false;">DRIVENOTE<span class="badge">블로그</span></a>
-    <span class="nav-wrap"><button class="nav-arrow nav-prev" aria-label="메뉴 이전">‹</button><nav id="nav"><!--seo-pre:nav:start--><a class="active" href="posts/">전체</a><a class="" href="category/imported/">수입차소식</a><a class="" href="category/domestic/">국산차소식</a><a class="" href="category/buying-guide/">신차구매 가이드</a><a class="" href="category/car-info/">자동차정보</a><a class="" href="category/used-car/">중고차정보</a><a class="" href="category/blog-news/">블로그소식</a><!--seo-pre:nav:end--></nav><button class="nav-arrow nav-next" aria-label="메뉴 다음">›</button></span>
+    <span class="nav-wrap"><button class="nav-arrow nav-prev" aria-label="메뉴 이전">‹</button><nav id="nav"><!--seo-pre:nav:start--><a class="active" href="posts/">전체</a><a class="" href="cars/">차종별 가격</a><a class="" href="category/imported/">수입차소식</a><a class="" href="category/domestic/">국산차소식</a><a class="" href="category/buying-guide/">신차구매 가이드</a><a class="" href="category/car-info/">자동차정보</a><a class="" href="category/used-car/">중고차정보</a><a class="" href="category/blog-news/">블로그소식</a><!--seo-pre:nav:end--></nav><button class="nav-arrow nav-next" aria-label="메뉴 다음">›</button></span>
     <button class="icon-btn" id="searchToggle" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
     <button class="icon-btn" id="themeToggle" aria-label="다크 모드 전환"></button>
     <a class="about-btn" href="about/">블로그 소개</a>
@@ -331,21 +334,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 
 <section class="hero" id="hero">
-    <picture><source type="image/webp" srcset="images/bmw-x5-640.webp 640w, images/bmw-x5.webp 1200w" sizes="100vw"><img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5" width="1200" height="800" fetchpriority="high"></picture>
+    <picture><source type="image/webp" srcset="images/bmw-x5-640.webp 640w, images/bmw-x5.webp 1200w" sizes="(max-width:860px) 50vw, 100vw"><img class="hero-bg" src="images/bmw-x5.jpg" alt="BMW X5" width="1200" height="800" fetchpriority="high"></picture>
     <div class="hero-in">
       <div class="hero-copy">
         <div class="kicker">DRIVE · NOTE</div>
         <h1>자동차 블로그,<br>신차 구매 가이드</h1>
-        <p><b class="hero-slogan">좋은 차보다, 나에게 맞는 차를 고르는 법</b>신차 구매 가이드부터 중고차 시세까지, 광고 문구가 아니라 판단 기준을 정리합니다. 숫자는 공식 자료로 확인할 수 있을 때만 단정합니다.</p>
+        <p><b class="hero-slogan">좋은 차보다, 나에게 맞는 차를 고르는 법</b>신차 구매 가이드부터 중고차 시세까지, 광고 문구가 아니라 판단 기준을 정리합니다. 숫자에는 출처와 확인한 날짜를 남깁니다.</p>
+        <div class="hero-cta"><a href="posts/31/" data-track="hero_click">2027 자동차세 연납 1/16~2/1</a><a href="tools/car-tax/" data-track="hero_click">내 차 세금 계산</a><a href="cars/" data-track="hero_click">인기 10종 가격 비교</a></div>
         <div class="stats" id="stats"><!--seo-pre:stats:start--><div class="stat"><b>31편</b><span>실전 가이드</span></div><div class="stat"><b>6개</b><span>다루는 분야</span></div><div class="stat"><b>약 7분</b><span>글 한 편 평균</span></div><!--seo-pre:stats:end--></div>
         <div class="hero-source">제조사 공식<span>사진 출처 원칙</span></div>
       </div>
-      <div class="hero-latest" id="heroLatest" role="region" aria-label="최신 글"><!--seo-pre:heroLatest:start--><a class="hero-latest-card lux-card" href="posts/30/"><div class="ph" style="background:linear-gradient(135deg,hsl(205,55%,42%),hsl(250,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-tucson-640.webp 640w, images/hyundai-tucson.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-tucson.jpg" alt="현대 투싼" width="1200" height="675" loading="eager" decoding="async"></picture></div><div class="card-body">
+      <h2 class="sr-only">최신 글</h2>
+      <div class="hero-latest" id="heroLatest" role="region" aria-label="최신 글"><!--seo-pre:heroLatest:start--><a class="hero-latest-card lux-card" href="posts/30/"><div class="ph" style="background:linear-gradient(135deg,hsl(205,55%,42%),hsl(250,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-tucson-n03-640.webp 640w, images/hyundai-tucson-n03.webp 1600w" sizes="(max-width:860px) 50vw, 400px"><img src="images/hyundai-tucson-n03.jpg" alt="신형 현대 투싼" loading="eager" decoding="async" width="1600" height="900"></picture></div><div class="card-body">
     <div class="card-topline"><span class="cat-badge">자동차정보</span><div class="meta">2026-12-19 · 6분 읽기</div></div>
     <h3>겨울철 타이어 공기압, 경고등 켜지기 전에 얼마나 넣어야 할까</h3><p class="card-summary">추워지면 타이어 공기압은 자연히 떨어집니다. 내 차 권장값을 어디서 확인하고, 겨울에는 얼마나 여유를 두고, 경고등이 켜지면 펑크와 어떻게 구분하는지 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="hero-latest-card lux-card" href="posts/29/"><div class="ph" style="background:linear-gradient(135deg,hsl(215,55%,42%),hsl(260,60%,26%))"><picture><source type="image/webp" srcset="images/porsche-taycan-turbo-gt-v1-640.webp 640w, images/porsche-taycan-turbo-gt-v1.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/porsche-taycan-turbo-gt-v1.jpg" alt="포르쉐 타이칸 터보 GT" width="1248" height="792" loading="eager" decoding="async"></picture></div><div class="card-body">
-    <div class="card-topline"><span class="cat-badge">수입차소식</span><div class="meta">2026-12-18 · 7분 읽기</div></div>
-    <h3>국내에서 가장 빠른 차 TOP3, 제로백 2.2초의 세계</h3><p class="card-summary">제조사 공식 0→100km/h 기록 기준 국내 판매 차종 TOP3입니다. 타이칸 터보 GT 바이작 2.2초, 페라리 849 테스타로사 2.3초 미만, 2.5초 그룹 순입니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+  </div></a><a class="hero-latest-card lux-card" href="posts/29/"><div class="ph" style="background:linear-gradient(135deg,hsl(215,55%,42%),hsl(260,60%,26%))"><picture><source type="image/webp" srcset="images/porsche-taycan-turbo-gt-v1-640.webp 640w, images/porsche-taycan-turbo-gt-v1.webp 1248w" sizes="(max-width:860px) 50vw, 400px"><img src="images/porsche-taycan-turbo-gt-v1.jpg" alt="포르쉐 타이칸 터보 GT" loading="eager" decoding="async" width="1248" height="792"></picture></div><div class="card-body">
+    <div class="card-topline"><span class="cat-badge">수입차소식</span><div class="meta">2026-12-18 · 4분 읽기</div></div>
+    <h3>국내에서 가장 빠른 차 TOP3: 제로백 1위는 2.2초</h3><p class="card-summary">0→100km/h 제조사 기록 순위입니다. 타이칸 터보 GT 바이작 2.2초, 페라리 849 테스타로사 2.3초 미만, 레부엘토·911 터보 S·RS e-트론 GT 2.5초 순입니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
   </div></a><!--seo-pre:heroLatest:end--></div>
       <div class="rail-dots" id="heroLatestDots"></div>
     </div>
@@ -355,19 +360,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- 대표 글 + 최신 글 -->
   <section id="featuredSec">
     <div class="featured" role="region" aria-label="대표 글과 최신 글">
-      <a class="feat-card lux-card" id="featCard" href="posts/31/"><!--seo-pre:featCard:start--><div class="ph" style="background:linear-gradient(135deg,hsl(28,55%,42%),hsl(73,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-casper-640.webp 640w, images/hyundai-casper.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-casper.jpg" alt="현대 캐스퍼" width="1200" height="562" loading="eager" decoding="async"></picture></div><div class="card-body">
+      <a class="feat-card lux-card" id="featCard" href="posts/31/"><!--seo-pre:featCard:start--><div class="ph" style="background:linear-gradient(135deg,hsl(28,55%,42%),hsl(73,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-casper-640.webp 640w, images/hyundai-casper.webp 1200w" sizes="(max-width:860px) 50vw, 640px"><img src="images/hyundai-casper.jpg" alt="현대 캐스퍼" loading="lazy" decoding="async" width="1200" height="562"></picture></div><div class="card-body">
     <div class="card-topline"><span class="cat-badge">자동차정보</span><div class="meta">2026-12-25 · 7분 읽기</div></div>
-    <h3>2027 자동차세 1월 연납, 1월 16일~2월 1일…2,000cc는 23,790원 아낀다</h3><p class="card-summary">2026-12-25 기준, 2027년 자동차세 1월 연납 기간은 1월 16일(토)~2월 1일(월)입니다. 공제 이자율 5%는 2월 1일부터 연말까지 334일분에만 붙어 실효 공제율은 약 4.58%이고, 2,000cc는 연세액 520,000원이 496,210원으로 줄어듭니다. 전기차(130,000원→124,050원)까지 배기량별 금액과 환급·승계 기준을 표로 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+    <h3>2027 자동차세 1월 연납, 1월 16일~2월 1일…2,000cc는 23,790원 아낀다</h3><p class="card-summary">2027년 자동차세 1월 연납은 1월 16일~2월 1일입니다. 2,000cc는 23,790원, 1,600cc는 13,320원을 아낍니다. 신청 방법과 계산표를 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
   </div><!--seo-pre:featCard:end--></a>
-      <div class="latest" id="latestList"><!--seo-pre:latestList:start--><a class="latest-item lux-card" href="posts/28/"><div class="ph" style="background:linear-gradient(135deg,hsl(215,55%,42%),hsl(260,60%,26%))"><picture><source type="image/webp" srcset="images/kia-morning-a01-640.webp 640w, images/kia-morning-a01.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/kia-morning-a01.jpg" alt="기아 모닝" width="1600" height="917" loading="eager" decoding="async"></picture></div><div class="card-body">
-    <div class="card-topline"><span class="cat-badge">신차구매 가이드</span><div class="meta">2026-12-18 · 7분 읽기</div></div>
-    <h3>가성비 TOP3, 가격 대비 장비와 유지비를 함께 보는 법</h3><p class="card-summary">가성비는 싼 차 순위가 아닙니다. 구입가, 연비, 보증, 중고 시세까지 합쳐 국내 판매 차종 중 가성비가 강한 TOP3 유형을 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="latest-item lux-card" href="posts/27/"><div class="ph" style="background:linear-gradient(135deg,hsl(215,55%,42%),hsl(260,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-avante-a01-640.webp 640w, images/hyundai-avante-a01.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-avante-a01.jpg" alt="현대 아반떼" width="1600" height="800" loading="eager" decoding="async"></picture></div><div class="card-body">
-    <div class="card-topline"><span class="cat-badge">자동차정보</span><div class="meta">2026-12-18 · 7분 읽기</div></div>
+      <div class="latest" id="latestList"><!--seo-pre:latestList:start--><a class="latest-item lux-card" href="posts/28/"><div class="ph" style="background:linear-gradient(135deg,hsl(215,55%,42%),hsl(260,60%,26%))"><picture><source type="image/webp" srcset="images/kia-morning-a01-640.webp 640w, images/kia-morning-a01.webp 1600w" sizes="(max-width:860px) 50vw, 400px"><img src="images/kia-morning-a01.jpg" alt="기아 모닝" loading="lazy" decoding="async" width="1600" height="917"></picture></div><div class="card-body">
+    <div class="card-topline"><span class="cat-badge">신차구매 가이드</span><div class="meta">2026-12-18 · 4분 읽기</div></div>
+    <h3>가성비 좋은 차 TOP3: 레이·아반떼 하이브리드·쏘나타</h3><p class="card-summary">레이 1,555만원, 아반떼 하이브리드 2,942만원(21.2km/L), 쏘나타 2,943만원입니다. 가격과 연비, 자동차세를 함께 놓고 누구에게 맞는지 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+  </div></a><a class="latest-item lux-card" href="posts/27/"><div class="ph" style="background:linear-gradient(135deg,hsl(215,55%,42%),hsl(260,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-avante-n02-640.webp 640w, images/hyundai-avante-n02.webp 1600w" sizes="(max-width:860px) 50vw, 400px"><img src="images/hyundai-avante-n02.jpg" alt="신형 현대 아반떼" loading="lazy" decoding="async" width="1600" height="900"></picture></div><div class="card-body">
+    <div class="card-topline"><span class="cat-badge">자동차정보</span><div class="meta">2026-12-18 · 3분 읽기</div></div>
     <h3>국산 하이브리드 연비 TOP3, 복합 21.2km/L까지</h3><p class="card-summary">국산 하이브리드 복합연비는 아반떼 21.2km/L, 니로 20.2km/L, 코나 19.8km/L 순입니다. 제조사 자료의 신고 수치로 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="latest-item lux-card" href="posts/26/"><div class="ph" style="background:linear-gradient(135deg,hsl(215,55%,42%),hsl(260,60%,26%))"><picture><source type="image/webp" srcset="images/bmw-m5-a02-640.webp 640w, images/bmw-m5-a02.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/bmw-m5-a02.jpg" alt="BMW M5" width="1600" height="1067" loading="eager" decoding="async"></picture></div><div class="card-body">
-    <div class="card-topline"><span class="cat-badge">수입차소식</span><div class="meta">2026-12-18 · 7분 읽기</div></div>
-    <h3>국내에서 가장 강한 차 TOP3, 1,000마력이 넘는 시대의 기준</h3><p class="card-summary">국내 공식 판매 차종 중 출력이 가장 강한 차 TOP3를 뽑았습니다. 타이칸 터보 GT 바이작 1,034PS, 타이칸 터보 S 952PS, BMW M5 727마력 순입니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+  </div></a><a class="latest-item lux-card" href="posts/26/"><div class="ph" style="background:linear-gradient(135deg,hsl(215,55%,42%),hsl(260,60%,26%))"><picture><source type="image/webp" srcset="images/ferrari-849-640.webp 640w, images/ferrari-849.webp 1917w" sizes="(max-width:860px) 50vw, 400px"><img src="images/ferrari-849.jpg" alt="페라리 849 테스타로사" loading="lazy" decoding="async" width="1917" height="1080"></picture></div><div class="card-body">
+    <div class="card-topline"><span class="cat-badge">수입차소식</span><div class="meta">2026-12-18 · 4분 읽기</div></div>
+    <h3>국내에서 가장 강한 차 TOP3: 1위 페라리 849, 1,050마력</h3><p class="card-summary">국내에 공개·판매된 차의 제조사 최고출력 순위입니다. 페라리 849 테스타로사 1,050마력, 포르쉐 타이칸 터보 GT 1,034마력, 람보르기니 레부엘토 1,015마력 순입니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
   </div></a><!--seo-pre:latestList:end--></div>
     </div>
     <div class="rail-dots" id="featuredDots"></div>
@@ -381,15 +386,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Editor's Pick -->
   <section id="pickSec">
     <div class="sec-head"><span class="en">Editor's Pick</span><h2>먼저 읽으면 좋은 글</h2></div>
-    <div class="grid" id="pickGrid" role="region" aria-label="Editor's Pick 글 목록"><!--seo-pre:pickGrid:start--><a class="card lux-card" href="posts/20/"><div class="ph" style="background:linear-gradient(135deg,hsl(210,55%,42%),hsl(255,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-ioniq5-a06-640.webp 640w, images/hyundai-ioniq5-a06.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-ioniq5-a06.jpg" alt="현대 아이오닉 5" width="1600" height="686" loading="eager" decoding="async"></picture></div><div class="card-body">
+    <div class="grid" id="pickGrid" role="region" aria-label="Editor's Pick 글 목록"><!--seo-pre:pickGrid:start--><a class="card lux-card" href="posts/20/"><div class="ph" style="background:linear-gradient(135deg,hsl(210,55%,42%),hsl(255,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-ioniq5-a06-640.webp 640w, images/hyundai-ioniq5-a06.webp 1600w" sizes="(max-width:860px) 50vw, 400px"><img src="images/hyundai-ioniq5-a06.jpg" alt="현대 아이오닉 5" loading="lazy" decoding="async" width="1600" height="686"></picture></div><div class="card-body">
     <div class="card-topline"><span class="cat-badge">신차구매 가이드</span><div class="meta">2026-12-17 · 7분 읽기</div></div>
     <h3>전기차 보조금 5,000만원 기준 판정표 — 내 차가 걸리는지</h3><p class="card-summary">2026년 국비 전액 기준 5,300만원 미만에서 2027년 예고 5,000만원 미만으로 바뀌면 누가 걸리는지, 옵션 제외 기본가격과 출고·등록일 기준으로 판정하는 법을 정리했습니다. 기준일 2026-12-17, 최종 기준은 2027년 지침 확인이 필요합니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="card lux-card" href="posts/19/"><div class="ph" style="background:linear-gradient(135deg,hsl(210,55%,42%),hsl(255,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-santafe-640.webp 640w, images/hyundai-santafe.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-santafe.jpg" alt="현대 싼타페" width="1200" height="772" loading="eager" decoding="async"></picture></div><div class="card-body">
-    <div class="card-topline"><span class="cat-badge">국산차소식</span><div class="meta">2026-12-16 · 7분 읽기</div></div>
-    <h3>더 뉴 싼타페 공개, 디자인보다 먼저 확인할 세 가지</h3><p class="card-summary">부분변경 싼타페가 공개됐습니다. 외관 변화보다 파워트레인, 실내 구성, 가격 포지션을 먼저 봐야 하는 이유를 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="card lux-card" href="posts/18/"><div class="ph" style="background:linear-gradient(135deg,hsl(265,55%,42%),hsl(310,60%,26%))"><picture><source type="image/webp" srcset="images/genesis-gv90-640.webp 640w, images/genesis-gv90.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/genesis-gv90.jpg" alt="제네시스 GV90" width="518" height="670" loading="eager" decoding="async"></picture></div><div class="card-body">
-    <div class="card-topline"><span class="cat-badge">국산차소식</span><div class="meta">2026-12-16 · 7분 읽기</div></div>
-    <h3>제네시스 GV90, 국산차 2억 시대가 던지는 질문</h3><p class="card-summary">플래그십 전기 SUV GV90이 국산차 가격의 천장을 다시 썼습니다. 비싼 차 이야기에서 끝나지 않는 이유를 짚어봅니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+  </div></a><a class="card lux-card" href="posts/19/"><div class="ph" style="background:linear-gradient(135deg,hsl(210,55%,42%),hsl(255,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-santafe-640.webp 640w, images/hyundai-santafe.webp 1200w" sizes="(max-width:860px) 50vw, 400px"><img src="images/hyundai-santafe.jpg" alt="현대 싼타페(이전 모델)" loading="lazy" decoding="async" width="1200" height="772"></picture></div><div class="card-body">
+    <div class="card-topline"><span class="cat-badge">국산차소식</span><div class="meta">2026-12-16 · 3분 읽기</div></div>
+    <h3>더 뉴 싼타페 가격 3,856만원부터, 이전보다 199만원 올랐다</h3><p class="card-summary">부분변경 싼타페는 가솔린 3,856만원, 하이브리드 4,314만원부터입니다. 하이브리드 연비는 15.6km/L로 0.1 좋아졌습니다. 트림별 가격과 본전 기간을 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+  </div></a><a class="card lux-card" href="posts/18/"><div class="ph" style="background:linear-gradient(135deg,hsl(265,55%,42%),hsl(310,60%,26%))"><picture><source type="image/webp" srcset="images/genesis-gv90.webp 518w, images/genesis-gv90-640.webp 518w" sizes="(max-width:860px) 50vw, 400px"><img src="images/genesis-gv90.jpg" alt="제네시스 GV90" loading="lazy" decoding="async" width="518" height="670"></picture></div><div class="card-body">
+    <div class="card-topline"><span class="cat-badge">국산차소식</span><div class="meta">2026-12-16 · 3분 읽기</div></div>
+    <h3>제네시스 GV90 가격 1억 3,950만원부터, 네오룬은 2억 3,950만원</h3><p class="card-summary">GV90은 7인승 1억 3,950만원부터이고 양문형 도어의 네오룬 4인승은 2억 3,950만원입니다. 배터리 123.5kWh로 한 번에 500km를 갑니다. 트림별로 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
   </div></a><!--seo-pre:pickGrid:end--></div>
     <div class="rail-dots" id="pickDots"></div>
   </section>
@@ -397,41 +402,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- 신규등록 순위 -->
   <section id="rankSec" aria-label="신규등록 순위">
-    <div class="sec-head"><span class="en">Ranking</span><h2>이번 달 인기 차종</h2><span class="more">2026년 11월 신규등록</span></div>
-    <div class="rank-card"><ol class="rank-list"><li><span class="rank-no">1</span><a href="cars/tesla-model-y/"><img class="rank-thumb" src="images/tesla-modely-cutout.png?v=2" alt="테슬라 모델 Y" loading="lazy"></a><a class="rank-name" href="cars/tesla-model-y/">테슬라 모델 Y</a><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-num">11,866대</span></li><li><span class="rank-no">2</span><a href="cars/hyundai-avante/"><img class="rank-thumb" src="images/hyundai-avante-cutout.png?v=2" alt="현대 아반떼" loading="lazy"></a><a class="rank-name" href="cars/hyundai-avante/">현대 아반떼</a><span class="rank-bar"><i style="width:67%"></i></span><span class="rank-num">7,926대</span></li><li><span class="rank-no">3</span><a href="cars/kia-sportage/"><img class="rank-thumb" src="images/kia-sportage-cutout.png?v=2" alt="기아 스포티지" loading="lazy"></a><a class="rank-name" href="cars/kia-sportage/">기아 스포티지</a><span class="rank-bar"><i style="width:59%"></i></span><span class="rank-num">7,003대</span></li><li><span class="rank-no">4</span><a href="cars/kia-sorento/"><img class="rank-thumb" src="images/kia-sorento-cutout.png?v=2" alt="기아 쏘렌토" loading="lazy"></a><a class="rank-name" href="cars/kia-sorento/">기아 쏘렌토</a><span class="rank-bar"><i style="width:57%"></i></span><span class="rank-num">6,740대</span></li><li><span class="rank-no">5</span><a href="cars/kia-seltos/"><img class="rank-thumb" src="images/kia-seltos-cutout.png?v=2" alt="기아 셀토스" loading="lazy"></a><a class="rank-name" href="cars/kia-seltos/">기아 셀토스</a><span class="rank-bar"><i style="width:53%"></i></span><span class="rank-num">6,275대</span></li><li><span class="rank-no">6</span><a href="cars/hyundai-tucson/"><img class="rank-thumb" src="images/hyundai-tucson-cutout.png?v=2" alt="현대 투싼" loading="lazy"></a><a class="rank-name" href="cars/hyundai-tucson/">현대 투싼</a><span class="rank-bar"><i style="width:52%"></i></span><span class="rank-num">6,223대</span></li><li><span class="rank-no">7</span><span class="rank-thumb"></span><a class="rank-name" href="cars/kia-ray/">기아 레이</a><span class="rank-bar"><i style="width:49%"></i></span><span class="rank-num">5,800대</span></li><li><span class="rank-no">8</span><a href="cars/kia-carnival/"><img class="rank-thumb" src="images/kia-carnival-cutout.png?v=2" alt="기아 카니발" loading="lazy"></a><a class="rank-name" href="cars/kia-carnival/">기아 카니발</a><span class="rank-bar"><i style="width:47%"></i></span><span class="rank-num">5,529대</span></li><li><span class="rank-no">9</span><a href="cars/hyundai-sonata/"><img class="rank-thumb" src="images/hyundai-sonata-cutout.png?v=2" alt="현대 쏘나타" loading="lazy"></a><a class="rank-name" href="cars/hyundai-sonata/">현대 쏘나타</a><span class="rank-bar"><i style="width:42%"></i></span><span class="rank-num">4,975대</span></li><li><span class="rank-no">10</span><a href="cars/hyundai-grandeur/"><img class="rank-thumb" src="images/hyundai-grandeur-cutout.png?v=2" alt="현대 그랜저" loading="lazy"></a><a class="rank-name" href="cars/hyundai-grandeur/">현대 그랜저</a><span class="rank-bar"><i style="width:40%"></i></span><span class="rank-num">4,744대</span></li></ol>
+    <div class="sec-head"><span class="en">Ranking</span><h2>이번 달 인기 차종 <small style="font-size:14px;font-weight:600;opacity:.75">2026년 11월 신규등록</small></h2><a class="more" href="cars/">가격·연비 한눈에 비교 →</a></div>
+    <div class="rank-card"><ol class="rank-list"><li><span class="rank-no">1</span><a href="cars/tesla-model-y/"><img class="rank-thumb" width="720" height="440" src="images/tesla-modely-cutout.webp" alt="테슬라 모델 Y" loading="lazy"></a><a class="rank-name" href="cars/tesla-model-y/">테슬라 모델 Y</a><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-num">11,866대</span></li><li><span class="rank-no">2</span><a href="cars/hyundai-avante/"><img class="rank-thumb" width="720" height="440" src="images/hyundai-avante-cutout.webp" alt="현대 아반떼" loading="lazy"></a><a class="rank-name" href="cars/hyundai-avante/">현대 아반떼</a><span class="rank-bar"><i style="width:67%"></i></span><span class="rank-num">7,926대</span></li><li><span class="rank-no">3</span><a href="cars/kia-sportage/"><img class="rank-thumb" width="720" height="440" src="images/kia-sportage-cutout.webp" alt="기아 스포티지" loading="lazy"></a><a class="rank-name" href="cars/kia-sportage/">기아 스포티지</a><span class="rank-bar"><i style="width:59%"></i></span><span class="rank-num">7,003대</span></li><li><span class="rank-no">4</span><a href="cars/kia-sorento/"><img class="rank-thumb" width="720" height="440" src="images/kia-sorento-cutout.webp" alt="기아 쏘렌토" loading="lazy"></a><a class="rank-name" href="cars/kia-sorento/">기아 쏘렌토</a><span class="rank-bar"><i style="width:57%"></i></span><span class="rank-num">6,740대</span></li><li><span class="rank-no">5</span><a href="cars/kia-seltos/"><img class="rank-thumb" width="720" height="440" src="images/kia-seltos-cutout.webp" alt="기아 셀토스" loading="lazy"></a><a class="rank-name" href="cars/kia-seltos/">기아 셀토스</a><span class="rank-bar"><i style="width:53%"></i></span><span class="rank-num">6,275대</span></li><li><span class="rank-no">6</span><a href="cars/hyundai-tucson/"><img class="rank-thumb" width="720" height="440" src="images/hyundai-tucson-cutout.webp" alt="현대 투싼" loading="lazy"></a><a class="rank-name" href="cars/hyundai-tucson/">현대 투싼</a><span class="rank-bar"><i style="width:52%"></i></span><span class="rank-num">6,223대</span></li><li><span class="rank-no">7</span><span class="rank-thumb"></span><a class="rank-name" href="cars/kia-ray/">기아 레이</a><span class="rank-bar"><i style="width:49%"></i></span><span class="rank-num">5,800대</span></li><li><span class="rank-no">8</span><a href="cars/kia-carnival/"><img class="rank-thumb" width="720" height="440" src="images/kia-carnival-cutout.webp" alt="기아 카니발" loading="lazy"></a><a class="rank-name" href="cars/kia-carnival/">기아 카니발</a><span class="rank-bar"><i style="width:47%"></i></span><span class="rank-num">5,529대</span></li><li><span class="rank-no">9</span><a href="cars/hyundai-sonata/"><img class="rank-thumb" width="720" height="440" src="images/hyundai-sonata-cutout.webp" alt="현대 쏘나타" loading="lazy"></a><a class="rank-name" href="cars/hyundai-sonata/">현대 쏘나타</a><span class="rank-bar"><i style="width:42%"></i></span><span class="rank-num">4,975대</span></li><li><span class="rank-no">10</span><a href="cars/hyundai-grandeur/"><img class="rank-thumb" width="720" height="440" src="images/hyundai-grandeur-cutout.webp" alt="현대 그랜저" loading="lazy"></a><a class="rank-name" href="cars/hyundai-grandeur/">현대 그랜저</a><span class="rank-bar"><i style="width:40%"></i></span><span class="rank-num">4,744대</span></li></ol>
     <p class="rank-note">국토교통부 자동차 등록 정보를 종합한 카이즈유데이터연구소 집계 기준(2026년 11월). 제조사 출고 실적이 아닌 실제 신규등록 대수입니다. 사진: 각 제조사 공식 이미지(레이 제외).</p></div>
   </section>
 
   <!-- 전체 글 -->
   <section id="postsSec">
-    <div class="sec-head"><span class="en">Articles</span><h2 id="postsTitle">최신 글</h2><span class="more" id="postsCount"><!--seo-pre:postsCount:start-->31편<!--seo-pre:postsCount:end--></span></div>
-    <div class="grid" id="postGrid"><!--seo-pre:postGrid:start--><a class="card lux-card" href="posts/31/"><div class="ph" style="background:linear-gradient(135deg,hsl(28,55%,42%),hsl(73,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-casper-640.webp 640w, images/hyundai-casper.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-casper.jpg" alt="현대 캐스퍼" width="1200" height="562" loading="eager" decoding="async"></picture></div><div class="card-body">
+    <div class="sec-head"><span class="en">Articles</span><h2 id="postsTitle">많이 찾는 차종부터 보는 글</h2><span class="more" id="postsCount"><!--seo-pre:postsCount:start-->31편<!--seo-pre:postsCount:end--></span></div>
+    <div class="grid" id="postGrid"><!--seo-pre:postGrid:start--><a class="card lux-card" href="posts/31/"><div class="ph" style="background:linear-gradient(135deg,hsl(28,55%,42%),hsl(73,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-casper-640.webp 640w, images/hyundai-casper.webp 1200w" sizes="(max-width:860px) 50vw, 400px"><img src="images/hyundai-casper.jpg" alt="현대 캐스퍼" loading="lazy" decoding="async" width="1200" height="562"></picture></div><div class="card-body">
     <div class="card-topline"><span class="cat-badge">자동차정보</span><div class="meta">2026-12-25 · 7분 읽기</div></div>
-    <h3>2027 자동차세 1월 연납, 1월 16일~2월 1일…2,000cc는 23,790원 아낀다</h3><p class="card-summary">2026-12-25 기준, 2027년 자동차세 1월 연납 기간은 1월 16일(토)~2월 1일(월)입니다. 공제 이자율 5%는 2월 1일부터 연말까지 334일분에만 붙어 실효 공제율은 약 4.58%이고, 2,000cc는 연세액 520,000원이 496,210원으로 줄어듭니다. 전기차(130,000원→124,050원)까지 배기량별 금액과 환급·승계 기준을 표로 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="card lux-card" href="posts/23/"><div class="ph" style="background:linear-gradient(135deg,hsl(230,55%,42%),hsl(275,60%,26%))"><picture><source type="image/webp" srcset="images/benz-eclass-640.webp 640w, images/benz-eclass.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/benz-eclass.jpg" alt="메르세데스-벤츠 E클래스" width="1024" height="683" loading="eager" decoding="async"></picture></div><div class="card-body">
-    <div class="card-topline"><span class="cat-badge">수입차소식</span><div class="meta">2026-12-18 · 8분 읽기</div></div>
-    <h3>수입차 연말 재고 할인, 최대 할인액보다 먼저 나눠 봐야 할 다섯 가지</h3><p class="card-summary">12월 수입차 견적에는 수천만원대 최대 할인액이 오르내립니다. 기본 할인, 금융 조건, 대상 한정, 재고 연식, 서비스성 혜택을 나눠 읽지 않으면 내 견적과 비교할 수 없습니다. 기준일 2026-12-18, 공개 견적 사례는 실제 계약과 다를 수 있습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="card lux-card" href="posts/20/"><div class="ph" style="background:linear-gradient(135deg,hsl(210,55%,42%),hsl(255,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-ioniq5-a06-640.webp 640w, images/hyundai-ioniq5-a06.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-ioniq5-a06.jpg" alt="현대 아이오닉 5" width="1600" height="686" loading="eager" decoding="async"></picture></div><div class="card-body">
+    <h3>2027 자동차세 1월 연납, 1월 16일~2월 1일…2,000cc는 23,790원 아낀다</h3><p class="card-summary">2027년 자동차세 1월 연납은 1월 16일~2월 1일입니다. 2,000cc는 23,790원, 1,600cc는 13,320원을 아낍니다. 신청 방법과 계산표를 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+  </div></a><a class="card lux-card" href="posts/23/"><div class="ph" style="background:linear-gradient(135deg,hsl(230,55%,42%),hsl(275,60%,26%))"><picture><source type="image/webp" srcset="images/benz-eclass-640.webp 640w, images/benz-eclass.webp 1024w" sizes="(max-width:860px) 50vw, 400px"><img src="images/benz-eclass.jpg" alt="메르세데스-벤츠 E클래스" loading="lazy" decoding="async" width="1024" height="683"></picture></div><div class="card-body">
+    <div class="card-topline"><span class="cat-badge">수입차소식</span><div class="meta">2026-12-18 · 7분 읽기</div></div>
+    <h3>12월 수입차 할인율: 폭스바겐 14.4%, BMW 10.6%, 벤츠 9.2%</h3><p class="card-summary">2026년 12월 수입차 12개 브랜드의 평균 할인율은 8.7%, 금액으로 약 1,103만원입니다. 브랜드별 할인율과 할부 이자까지 따져 보는 방법을 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+  </div></a><a class="card lux-card" href="posts/20/"><div class="ph" style="background:linear-gradient(135deg,hsl(210,55%,42%),hsl(255,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-ioniq5-a06-640.webp 640w, images/hyundai-ioniq5-a06.webp 1600w" sizes="(max-width:860px) 50vw, 400px"><img src="images/hyundai-ioniq5-a06.jpg" alt="현대 아이오닉 5" loading="lazy" decoding="async" width="1600" height="686"></picture></div><div class="card-body">
     <div class="card-topline"><span class="cat-badge">신차구매 가이드</span><div class="meta">2026-12-17 · 7분 읽기</div></div>
     <h3>전기차 보조금 5,000만원 기준 판정표 — 내 차가 걸리는지</h3><p class="card-summary">2026년 국비 전액 기준 5,300만원 미만에서 2027년 예고 5,000만원 미만으로 바뀌면 누가 걸리는지, 옵션 제외 기본가격과 출고·등록일 기준으로 판정하는 법을 정리했습니다. 기준일 2026-12-17, 최종 기준은 2027년 지침 확인이 필요합니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="card lux-card" href="posts/11/"><div class="ph" style="background:linear-gradient(135deg,hsl(190,55%,42%),hsl(235,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-ioniq5-a04-640.webp 640w, images/hyundai-ioniq5-a04.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-ioniq5-a04.jpg" alt="현대 아이오닉 5" width="1600" height="1111" loading="eager" decoding="async"></picture></div><div class="card-body">
-    <div class="card-topline"><span class="cat-badge">자동차정보</span><div class="meta">2026-12-13 · 6분 읽기</div></div>
-    <h3>겨울철 전기차 주행거리, 왜 줄고 어떻게 대비하나</h3><p class="card-summary">추운 날 주행거리가 줄어드는 이유와, 히터 사용법부터 충전 습관까지 실전 대비법을 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="card lux-card" href="posts/6/"><div class="ph" style="background:linear-gradient(135deg,hsl(300,55%,42%),hsl(345,60%,26%))"><picture><source type="image/webp" srcset="images/tesla-modely-a07-640.webp 640w, images/tesla-modely-a07.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/tesla-modely-a07.jpg" alt="테슬라 모델 Y" width="1600" height="838" loading="eager" decoding="async"></picture></div><div class="card-body">
-    <div class="card-topline"><span class="cat-badge">수입차소식</span><div class="meta">2026-12-10 · 7분 읽기</div></div>
-    <h3>테슬라 FSD 유럽 승인 소식, 국내 오너에게 의미는</h3><p class="card-summary">자율주행 기능의 지역별 승인 현황과, 국내에서 기능을 볼 때 확인할 점을 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="card lux-card" href="posts/3/"><div class="ph" style="background:linear-gradient(135deg,hsl(130,55%,42%),hsl(175,60%,26%))"><picture><source type="image/webp" srcset="images/kia-ev6-a09-640.webp 640w, images/kia-ev6-a09.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/kia-ev6-a09.jpg" alt="기아 EV6" width="1600" height="1000" loading="eager" decoding="async"></picture></div><div class="card-body">
-    <div class="card-topline"><span class="cat-badge">중고차정보</span><div class="meta">2026-12-09 · 7분 읽기</div></div>
-    <h3>중고 전기차 배터리 상태, SOH 확인 순서</h3><p class="card-summary">주행거리만으로 배터리 상태를 판단할 수 없습니다. 진단 결과와 보증 조건을 확인하는 순서를 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="card lux-card" href="posts/30/"><div class="ph" style="background:linear-gradient(135deg,hsl(205,55%,42%),hsl(250,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-tucson-640.webp 640w, images/hyundai-tucson.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-tucson.jpg" alt="현대 투싼" width="1200" height="675" loading="eager" decoding="async"></picture></div><div class="card-body">
+  </div></a><a class="card lux-card" href="posts/11/"><div class="ph" style="background:linear-gradient(135deg,hsl(190,55%,42%),hsl(235,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-ioniq5-a04-640.webp 640w, images/hyundai-ioniq5-a04.webp 1600w" sizes="(max-width:860px) 50vw, 400px"><img src="images/hyundai-ioniq5-a04.jpg" alt="현대 아이오닉 5" loading="lazy" decoding="async" width="1600" height="1111"></picture></div><div class="card-body">
+    <div class="card-topline"><span class="cat-badge">자동차정보</span><div class="meta">2026-12-13 · 3분 읽기</div></div>
+    <h3>겨울 전기차 주행거리: 모델 Y 400→302km, EV3 510→401km</h3><p class="card-summary">정부 인증 저온 주행거리는 상온보다 18.7~24.5% 짧습니다. 모델 Y, EV3, 아이오닉 5, EV5를 표로 비교하고 겨울에 덜 줄어들게 타는 방법을 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+  </div></a><a class="card lux-card" href="posts/6/"><div class="ph" style="background:linear-gradient(135deg,hsl(300,55%,42%),hsl(345,60%,26%))"><picture><source type="image/webp" srcset="images/tesla-modely-a07-640.webp 640w, images/tesla-modely-a07.webp 1600w" sizes="(max-width:860px) 50vw, 400px"><img src="images/tesla-modely-a07.jpg" alt="테슬라 모델 Y" loading="lazy" decoding="async" width="1600" height="838"></picture></div><div class="card-body">
+    <div class="card-topline"><span class="cat-badge">수입차소식</span><div class="meta">2026-12-10 · 3분 읽기</div></div>
+    <h3>테슬라 FSD 유럽 승인, 국내 모델 Y는 언제 쓸 수 있나</h3><p class="card-summary">2026년 12월 15일 EU 회원국이 테슬라 주행 보조(FSD, 유럽 이름 TAD)를 찬성했습니다. 국내 테슬라의 76.7%인 중국산 차는 국토부 특례가 필요해 시점이 정해지지 않았습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+  </div></a><a class="card lux-card" href="posts/3/"><div class="ph" style="background:linear-gradient(135deg,hsl(130,55%,42%),hsl(175,60%,26%))"><picture><source type="image/webp" srcset="images/kia-ev6-a09-640.webp 640w, images/kia-ev6-a09.webp 1600w" sizes="(max-width:860px) 50vw, 400px"><img src="images/kia-ev6-a09.jpg" alt="기아 EV6" loading="lazy" decoding="async" width="1600" height="1000"></picture></div><div class="card-body">
+    <div class="card-topline"><span class="cat-badge">중고차정보</span><div class="meta">2026-12-09 · 4분 읽기</div></div>
+    <h3>중고 전기차 배터리 상태(SOH) 확인법과 제조사 보증 기간</h3><p class="card-summary">SOH는 새 배터리 대비 남은 용량입니다. 보통 70% 아래면 무상 교체 기준으로 봅니다. 확인하는 방법 세 가지와 아이오닉 5 등 차종별 보증 기간을 표로 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+  </div></a><a class="card lux-card" href="posts/30/"><div class="ph" style="background:linear-gradient(135deg,hsl(205,55%,42%),hsl(250,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-tucson-n03-640.webp 640w, images/hyundai-tucson-n03.webp 1600w" sizes="(max-width:860px) 50vw, 400px"><img src="images/hyundai-tucson-n03.jpg" alt="신형 현대 투싼" loading="lazy" decoding="async" width="1600" height="900"></picture></div><div class="card-body">
     <div class="card-topline"><span class="cat-badge">자동차정보</span><div class="meta">2026-12-19 · 6분 읽기</div></div>
     <h3>겨울철 타이어 공기압, 경고등 켜지기 전에 얼마나 넣어야 할까</h3><p class="card-summary">추워지면 타이어 공기압은 자연히 떨어집니다. 내 차 권장값을 어디서 확인하고, 겨울에는 얼마나 여유를 두고, 경고등이 켜지면 펑크와 어떻게 구분하는지 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="card lux-card" href="posts/19/"><div class="ph" style="background:linear-gradient(135deg,hsl(210,55%,42%),hsl(255,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-santafe-640.webp 640w, images/hyundai-santafe.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-santafe.jpg" alt="현대 싼타페" width="1200" height="772" loading="eager" decoding="async"></picture></div><div class="card-body">
-    <div class="card-topline"><span class="cat-badge">국산차소식</span><div class="meta">2026-12-16 · 7분 읽기</div></div>
-    <h3>더 뉴 싼타페 공개, 디자인보다 먼저 확인할 세 가지</h3><p class="card-summary">부분변경 싼타페가 공개됐습니다. 외관 변화보다 파워트레인, 실내 구성, 가격 포지션을 먼저 봐야 하는 이유를 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
-  </div></a><a class="card lux-card" href="posts/10/"><div class="ph" style="background:linear-gradient(135deg,hsl(215,55%,42%),hsl(260,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-tucson-a04-640.webp 640w, images/hyundai-tucson-a04.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-tucson-a04.jpg" alt="현대 투싼" width="1600" height="901" loading="eager" decoding="async"></picture></div><div class="card-body">
-    <div class="card-topline"><span class="cat-badge">국산차소식</span><div class="meta">2026-12-12 · 7분 읽기</div></div>
-    <h3>신형 투싼 가격·연비, 계약 전에 확인할 것</h3><p class="card-summary">신형 투싼은 가솔린 터보 3,140만원, 하이브리드 3,615만원부터입니다. 공식 가격표의 연비와 연료비 차이를 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+  </div></a><a class="card lux-card" href="posts/19/"><div class="ph" style="background:linear-gradient(135deg,hsl(210,55%,42%),hsl(255,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-santafe-640.webp 640w, images/hyundai-santafe.webp 1200w" sizes="(max-width:860px) 50vw, 400px"><img src="images/hyundai-santafe.jpg" alt="현대 싼타페(이전 모델)" loading="lazy" decoding="async" width="1200" height="772"></picture></div><div class="card-body">
+    <div class="card-topline"><span class="cat-badge">국산차소식</span><div class="meta">2026-12-16 · 3분 읽기</div></div>
+    <h3>더 뉴 싼타페 가격 3,856만원부터, 이전보다 199만원 올랐다</h3><p class="card-summary">부분변경 싼타페는 가솔린 3,856만원, 하이브리드 4,314만원부터입니다. 하이브리드 연비는 15.6km/L로 0.1 좋아졌습니다. 트림별 가격과 본전 기간을 정리했습니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
+  </div></a><a class="card lux-card" href="posts/10/"><div class="ph" style="background:linear-gradient(135deg,hsl(215,55%,42%),hsl(260,60%,26%))"><picture><source type="image/webp" srcset="images/hyundai-tucson-n01-640.webp 640w, images/hyundai-tucson-n01.webp 1600w" sizes="(max-width:860px) 50vw, 400px"><img src="images/hyundai-tucson-n01.jpg" alt="신형 현대 투싼" loading="lazy" decoding="async" width="1600" height="900"></picture></div><div class="card-body">
+    <div class="card-topline"><span class="cat-badge">국산차소식</span><div class="meta">2026-12-12 · 5분 읽기</div></div>
+    <h3>투싼 하이브리드 본전 계산: 475만원 더 내면 몇 년 타야 하나</h3><p class="card-summary">신형 투싼 하이브리드는 가솔린보다 475만원 비쌉니다. 휘발유 1,700원이면 1년 1만 5천km에 약 7.6년, 2만km에 약 5.7년을 타야 본전입니다.</p><div class="card-actions"><span class="card-link">자세히 보기</span></div>
   </div></a><!--seo-pre:postGrid:end--></div>
     <div class="load-wrap"><button class="load-btn" id="loadMore">더 보기</button><button class="load-btn" id="loadLess" style="display:none">접기</button></div>
   </section>
@@ -440,17 +445,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section>
     <div class="sec-head"><span class="en">Categories</span><h2>분야별로 둘러보기</h2></div>
     <div class="cat-grid" id="catGrid"><!--seo-pre:catGrid:start--><a class="cat-card" href="category/imported/">
-      <div class="cat-img"><picture><source type="image/webp" srcset="images/bmw-x5-640.webp 640w, images/bmw-x5.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/bmw-x5.jpg" alt="BMW X5" width="1200" height="800" loading="eager" decoding="async"></picture></div><div class="cat-body"><div class="ic3d" style="--h:210"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div><h3>수입차소식</h3><p>수입 신차 출시·가격·트림 변화를 정리합니다.</p>
+      <div class="cat-img"><picture><source type="image/webp" srcset="images/bmw-x5-640.webp 640w, images/bmw-x5.webp 1200w" sizes="(max-width:860px) 50vw, 400px"><img src="images/bmw-x5.jpg" alt="BMW X5" width="1200" height="800" loading="lazy" decoding="async"></picture></div><div class="cat-body"><div class="ic3d" style="--h:210"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div><h3>수입차소식</h3><p>수입 신차 출시·가격·트림 변화를 정리합니다.</p>
       <div class="cnt">글 6편 보기 →</div></div></a><a class="cat-card" href="category/domestic/">
-      <div class="cat-img"><picture><source type="image/webp" srcset="images/hyundai-grandeur-640.webp 640w, images/hyundai-grandeur.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-grandeur.jpg" alt="현대 그랜저" width="1200" height="475" loading="eager" decoding="async"></picture></div><div class="cat-body"><div class="ic3d" style="--h:350"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg></div><h3>국산차소식</h3><p>현대·기아·제네시스 등 국산 신차 소식을 전합니다.</p>
+      <div class="cat-img"><picture><source type="image/webp" srcset="images/hyundai-grandeur-640.webp 640w, images/hyundai-grandeur.webp 1200w" sizes="(max-width:860px) 50vw, 400px"><img src="images/hyundai-grandeur.jpg" alt="현대 그랜저" width="1200" height="475" loading="lazy" decoding="async"></picture></div><div class="cat-body"><div class="ic3d" style="--h:350"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg></div><h3>국산차소식</h3><p>현대·기아·제네시스 등 국산 신차 소식을 전합니다.</p>
       <div class="cnt">글 6편 보기 →</div></div></a><a class="cat-card" href="category/buying-guide/">
-      <div class="cat-img"><picture><source type="image/webp" srcset="images/kia-ev6-640.webp 640w, images/kia-ev6.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/kia-ev6.jpg" alt="기아 EV6" width="1200" height="487" loading="eager" decoding="async"></picture></div><div class="cat-body"><div class="ic3d" style="--h:265"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg></div><h3>신차구매 가이드</h3><p>견적·할인·출고 기간, 사기 전에 확인할 기준.</p>
+      <div class="cat-img"><picture><source type="image/webp" srcset="images/kia-ev6-640.webp 640w, images/kia-ev6.webp 1200w" sizes="(max-width:860px) 50vw, 400px"><img src="images/kia-ev6.jpg" alt="기아 EV6" width="1200" height="487" loading="lazy" decoding="async"></picture></div><div class="cat-body"><div class="ic3d" style="--h:265"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg></div><h3>신차구매 가이드</h3><p>견적·할인·출고 기간, 사기 전에 확인할 기준.</p>
       <div class="cnt">글 6편 보기 →</div></div></a><a class="cat-card" href="category/car-info/">
-      <div class="cat-img"><picture><source type="image/webp" srcset="images/hyundai-tucson-640.webp 640w, images/hyundai-tucson.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/hyundai-tucson.jpg" alt="현대 투싼" width="1200" height="675" loading="eager" decoding="async"></picture></div><div class="cat-body"><div class="ic3d" style="--h:28"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></div><h3>자동차정보</h3><p>유지비·세금·보험·소모품, 차를 타는 데 필요한 기본기.</p>
+      <div class="cat-img"><picture><source type="image/webp" srcset="images/hyundai-tucson-n03-640.webp 640w, images/hyundai-tucson-n03.webp 1600w" sizes="(max-width:860px) 50vw, 400px"><img src="images/hyundai-tucson-n03.jpg" alt="신형 현대 투싼" width="1600" height="900" loading="lazy" decoding="async"></picture></div><div class="cat-body"><div class="ic3d" style="--h:28"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></div><h3>자동차정보</h3><p>유지비·세금·보험·소모품, 차를 타는 데 필요한 기본기.</p>
       <div class="cnt">글 7편 보기 →</div></div></a><a class="cat-card" href="category/used-car/">
-      <div class="cat-img"><picture><source type="image/webp" srcset="images/kia-k5-640.webp 640w, images/kia-k5.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/kia-k5.jpg" alt="기아 K5" width="1200" height="833" loading="eager" decoding="async"></picture></div><div class="cat-body"><div class="ic3d" style="--h:160"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/><path d="M8.5 11h5M11 8.5v5"/></svg></div><h3>중고차정보</h3><p>시세·감가·허위매물, 중고차를 고르는 순서.</p>
+      <div class="cat-img"><picture><source type="image/webp" srcset="images/kia-k5-640.webp 640w, images/kia-k5.webp 1200w" sizes="(max-width:860px) 50vw, 400px"><img src="images/kia-k5.jpg" alt="기아 K5" width="1200" height="833" loading="lazy" decoding="async"></picture></div><div class="cat-body"><div class="ic3d" style="--h:160"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/><path d="M8.5 11h5M11 8.5v5"/></svg></div><h3>중고차정보</h3><p>시세·감가·허위매물, 중고차를 고르는 순서.</p>
       <div class="cnt">글 5편 보기 →</div></div></a><a class="cat-card" href="category/blog-news/">
-      <div class="cat-img"><picture><source type="image/webp" srcset="images/genesis-g80-640.webp 640w, images/genesis-g80.webp 1200w" sizes="(max-width:860px) 100vw, 820px"><img src="images/genesis-g80.jpg" alt="제네시스 G80" width="1200" height="590" loading="eager" decoding="async"></picture></div><div class="cat-body"><div class="ic3d" style="--h:42"><svg viewBox="0 0 24 24"><path d="m3 11 14-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5"/></svg></div><h3>블로그소식</h3><p>드라이브노트 운영 소식과 공지.</p>
+      <div class="cat-img"><picture><source type="image/webp" srcset="images/genesis-g80-640.webp 640w, images/genesis-g80.webp 1200w" sizes="(max-width:860px) 50vw, 400px"><img src="images/genesis-g80.jpg" alt="제네시스 G80" width="1200" height="590" loading="lazy" decoding="async"></picture></div><div class="cat-body"><div class="ic3d" style="--h:42"><svg viewBox="0 0 24 24"><path d="m3 11 14-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5"/></svg></div><h3>블로그소식</h3><p>드라이브노트 운영 소식과 공지.</p>
       <div class="cnt">글 1편 보기 →</div></div></a><!--seo-pre:catGrid:end--></div>
   </section>
 
@@ -508,10 +513,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="logo" style="font-size:19px">DRIVENOTE<span class="badge">블로그</span></div>
       <p style="color:var(--muted);font-size:13.5px;margin-top:10px">좋은 차보다, 나에게 맞는 차를 고르는 법.<br>신차·중고차 판단 기준을 정리합니다.</p>
     </div>
-    <div class="col"><h4>메뉴</h4><div id="footerCats"><!--seo-pre:footerCats:start--><a href="category/imported/">수입차소식</a><a href="category/domestic/">국산차소식</a><a href="category/buying-guide/">신차구매 가이드</a><a href="category/car-info/">자동차정보</a><a href="category/used-car/">중고차정보</a><a href="category/blog-news/">블로그소식</a><!--seo-pre:footerCats:end--></div></div>
-    <div class="col"><h4>안내</h4>
+    <div class="col"><div class="fh">메뉴</div><div id="footerCats"><!--seo-pre:footerCats:start--><a href="category/imported/">수입차소식</a><a href="category/domestic/">국산차소식</a><a href="category/buying-guide/">신차구매 가이드</a><a href="category/car-info/">자동차정보</a><a href="category/used-car/">중고차정보</a><a href="category/blog-news/">블로그소식</a><!--seo-pre:footerCats:end--></div></div>
+    <div class="col"><div class="fh">안내</div>
       <a href="about/">블로그 소개</a>
+      <a href="cars/">차종별 가격</a>
       <a href="calculator/">유지비 계산기</a>
+      <a href="tools/car-tax/">자동차세 계산기</a>
       <a href="contact/">문의</a>
       <a href="privacy/">개인정보처리방침</a>
       <button onclick="document.getElementById('suggestSec').scrollIntoView({behavior:'smooth'})">글감 제안</button>
@@ -532,9 +539,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- seo-noscript:start -->
-<noscript><nav aria-label="전체 글 목록(나머지)"><a href="posts/25/">연내 등록 vs 1월 등록, 총비용은 계약일이 아니라 이 날짜들이 가릅니다</a> · <a href="posts/24/">전기차 보조금 지자체 소진, 잔여 숫자보다 먼저 확인할 순서</a> · <a href="posts/22/">성능점검기록부 읽는 법, 사고·교환·판금은 이 순서로 보세요</a> · <a href="posts/21/">겨울철 배터리 방전 예방과 대처 체크리스트, 아침 시동이 안 걸리기 전에</a> · <a href="posts/17/">중고차 시세·감가 읽는 법: 같은 차인데 가격이 다른 이유</a> · <a href="posts/16/">BMW X5 사전예약, 계약 전에 확인할 체크리스트</a> · <a href="posts/15/">G80 하이브리드 인증 완료, 출시 전 알아둘 점</a> · <a href="posts/14/">12월 신차 출고 기간, 계약 전에 읽는 법</a> · <a href="posts/13/">허위매물 구별 신호 다섯 가지</a> · <a href="posts/12/">벤츠 일렉트릭 GLB 국내 출시, 패밀리 전기차의 새 기준?</a> · <a href="posts/9/">신차 견적서 읽는 법: 할인보다 총비용을 보세요</a> · <a href="posts/8/">첫차 예산 잡는 법: 차값이 전부가 아닙니다</a> · <a href="posts/7/">엔진오일 규격, 점도 숫자 읽는 법</a> · <a href="posts/5/">연말 국산차 할인, 혜택 구조를 읽는 법</a> · <a href="posts/4/">장기렌트·리스·할부, 무엇이 다른가</a> · <a href="posts/2/">자동차세와 취득세, 차 살 때 내는 세금 정리</a> · <a href="posts/1/">드라이브노트를 시작합니다</a> · <a href="about/">소개</a> · <a href="contact/">문의</a> · <a href="privacy/">개인정보처리방침</a></nav></noscript>
+<noscript><nav aria-label="전체 글 목록(나머지)"><a href="posts/25/">연내 등록 vs 1월 등록, 총비용은 계약일이 아니라 이 날짜들이 가릅니다</a> · <a href="posts/24/">전기차 보조금 지자체 소진, 잔여 숫자보다 먼저 확인할 순서</a> · <a href="posts/22/">성능점검기록부 읽는 법: 점검일 120일부터 확인하세요</a> · <a href="posts/21/">겨울 배터리 방전 예방법: 긴급출동 10건 중 6건이 배터리</a> · <a href="posts/17/">12월 중고차 시세: 평균 0.91% 하락, Q5는 7.56% 내렸다</a> · <a href="posts/16/">신형 BMW X5 가격 1억 2,000만원부터, 계약 전 확인할 것</a> · <a href="posts/15/">G80 하이브리드 가격 6,880만원, 2.5 터보보다 얼마나 나은가</a> · <a href="posts/14/">12월 신차 출고 대기 기간 표: 쏘렌토 4~5주, 레이 10개월</a> · <a href="posts/13/">중고차 허위매물 구별 신호 5가지와 무료 조회 방법</a> · <a href="posts/12/">벤츠 전기 GLB 6,990만원, 국내 인증 435km면 충분할까</a> · <a href="posts/9/">신차 견적서 읽는 법: 4,000만원 차에 붙는 세금과 이자</a> · <a href="posts/8/">첫차 예산 1,200만원이면 차값은 900만원까지</a> · <a href="posts/7/">엔진오일 0W-20·5W-30 뜻과 교환 주기, 내 차에 맞게 고르는 법</a> · <a href="posts/5/">12월 국산차 할인 정리: 아반떼 100만원, 기아 48개월 무이자</a> · <a href="posts/4/">장기렌트·리스·할부, 무엇이 다른가</a> · <a href="posts/2/">차 살 때 내는 세금: 취득세 7%와 자동차세 계산표</a> · <a href="posts/1/">드라이브노트를 시작합니다</a> · <a href="about/">소개</a> · <a href="contact/">문의</a> · <a href="privacy/">개인정보처리방침</a></nav></noscript>
 <!-- seo-noscript:end -->
-<script src="posts-list.js?v=20261227b"></script>
+<script src="posts-list.js?v=1b3bda27"></script>
 <script>
 const PAGE_SIZE = 9;
 let filter = "전체", query = "", shown = PAGE_SIZE;
@@ -552,7 +559,7 @@ function loadBodies(cb){
   if (loadBodies.loading) return;
   loadBodies.loading = true;
   const s = document.createElement("script");
-  s.src = "posts-body.js?v=20261227b";
+  s.src = "posts-body.js?v=f6d87f6b";
   s.onload = () => {
     bodiesLoaded = true;
     POSTS.forEach(p => { if (!p.body && typeof POST_BODIES !== "undefined" && POST_BODIES[p.id]) p.body = POST_BODIES[p.id]; });
@@ -563,15 +570,15 @@ function loadBodies(cb){
   document.head.appendChild(s);
 }
 
-function webpHTML(src,alt,cls="",loading="lazy"){
+function webpHTML(src,alt,cls="",loading="lazy",sizes="(max-width:860px) 50vw, 400px"){
   const webp = src.replace(/\.jpe?g$/i,".webp");
   const small = src.replace(/\.jpe?g$/i,"-640.webp");
   const d = (typeof IMG_DIMS !== "undefined" && IMG_DIMS[src]) || null;
   const dim = d ? ` width="${d[0]}" height="${d[1]}"` : "";
-  return `<picture><source type="image/webp" srcset="${esc(small)} 640w, ${esc(webp)} 1200w" sizes="(max-width:860px) 100vw, 820px"><img ${cls?`class="${cls}" `:""}src="${esc(src)}" alt="${esc(alt)}"${dim} loading="${loading}" decoding="async"></picture>`;
+  return `<picture><source type="image/webp" srcset="${esc(small)} 640w, ${esc(webp)} 1200w" sizes="${sizes}"><img ${cls?`class="${cls}" `:""}src="${esc(src)}" alt="${esc(alt)}"${dim} loading="${loading}" decoding="async"></picture>`;
 }
-function phHTML(post){
-  const img = post.img ? webpHTML(post.img, post.alt, "", "eager") : "🚗";
+function phHTML(post, loading="lazy", sizes){
+  const img = post.img ? webpHTML(post.img, post.alt, "", loading, sizes) : "🚗";
   return `<div class="ph" style="background:linear-gradient(135deg,hsl(${post.hue},55%,42%),hsl(${(post.hue+45)%360},60%,26%))">${img}</div>`;
 }
 function metaHTML(p){ return `<div class="meta">${p.date} · ${p.read}분 읽기</div>`; }
@@ -594,7 +601,7 @@ function renderNav(){
   const cats = ["전체", ...CATEGORIES.map(c => c.name)];
   const CAT_SLUG = {"수입차소식": "imported", "국산차소식": "domestic", "신차구매 가이드": "buying-guide", "자동차정보": "car-info", "중고차정보": "used-car", "블로그소식": "blog-news"};
   $("#nav").innerHTML = cats.map(c => c==="전체"
-    ? `<a class="${c===filter?'active':''}" href="posts/">${c}</a>`
+    ? `<a class="${c===filter?'active':''}" href="posts/">${c}</a><a class="" href="cars/">차종별 가격</a>`
     : `<a class="${c===filter?'active':''}" href="category/${CAT_SLUG[c]}/">${c}</a>`).join("");
   $("#footerCats").innerHTML = CATEGORIES.map(c =>
     `<a href="category/${CAT_SLUG[c.name]}/">${c.name}</a>`).join("");
@@ -618,10 +625,10 @@ function renderStats(){
 /* 대표 글 + 최신 */
 function renderFeatured(){
   const feat = sorted[0];
-  $("#featCard").innerHTML = `${phHTML(feat)}${cardBodyHTML(feat)}`;
+  $("#featCard").innerHTML = `${phHTML(feat,"lazy","(max-width:860px) 50vw, 640px")}${cardBodyHTML(feat)}`;
   $("#featCard").href = "posts/" + feat.id + "/";
   $("#heroLatest").innerHTML = sorted.slice(1,3).map(p => `
-    <a class="hero-latest-card lux-card" href="posts/${p.id}/">${phHTML(p)}${cardBodyHTML(p)}</a>`).join("");
+    <a class="hero-latest-card lux-card" href="posts/${p.id}/">${phHTML(p,"eager")}${cardBodyHTML(p)}</a>`).join("");
   $("#latestList").innerHTML = sorted.slice(3,6).map(p => `
     <a class="latest-item lux-card" href="posts/${p.id}/">${phHTML(p)}${cardBodyHTML(p,{linkOnly:true})}</a>`).join("");
 }
@@ -697,7 +704,7 @@ function filtered(){
 }
 function renderPosts(){
   const list = filtered();
-  $("#postsTitle").textContent = query ? `검색 결과` : (filter==="전체" ? "최신 글" : filter);
+  $("#postsTitle").textContent = query ? `검색 결과` : (filter==="전체" ? "많이 찾는 차종부터 보는 글" : filter);
   $("#postsCount").textContent = list.length + "편";
   $("#postGrid").innerHTML = list.length
     ? list.slice(0,shown).map(cardHTML).join("")
@@ -739,9 +746,9 @@ const CAT_SLUG = {"수입차소식": "imported", "국산차소식": "domestic", 
 function renderCats(){
   $("#catGrid").innerHTML = CATEGORIES.map(c => {
     const n = POSTS.filter(p=>p.cat===c.name).length;
-    const imgs={"수입차소식":["bmw-x5.jpg","사진: BMW 공식","BMW X5"],"국산차소식":["hyundai-grandeur.jpg","사진: 현대자동차 공식","현대 그랜저"],"신차구매 가이드":["kia-ev6.jpg","사진: 기아 공식","기아 EV6"],"자동차정보":["hyundai-tucson.jpg","사진: 현대자동차 공식","현대 투싼"],"중고차정보":["kia-k5.jpg","사진: 기아 공식","기아 K5"],"블로그소식":["genesis-g80.jpg","사진: 제네시스 공식","제네시스 G80"]};
+    const imgs={"수입차소식":["bmw-x5.jpg","사진: BMW 공식","BMW X5"],"국산차소식":["hyundai-grandeur.jpg","사진: 현대자동차 공식","현대 그랜저"],"신차구매 가이드":["kia-ev6.jpg","사진: 기아 공식","기아 EV6"],"자동차정보":["hyundai-tucson-n03.jpg","사진: 현대자동차 공식","신형 현대 투싼"],"중고차정보":["kia-k5.jpg","사진: 기아 공식","기아 K5"],"블로그소식":["genesis-g80.jpg","사진: 제네시스 공식","제네시스 G80"]};
     return `<a class="cat-card" href="category/${CAT_SLUG[c.name]}/">
-      <div class="cat-img">${webpHTML("images/"+imgs[c.name][0], imgs[c.name][2], "", "eager")}</div><div class="cat-body">${catIconHTML(c.name)}<h3>${c.name}</h3><p>${c.desc}</p>
+      <div class="cat-img">${webpHTML("images/"+imgs[c.name][0], imgs[c.name][2])}</div><div class="cat-body">${catIconHTML(c.name)}<h3>${c.name}</h3><p>${c.desc}</p>
       <div class="cnt">글 ${n}편 보기 →</div></div></a>`;
   }).join("");
 }
@@ -776,9 +783,10 @@ $("#overlay").addEventListener("click", e => { if(e.target.id==="overlay") close
 document.addEventListener("keydown", e => { if(e.key==="Escape") closeModal(); });
 
 /* 본문 렌더링: "■ 소제목\n본문"/"■ 소제목 — 본문" = h2, "==문장==" = 형광펜,
-   "[사진: 경로 | 출처 캡션 | 대체텍스트]" = 본문 사진 (build_seo.py와 같은 규칙) */
+   "[사진: 경로 | 출처 캡션 | 대체텍스트]" = 본문 사진 (build_posts.py와 같은 규칙) */
 function hlHTML(t){
   return esc(t)
+    .replace(/\[\[내부링크:\s*([^|\]\n]+?)\s*\|\s*(?:\.\.\/)*([^\s\]|]+)\s*\]\]/g, '<a href="$2">$1</a>')
     .replace(/\[\[링크:\s*([^|\]\n]+?)\s*\|\s*(https?:\/\/[^\s\]|]+)\s*\]\]/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/==([\s\S]+?)==/g, "<mark>$1</mark>");
 }
@@ -844,14 +852,14 @@ function openPost(id){
 
 const PAGES = {
   about: { title:"블로그 소개", html:`
-    <p>드라이브노트는 수입차·국산차 신차 소식부터 신차 구매 가이드, 자동차정보, 중고차 시세와 감가까지, 차를 고르는 순간에 필요한 판단 기준을 정리하는 블로그입니다.</p>
+    <p>드라이브노트는 그렙머니(grepmoney.com)가 운영하는 자동차 정보 블로그입니다. 신차 소식, 구매 가이드, 세금·유지비, 중고차 시세를 다룹니다.</p>
     <p><b>운영 원칙</b></p>
-    <p>· 가격·제원·출시 일정은 제조사 공식 발표와 공공기관 안내를 기준으로 쓰고, 확인한 시점을 함께 적습니다.<br>
-    · 시세·할인처럼 시점마다 달라지는 숫자는 단정하지 않고, 판단 기준과 확인 순서를 알려드립니다.<br>
-    · 특정 제조사나 업체를 편들지 않고 차급·방식·조건으로 비교합니다.</p>
-    <p><b>사진 출처 규칙</b></p>
-    <p>사진은 제조사 공식 이미지만 사용하고, 기자가 촬영한 사진은 사용하지 않습니다. 번호판이 보이는 사진은 가리고, 모든 사진에 출처를 표기합니다.</p>
-    <p>안내 캐릭터는 AI로 만든 가상 캐릭터이며 실존 인물이 아닙니다.</p>` },
+    <p>· 가격·제원·세금은 제조사와 공공기관 자료를 먼저 보고, 없으면 언론 보도를 씁니다. 출처와 확인한 날짜를 글에 남깁니다.<br>
+    · 확인하지 못한 숫자는 단정하지 않고 확인하지 못했다고 씁니다.<br>
+    · 틀린 내용은 확인한 뒤 고치고 수정일을 바꿉니다.</p>
+    <p><b>사진</b></p>
+    <p>제조사 공식 이미지만 쓰고 번호판은 가리며 출처를 적습니다. 안내 캐릭터는 AI로 만든 가상 캐릭터입니다.</p>
+    <p><a href="about/">소개 전체 보기</a></p>` },
   contact: { title:"문의", html:`
     <p>정정 요청, 출처 문의, 글감 제안은 <a href="mailto:juslang.team@gmail.com">juslang.team@gmail.com</a>으로 보내 주세요. 확인이 필요한 내용은 공식 자료를 다시 확인한 뒤 반영합니다.</p>
     <p>정정 요청은 글 주소와 틀린 부분을 함께 적어 주시면 빨리 확인할 수 있습니다.</p>
@@ -889,5 +897,5 @@ $("#themeToggle").onclick = () =>
 
 [renderNav, renderStats, renderFeatured, renderPicks, initTopRails, renderCatRails, renderPosts, renderCats, renderSuggest].forEach(fn => { try { fn(); } catch (e) { console.error(fn.name, e); } });
 </script>
-<script>(function(){document.querySelectorAll('.nav-wrap').forEach(function(w){var n=w.querySelector('#nav'),l=w.querySelector('.nav-prev'),r=w.querySelector('.nav-next');function upd(){var o=n.scrollWidth>n.clientWidth+4;l.classList.toggle('show',o&&n.scrollLeft>4);r.classList.toggle('show',o&&n.scrollLeft<n.scrollWidth-n.clientWidth-4);}l.onclick=function(){n.scrollBy({left:-220,behavior:'smooth'});};r.onclick=function(){n.scrollBy({left:220,behavior:'smooth'});};n.addEventListener('scroll',upd);window.addEventListener('resize',upd);upd();var a=n.querySelector('.active');if(a)a.scrollIntoView({block:'nearest',inline:'center'});setTimeout(upd,300);});})();</script><script>(function(){var q=new URLSearchParams(location.search).get('q');if(q){var b=document.getElementById('searchbar'),i=document.getElementById('searchInput');b.classList.add('open');i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}));}})();</script></body>
+<script>(function(){document.querySelectorAll('.nav-wrap').forEach(function(w){var n=w.querySelector('#nav'),l=w.querySelector('.nav-prev'),r=w.querySelector('.nav-next');function upd(){var o=n.scrollWidth>n.clientWidth+4;l.classList.toggle('show',o&&n.scrollLeft>4);r.classList.toggle('show',o&&n.scrollLeft<n.scrollWidth-n.clientWidth-4);}l.onclick=function(){n.scrollBy({left:-220,behavior:'smooth'});};r.onclick=function(){n.scrollBy({left:220,behavior:'smooth'});};n.addEventListener('scroll',upd);window.addEventListener('resize',upd);upd();var a=n.querySelector('.active');if(a)n.scrollTo({left:a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'instant'});setTimeout(upd,300);});})();</script><script>(function(){var q=new URLSearchParams(location.search).get('q');if(q){var b=document.getElementById('searchbar'),i=document.getElementById('searchInput');b.classList.add('open');i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}));}})();</script></body>
 </html>
