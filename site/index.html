@@ -291,7 +291,8 @@ a.card.lux-card{display:flex;height:100%}
 .rank-bar{flex:1;height:8px;border-radius:99px;background:#23262d;overflow:hidden}
 .rank-bar i{display:block;height:100%;background:#e6d7b8;border-radius:99px}
 .rank-num{flex:none;color:rgba(255,255,255,.72);font-weight:700;font-size:14px}
-.rank-thumb{flex:none;width:124px;height:76px;object-fit:contain}
+.rank-thumb{flex:none;width:124px;height:76px;object-fit:contain;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.rank-list li:hover .rank-thumb{transform:scale(1.2)}
 .rank-note{margin-top:18px;color:rgba(255,255,255,.55);font-size:13px;line-height:1.6}
 @media(max-width:820px){.rank-list{grid-template-columns:1fr}.rank-name{min-width:92px}}
 @media(max-width:480px){.rank-card{padding:20px 16px}.rank-list li{gap:10px}.rank-thumb{width:84px;height:54px}.rank-name{flex:1;min-width:0}.rank-bar{display:none}}
