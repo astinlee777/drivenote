@@ -1,0 +1,10 @@
+/* 카드 마우스 오버. 작은 타일·버튼은 떠오르고, 큰 상자(표·계산기)는 테두리만 밝아진다 */
+@media (hover:hover){
+  .principle,.qs-metric,.car-key>div,.res-metric,.out .box,.copy-btn,.cta a,.car-act a,.inline-guide{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+  .principle:hover,.qs-metric:hover,.car-key>div:hover,.res-metric:hover,.out .box:hover,.copy-btn:hover,.cta a:hover,.car-act a:hover,.inline-guide:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(189,163,106,.8),0 10px 24px rgba(0,0,0,.25)}
+  .rank-card,.suggest,.qs-card,.toc,.tbl-wrap,.cta,.next-step,.calc-card,.result-card,section.card{transition:box-shadow .3s}
+  .rank-card:hover,.suggest:hover,.qs-card:hover,.toc:hover,.tbl-wrap:hover,.cta:hover,.next-step:hover,.calc-card:hover,.result-card:hover,section.card:hover{box-shadow:0 0 0 1px rgba(189,163,106,.6),0 12px 30px rgba(0,0,0,.22)}
+  .car-hero{overflow:hidden}
+  .car-hero img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .car-hero:hover img{transform:scale(1.08)}
+}
