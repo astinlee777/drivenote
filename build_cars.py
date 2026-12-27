@@ -195,6 +195,9 @@ def build(slug, c):
     if pics:
         b += ['<h2 class="ch">사진</h2>', '<div class="gallery">' + "".join(f'<figure>{picture(x, c["name"] + (" 실내" if "interior" in x else " 외관"))}</figure>' for x in pics) + "</div>",
               f'<p class="meta">사진 출처: {esc(c["name"].split()[0])} 공식 이미지</p>']
+    maker = {"현대": "005380", "기아": "000270"}.get(c["name"].split()[0])
+    if maker:
+        b.append(f'<div class="car-act"><a href="https://grepmoney.com/stock/{maker}?utm_source=car_grepmoney&utm_medium=cars" data-track="car_stock_click">{c["name"].split()[0]}자동차 주가·순이익 보기</a></div>')
     b += ['<h2 class="ch">사기 전에 읽어 볼 글</h2>', '<ul class="car-links">' + "".join(f'<li><a href="../../posts/{i}/" data-track="car_post_click">{esc(title_of(i))}</a></li>' for i in c["posts"]) + "</ul>",
           f'<p class="meta car-src">기준일 {ASOF_KO}. 출처: ' + " · ".join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>' for n, u in c["src"]) + ". 가격과 구성은 바뀔 수 있으니 계약 전에 공식 가격표를 확인하세요.</p>",
           '<a class="back" href="../../">← DRIVENOTE 홈으로 돌아가기</a>']
