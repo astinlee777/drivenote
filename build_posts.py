@@ -9,6 +9,10 @@ from email.utils import format_datetime
 SITE = pathlib.Path(__file__).parent / "site"
 BASE = "https://car.grepmoney.com"
 KST = timezone(timedelta(hours=9))
+# 글 저자(개인). 화면 표기·meta·JSON-LD Person에 같은 값을 쓴다.
+AUTHOR = "astin(필명 그렙머니)"
+PERSON = {"@type": "Person", "@id": BASE + "/#author", "name": "astin", "alternateName": "그렙머니",
+          "url": BASE + "/about/", "worksFor": {"@id": BASE + "/#org"}}
 esc = lambda s: html.escape(str(s), quote=True)
 read = lambda p: (SITE / p).read_text(encoding="utf-8")
 def write(p, t):
@@ -279,14 +283,19 @@ for p in posts:
     cat_href = re.search(r'class="cat-badge" href="([^"]+)"', s)[1]
     imgs = [f"{BASE}/{x}" for x in [p["img"]] + body_images(p["body"])]
     faqs = extract_faqs(p["body"])
-    # JSON-LD: 기존 그래프에서 글에 딸린 값만 바꾼다
+    byline = p.get("author", AUTHOR)
+    # JSON-LD: 기존 그래프에서 글에 딸린 값만 바꾼다. 저자는 편집팀(#editorial) 대신 개인(#author, Person)
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
     ld = json.loads(m[1])
-    g = [x for x in ld["@graph"] if x["@type"] != "FAQPage"]
+    g = [x for x in ld["@graph"] if x["@type"] != "FAQPage" and x.get("@id") != BASE + "/#editorial"]
     for x in g:
         if x["@type"] == "BlogPosting":
-            x.update(headline=p["title"], description=p["summary"], datePublished=p["date"], dateModified=lastmod(p), image=imgs)
+            x.update(headline=p["title"], description=p["summary"], datePublished=p["date"], dateModified=lastmod(p), image=imgs,
+                     author={"@id": BASE + "/#author"})
         if x["@type"] == "BreadcrumbList": x["itemListElement"][-1]["name"] = p["title"]
+    if not any(x.get("@id") == BASE + "/#author" for x in g):
+        org_i = next((i for i, x in enumerate(g) if x.get("@id") == BASE + "/#org"), -1)
+        g.insert(org_i + 1, dict(PERSON))
     if faqs:
         g.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer",
                   "text": plain_faq(a)}} for q, a in faqs]})
@@ -300,6 +309,16 @@ for p in posts:
                            ("property", "article:published_time", p["date"]), ("property", "article:modified_time", lastmod(p)),
                            ("name", "twitter:title", p["title"]), ("name", "twitter:description", p["summary"]), ("name", "twitter:image", imgs[0])):
         s = sub1(rf'<meta {attr}="{key}" content="[^"]*">', f'<meta {attr}="{key}" content="{esc(val)}">', s, (path, key))
+    # 저자 meta: 없으면 article:section 뒤에 넣고, 있으면 최신 저자로 맞춘다(본문·날짜는 건드리지 않는다)
+    if '<meta property="article:author"' not in s:
+        m_sec = re.search(r'<meta property="article:section" content="[^"]*">', s)
+        assert m_sec, (path, "article:section")
+        s = s[:m_sec.end()] + f'\n<meta property="article:author" content="{esc(byline)}">' + s[m_sec.end():]
+    s = sub1(r'<meta property="article:author" content="[^"]*">', f'<meta property="article:author" content="{esc(byline)}">', s, (path, "article:author"))
+    if '<meta name="author"' not in s:
+        m_aa = re.search(r'<meta property="article:author" content="[^"]*">', s)
+        s = s[:m_aa.end()] + f'\n<meta name="author" content="{esc(byline)}">' + s[m_aa.end():]
+    s = sub1(r'<meta name="author" content="[^"]*">', f'<meta name="author" content="{esc(byline)}">', s, (path, "author"))
     # 본문 위쪽
     body_html, heads = add_h2_ids(render_body(p["body"]))
     full = p["summary"] + "\n" + "\n".join(p["body"])
@@ -318,7 +337,6 @@ for p in posts:
              + '<a class="trust-badge" href="../../about/">편집 원칙</a></div><p class="trust-note">' + ("본문에 연결한 제조사·공공기관 자료와 언론 보도를 기준으로 정리했습니다. " if n_src else "")
              + '가격·시세는 기준일 현재 참고용이며, 계약 전 공식 가격표를 다시 확인하세요.</p>')
     s = sub1(r"<h1>.*?</h1>", f"<h1>{esc(p['title'])}</h1>", s, "h1")
-    byline = p.get("author", "드라이브노트 편집팀")
     s = sub1(r'<div class="meta">.*?</div>', f'<div class="meta">{esc(byline)} · 발행 <time datetime="{p["date"]}">{p["date"]}</time> · 수정 <time datetime="{lastmod(p)}">{lastmod(p)}</time> · {p["read"]}분 읽기</div>', s, "meta")
     s = sub1(r'<section class="qs-card".*?</section>', qs, s, "qs")
     s = sub1(r'<div class="trust-row">.*?</p>', trust, s, "trust")
@@ -356,6 +374,21 @@ for f in sorted(SITE.rglob("index.html")) + [SITE / "404.html"]:
         s = s.replace(esc(a), esc(b)).replace(a, b)
     s = re.sub(r'<a [^>]*href="([^"]*)posts/(\d+)/".*?</a>', card, s, flags=re.S)
     write(path, s)
+
+# ---- 홈 JSON-LD 저자: 편집팀(#editorial) → 개인(#author) ----
+s = read("index.html")
+m = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', s, re.S)
+ld = json.loads(m[2])
+g = [x for x in ld["@graph"] if x.get("@id") != BASE + "/#editorial"]
+for x in g:
+    if x["@type"] == "WebSite" and x.get("author", {}).get("@id") == BASE + "/#editorial":
+        x["author"] = {"@id": BASE + "/#author"}
+if not any(x.get("@id") == BASE + "/#author" for x in g):
+    org_i = next((i for i, x in enumerate(g) if x.get("@id") == BASE + "/#org"), -1)
+    g.insert(org_i + 1, dict(PERSON))
+ld["@graph"] = g
+s = s[:m.start(2)] + json.dumps(ld, ensure_ascii=False) + s[m.end(2):]
+write("index.html", s)
 
 # ---- 홈 목록 데이터 ----
 POP = ["모델 Y","투싼","아반떼","스포티지","쏘렌토","셀토스","레이","카니발","쏘나타","싼타페","그랜저"]
