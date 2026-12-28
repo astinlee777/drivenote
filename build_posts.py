@@ -318,7 +318,8 @@ for p in posts:
              + '<a class="trust-badge" href="../../about/">편집 원칙</a></div><p class="trust-note">' + ("본문에 연결한 제조사·공공기관 자료와 언론 보도를 기준으로 정리했습니다. " if n_src else "")
              + '가격·시세는 기준일 현재 참고용이며, 계약 전 공식 가격표를 다시 확인하세요.</p>')
     s = sub1(r"<h1>.*?</h1>", f"<h1>{esc(p['title'])}</h1>", s, "h1")
-    s = sub1(r'<div class="meta">.*?</div>', f'<div class="meta">드라이브노트 편집팀 · 발행 <time datetime="{p["date"]}">{p["date"]}</time> · 수정 <time datetime="{lastmod(p)}">{lastmod(p)}</time> · {p["read"]}분 읽기</div>', s, "meta")
+    byline = p.get("author", "드라이브노트 편집팀")
+    s = sub1(r'<div class="meta">.*?</div>', f'<div class="meta">{esc(byline)} · 발행 <time datetime="{p["date"]}">{p["date"]}</time> · 수정 <time datetime="{lastmod(p)}">{lastmod(p)}</time> · {p["read"]}분 읽기</div>', s, "meta")
     s = sub1(r'<section class="qs-card".*?</section>', qs, s, "qs")
     s = sub1(r'<div class="trust-row">.*?</p>', trust, s, "trust")
     s = sub1(r'<nav class="toc".*?</nav>', '<nav class="toc" aria-label="이 글의 목차"><div class="toc-title">이 글에서 확인할 것</div><ol>'
