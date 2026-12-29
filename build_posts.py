@@ -264,7 +264,7 @@ def sub1(pat, new, s, what):
     assert n == 1, what
     return s
 
-CARS = {"테슬라 모델 Y": ("tesla-model-y", "모델 Y"), "현대 아반떼": ("hyundai-avante", "아반떼"), "현대 투싼": ("hyundai-tucson", "투싼"), "현대 쏘나타": ("hyundai-sonata", "쏘나타"),
+CARS = {"테슬라 모델 Y": ("tesla-model-y", "모델 Y"), "현대 아반떼": ("hyundai-avante", "아반떼"), "현대 투싼": ("hyundai-tucson", "투싼"), "현대 싼타페": ("hyundai-santafe", "싼타페"), "현대 쏘나타": ("hyundai-sonata", "쏘나타"),
         "현대 그랜저": ("hyundai-grandeur", "그랜저"), "기아 쏘렌토": ("kia-sorento", "쏘렌토"), "기아 스포티지": ("kia-sportage", "스포티지"), "기아 셀토스": ("kia-seltos", "셀토스"),
         "기아 레이": ("kia-ray", r"(?<![가-힣])레이(?=[ ,·()|]|는|가|를|와|$)"), "기아 카니발": ("kia-carnival", "카니발")}
 def car_links(p):

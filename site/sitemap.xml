@@ -61,6 +61,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://car.grepmoney.com/posts/33/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://car.grepmoney.com/posts/32/</loc>
     <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
@@ -82,7 +87,7 @@
   </url>
   <url>
     <loc>https://car.grepmoney.com/posts/28/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -97,7 +102,7 @@
   </url>
   <url>
     <loc>https://car.grepmoney.com/posts/25/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -127,7 +132,7 @@
   </url>
   <url>
     <loc>https://car.grepmoney.com/posts/19/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -152,7 +157,7 @@
   </url>
   <url>
     <loc>https://car.grepmoney.com/posts/14/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -172,7 +177,7 @@
   </url>
   <url>
     <loc>https://car.grepmoney.com/posts/10/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -227,57 +232,92 @@
   </url>
   <url>
     <loc>https://car.grepmoney.com/cars/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/cars/hyundai-avante/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/cars/hyundai-tucson/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/cars/hyundai-santafe/</loc>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/cars/hyundai-sonata/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/cars/hyundai-grandeur/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/cars/kia-sorento/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/cars/kia-sportage/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/cars/kia-seltos/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/cars/kia-ray/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/cars/kia-carnival/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/cars/tesla-model-y/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/tools/car-cost/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/compare/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/compare/sorento-vs-santafe/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/compare/tucson-vs-sportage/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/compare/avante-vs-sonata/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/monthly/</loc>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

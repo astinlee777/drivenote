@@ -15,7 +15,9 @@ Cloudflare Pages 정적 사이트. 글 원고는 posts/에 마크다운으로 �
 
 ## 빌드
 - 글: `site/posts.js`를 고친 뒤 `python build_posts.py`. 글 페이지, 목록, 홈의 글 카드, posts-list.js·posts-body.js, sitemap.xml, rss.xml, llms.txt, llms-full.txt를 다시 만듭니다.
-- 차종: `build_cars.py`의 `CARS`를 고친 뒤 `python build_cars.py`. 차종 10쪽과 `/cars/` 비교표를 다시 만듭니다. 글 제목을 바꿨다면 이것도 함께 실행합니다.
+- 차종: `build_cars.py`의 `CARS`를 고친 뒤 `python build_cars.py`. 차종 11쪽(싼타페는 순위 밖)과 `/cars/` 비교표를 다시 만듭니다. 글 제목을 바꿨다면 이것도 함께 실행합니다.
+- 계산기·비교·이달의 차 값: `python build_tools.py`(차종 빌드 포함). `build_posts.py` 다음에 실행합니다. 이달의 차 값은 글 5·23·14·17의 첫 표를 읽으므로 네 글을 모두 같은 달로 고친 뒤 실행해야 합니다.
+- 전기차 보조금 표: `build_tools.py`의 `EVS` 2027 칸과 `GUIDE`를 채우면 공개되고, 그 전에는 `drafts/`에만 만듭니다.
 - `build_seo.py`는 옛 버전이라 실행하지 않습니다.
 - 함께 생성되는 파일: `site/posts-list.js`(홈 목록용 메타·이미지 치수, 홈이 직접 로드)와 `site/posts-body.js`(본문, 홈 검색·모달에서 지연 로딩). 둘 다 자동 생성 파일이므로 직접 고치지 말고 `site/posts.js`를 수정한 뒤 다시 실행하세요.
 - 본문 문법: `■ 소제목`, `==형광펜==`, `[사진: 경로 | 출처 | 대체텍스트]`, `[표: 제목\n헤더 | 헤더\n행 | 값]`, `[[링크: 문구 | https://주소]]`.
