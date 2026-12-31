@@ -276,6 +276,12 @@ def car_links(p):
     return ('<aside class="inline-guide"><span class="inline-tag">이 글에 나온 차</span><p style="margin:0;line-height:2">트림별 가격·연비·자동차세: ' + " · ".join(links)
             + ' · <a href="../../cars/" data-track="car_click">10종 한눈에 비교</a></p></aside>')
 
+# 글 끝 다음 행동: 비용 계산기 링크
+NEXT_STEP = ('<aside class="inline-guide"><span class="inline-tag">내 차 비용 직접 계산</span><p style="margin:0;line-height:2">'
+             + " · ".join(f'<a style="display:inline" href="../../{u}/" data-track="next_step_click">{n}</a>'
+                          for u, n in (("tools/car-cost", "신차 총비용 계산기"), ("tools/car-tax", "자동차세 계산기"), ("calculator", "유지비 비교")))
+             + '</p></aside>')
+
 # ---- 글 페이지 ----
 for p in posts:
     path = f"posts/{p['id']}/index.html"
@@ -351,7 +357,7 @@ for p in posts:
         inline = (f'<aside class="inline-guide"><span class="inline-tag">이어서 읽을 가이드</span><a href="../{r["id"]}/" data-track="related_click" data-position="inline">'
                   f'<strong>{esc(r["title"])}</strong><span>{esc(r["summary"])}</span></a></aside>')
     s = sub1(r'<figure>(?:(?!<figure>).)*?</figure>\n<div class="body">.*?</div>\n</article>',
-             f'{fig}\n<div class="body">{insert_after_section(body_html, 2, inline)}{car_links(p)}</div>\n</article>', s, "body")
+             f'{fig}\n<div class="body">{insert_after_section(body_html, 2, inline)}{car_links(p)}{NEXT_STEP}</div>\n</article>', s, "body")
     write(path, s)
 
 # ---- 다른 페이지에 있는 이 글의 제목·요약·읽는 시간 ----
