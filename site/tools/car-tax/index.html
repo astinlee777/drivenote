@@ -184,6 +184,8 @@ input,select{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;bo
 html[data-theme="dark"] body{background:#070b12;color:#f4f7fb}html[data-theme="dark"] .sub,html[data-theme="dark"] .note{color:#9aa8ba}
 .big small{color:#4b5a6b}
 .note a,.sub a{text-decoration:underline;font-weight:700}
+.share{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:#facc15;color:#111;font-size:16px;font-weight:800;cursor:pointer}
+.share-msg{min-height:20px;margin:8px 0 0;font-size:13px;color:#9fb0c3;text-align:center}
 </style><script>try{var t=localStorage.getItem('drivenote-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script><meta name="description" content="배기량과 차령을 넣으면 자동차세 연세액, 지방교육세, 2027년 1월 연납 예상 납부액을 바로 계산합니다. 전기차 세금도 확인할 수 있습니다."><link rel="canonical" href="https://car.grepmoney.com/tools/car-tax/"><meta property="og:type" content="website"><meta property="og:site_name" content="DRIVENOTE"><meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="자동차세 계산기 — 1월 연납하면 얼마 아낄까"><meta property="og:description" content="배기량과 차령을 넣으면 자동차세 연세액, 지방교육세, 2027년 1월 연납 예상 납부액을 바로 계산합니다. 전기차 세금도 확인할 수 있습니다.">
 <meta property="og:url" content="https://car.grepmoney.com/tools/car-tax/"><meta property="og:image" content="https://car.grepmoney.com/images/hyundai-casper.jpg">
@@ -213,7 +215,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="box"><small>연 합계</small><b id="total">-</b></div>
 <div class="box"><small>1월 연납 절감액 (약 4.58%)</small><b id="save">-</b></div>
 <div class="box big"><small>2027년 1월 연납 예상 납부액</small><b id="pay">-</b></div>
-</div></section>
+</div><button class="share" id="shareBtn" type="button">내 연납 절감액 공유하기</button><p class="share-msg" id="shareMsg" role="status"></p></section>
 <p class="note">기준: 비영업용 승용, 지방세법 제127조 cc당 80원(1,000cc 이하)·140원(1,600cc 이하)·200원(1,600cc 초과), 전기·수소차 정액 10만 원. 차령 경감은 3년차부터 매년 5%, 최대 50%이며 전기·수소차는 경감이 없습니다. 1월 연납 공제는 이자율 5%를 남은 기간에 적용한 실효 약 4.58%로 계산한 예상치라 실제 고지액과 다를 수 있습니다. 연납 기간·환급 기준은 <a href="https://car.grepmoney.com/posts/31/">2027 자동차세 1월 연납 글</a>에서 확인하세요.</p>
 </main>
 <footer><div class="footer-in">
@@ -237,4 +239,14 @@ function calc(){
 }
 const baseEl=document.getElementById('base'),eduEl=document.getElementById('edu'),totalEl=document.getElementById('total'),saveEl=document.getElementById('save'),payEl=document.getElementById('pay');
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+ const text='자동차세 1월 연납하면 '+saveEl.textContent+' 아낀대요. 예상 납부액은 '+payEl.textContent+'입니다.';
+ const params=new URLSearchParams({type:document.getElementById('type').value,cc:document.getElementById('cc').value});
+ const url='https://car.grepmoney.com/tools/car-tax/?'+params.toString();
+ const msg=document.getElementById('shareMsg');
+ try{
+  if(navigator.share){await navigator.share({title:'자동차세 계산기 — DRIVENOTE',text,url});msg.textContent='공유했어요.';}
+  else{await navigator.clipboard.writeText(text+' '+url);msg.textContent='결과와 링크를 복사했어요. 붙여넣어 공유하세요.';}
+ }catch(e){if(e&&e.name!=='AbortError')msg.textContent='공유가 안 되면 주소창 링크를 복사해 주세요.';}
+});
 </script><script>(function(){var t=document.getElementById('themeToggle');function icon(){t.innerHTML=document.documentElement.dataset.theme==='dark'?'☀':'☾';}icon();t.onclick=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('drivenote-theme',n);}catch(e){}icon();};var b=document.getElementById('searchbar'),i=document.getElementById('searchInput');document.getElementById('searchToggle').onclick=function(){b.classList.toggle('open');if(b.classList.contains('open'))i.focus();};i.addEventListener('keydown',function(e){if(e.key==='Enter'&&i.value.trim())location.href='../../?q='+encodeURIComponent(i.value.trim());});})();</script><script>(function(){document.querySelectorAll('.nav-wrap').forEach(function(w){var n=w.querySelector('.main-nav'),l=w.querySelector('.nav-prev'),r=w.querySelector('.nav-next');function upd(){var o=n.scrollWidth>n.clientWidth+4;l.classList.toggle('show',o&&n.scrollLeft>4);r.classList.toggle('show',o&&n.scrollLeft<n.scrollWidth-n.clientWidth-4);}l.onclick=function(){n.scrollBy({left:-220,behavior:'smooth'});};r.onclick=function(){n.scrollBy({left:220,behavior:'smooth'});};n.addEventListener('scroll',upd);window.addEventListener('resize',upd);upd();var a=n.querySelector('a.active');if(a)n.scrollTo({left:a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'instant'});setTimeout(upd,300);});})();</script></body></html>
