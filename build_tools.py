@@ -95,7 +95,7 @@ def cost_page():
          table("계산에 쓴 기준", ["항목", "기준"], [("취득세", "부가세를 뺀 차값의 7%. 경차는 4%이고 75만원까지 면제(2027년 말까지)"), ("할부금", "매달 같은 금액을 갚는 방식"), ("자동차세", "새 차, 비영업용, 교육세 포함"), ("하이브리드 차값", "세금 감면이 끝난 2027년 반출 기준"), ("휘발유 1,810원", "2026년 12월 넷째 주 전국 평균(오피넷)"), ("보험료 80만원", "예시값. 나이와 경력에 따라 크게 다름")]),
          '<p class="note">탁송료, 공채, 번호판 비용, 정비비, 감가는 넣지 않았습니다. 다자녀 감면도 뺐습니다. 전기차 취득세 감면(2027년 최대 90만원, 12월 29일 국회 통과)은 공포 전이라 넣지 않았으니, 전기차는 취득세에서 90만원까지 빼고 보세요. 연비는 그 엔진에서 가장 좋은 사양이라 큰 휠이나 사륜구동을 고르면 낮춰 넣으세요. 보조금은 <a href="https://ev.or.kr/" target="_blank" rel="noopener">무공해차 통합누리집</a>에서 확인하세요.</p>',
          '<h2 class="ch">함께 볼 글</h2><ul class="car-links">' + "".join(f'<li><a href="../../posts/{i}/">{esc(title_of(i))}</a></li>' for i in (9, 33, 4, 2)) + '<li><a href="../../calculator/">내연기관차와 전기차 유지비 비교 계산기</a></li><li><a href="../../tools/car-tax/">자동차세 연납 계산기</a></li></ul>',
-         '<a class="back" href="../../">← DRIVENOTE 홈으로 돌아가기</a>']
+         '<a class="back" href="../../">← 그렙머니 오토 홈으로 돌아가기</a>']
     return page("tools/car-cost", "신차 총비용 계산기: 첫해 비용과 월 비용", "차종과 트림을 고르면 취득세, 월 할부금, 자동차세, 기름값, 보험료를 더해 첫해에 드는 돈과 매달 드는 돈을 계산합니다. 국산 인기 차종과 모델 Y 가격이 들어 있습니다.", b, "WebApplication", script=JS)
 
 # ---- 두 차 비교 ----
@@ -137,14 +137,14 @@ def compare_page(slug):
           '<p class="note">총비용은 차값, 취득세, 기름값, 자동차세를 더한 값입니다. 보험료, 정비비, 할부 이자, 중고로 팔 때 값은 넣지 않았습니다. 시작 트림의 기본 품목이 서로 달라 같은 옵션으로 맞추면 차이가 바뀔 수 있습니다. 하이브리드는 세금 감면이 끝난 2027년 반출 가격입니다.</p>',
           f'<div class="car-act"><a href="../../tools/car-cost/?car={a}" data-track="car_cost_click">{na} 비용 계산하기</a><a href="../../tools/car-cost/?car={c}" data-track="car_cost_click">{nc} 비용 계산하기</a></div>',
           '<h2 class="ch">더 자세히 보기</h2><ul class="car-links">' + "".join(f'<li><a href="../../cars/{k}/">{CARS[k]["name"]} 트림별 가격과 제원</a></li>' for k in (a, c)) + "".join(f'<li><a href="../{s}/">{names(s)}</a></li>' for s in PAIRS if s != slug) + f'<li><a href="../../posts/33/">{esc(title_of(33))}</a></li></ul>',
-          '<p class="meta car-src">가격과 연비는 제조사 가격표 기준이고, 출처는 각 차종 페이지 아래에 있습니다.</p>', '<a class="back" href="../../">← DRIVENOTE 홈으로 돌아가기</a>']
+          '<p class="meta car-src">가격과 연비는 제조사 가격표 기준이고, 출처는 각 차종 페이지 아래에 있습니다.</p>', '<a class="back" href="../../">← 그렙머니 오토 홈으로 돌아가기</a>']
     pic = {"kia-sorento": "images/kia-sorento-a07.jpg", "hyundai-tucson": "images/hyundai-tucson-n01.jpg", "hyundai-avante": "images/hyundai-avante-n01.jpg"}[a]
     return page(f"compare/{slug}", f"{names(slug)}: 5년 총비용과 고르는 법", desc, b, og=pic, crumbs=[("두 차 비교", BASE + "/compare/")])
 def names(slug): return " vs ".join(CARS[k]["short"] for k in PAIRS[slug][:2])
 def compare_index(done):
     b = ['<a class="back-top" href="../../">← 홈으로</a>', "<h1>두 차 비교</h1>", f'<div class="meta">기준일 {ASOF_KO}</div>', '<p class="summary">많이 고민하는 두 차를 같은 조건에 놓고, 몇 년 타면 어느 쪽이 돈이 덜 드는지 계산했습니다.</p>',
          '<ul class="car-links">' + "".join(f'<li><a href="../../compare/{s}/">{names(s)}<br><span class="note" style="font-weight:400">{esc(d)}</span></a></li>' for s, (_, _, d) in zip(PAIRS, done)) + "</ul>",
-         '<div class="car-act"><a href="../../cars/">인기 차종 가격 비교</a><a href="../../tools/car-cost/">신차 총비용 계산기</a></div>', '<a class="back" href="../../">← DRIVENOTE 홈으로 돌아가기</a>']
+         '<div class="car-act"><a href="../../cars/">인기 차종 가격 비교</a><a href="../../tools/car-cost/">신차 총비용 계산기</a></div>', '<a class="back" href="../../">← 그렙머니 오토 홈으로 돌아가기</a>']
     return page("compare", "두 차 비교: 몇 년 타면 어느 쪽이 이득일까", "쏘렌토와 싼타페, 투싼과 스포티지, 아반떼와 쏘나타를 차값, 취득세, 기름값, 자동차세까지 더해 비교했습니다.", b, "CollectionPage")
 
 # ---- 이달의 차 값 ----
@@ -160,7 +160,7 @@ def monthly():
     assert len(months) == 1, ("글 5·23·14·17의 달이 서로 다르다", months)
     (y, m), = months; ym = f"{y}년 {m}월"
     b = ['<a class="back-top" href="../../">← 홈으로</a>', f"<h1>이달의 차 값<br>{ym}</h1>", f'<div class="meta">매달 같은 주소에서 새 숫자로 바꿉니다</div>', '<p class="summary">차를 사기 전에 볼 네 가지, 국산차 할인과 수입차 할인율, 출고 대기 기간, 중고차 시세를 한곳에 모았습니다.</p>', *secs,
-         '<div class="car-act"><a href="../../tools/car-cost/">신차 총비용 계산기</a><a href="../../compare/">두 차 비교</a></div>', '<p class="note">할인과 출고 기간은 영업점 재고에 따라 다릅니다. 계약 전에 견적서로 확인하세요.</p>', '<a class="back" href="../../">← DRIVENOTE 홈으로 돌아가기</a>']
+         '<div class="car-act"><a href="../../tools/car-cost/">신차 총비용 계산기</a><a href="../../compare/">두 차 비교</a></div>', '<p class="note">할인과 출고 기간은 영업점 재고에 따라 다릅니다. 계약 전에 견적서로 확인하세요.</p>', '<a class="back" href="../../">← 그렙머니 오토 홈으로 돌아가기</a>']
     return page("monthly", f"이달의 차 값: {ym} 할인·출고·중고 시세", f"{ym} 국산차 할인, 수입차 할인율, 신차 출고 대기 기간, 중고차 시세를 표로 모았습니다. 매달 같은 주소에서 갱신합니다.", b, og="images/kia-sorento-a07.jpg")
 
 # ---- 전기차 보조금 표 (2027 지침이 확정되면 공개) ----
@@ -177,7 +177,7 @@ def ev_page():
     b = ['<a class="back-top" href="../../">← 홈으로</a>', "<h1>2027년 전기차 보조금<br>차종별로 얼마에 사나</h1>", f'<div class="meta">기준일 {ASOF_KO}</div>', '<p class="summary">차종별 국비 보조금과 국비를 뺀 가격입니다. 지자체 보조금은 지역마다 달라 넣지 않았으니, 표의 금액에서 우리 지역 지원금을 한 번 더 빼면 됩니다.</p>',
          table("국비 보조금과 국비를 뺀 가격", ["차종", "차값", "2026 국비", "2026 국비 뺀 값", "2027 국비", "2027 국비 뺀 값"], rows),
          '<p class="note">차값은 제조사 가격표의 세제혜택 후 가격입니다. 휠 크기와 구동방식에 따라 국비가 달라집니다. 출처: <a href="https://ev.or.kr/" target="_blank" rel="noopener">무공해차 통합누리집</a>' + (f' · <a href="{GUIDE}" target="_blank" rel="noopener">2027년 보조금 지침</a>' if GUIDE else "") + "</p>",
-         '<div class="car-act"><a href="../../tools/car-cost/?car=tesla-model-y">보조금 넣고 총비용 계산하기</a><a href="../../posts/25/">바뀌는 기준 보기</a></div>', '<a class="back" href="../../">← DRIVENOTE 홈으로 돌아가기</a>']
+         '<div class="car-act"><a href="../../tools/car-cost/?car=tesla-model-y">보조금 넣고 총비용 계산하기</a><a href="../../posts/25/">바뀌는 기준 보기</a></div>', '<a class="back" href="../../">← 그렙머니 오토 홈으로 돌아가기</a>']
     r = page("ev-subsidy", "2027년 전기차 보조금: 차종별 국비와 국비 뺀 가격", "국산 인기 전기차와 모델 Y의 국비 보조금, 국비를 뺀 가격을 표로 정리했습니다.", b, og="images/hyundai-ioniq5-a04.jpg", root=SITE if ready else SITE.parent / "drafts")
     return [r] if ready else []
 

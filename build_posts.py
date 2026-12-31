@@ -308,7 +308,7 @@ for p in posts:
     ld["@graph"] = g
     s = s.replace(m[1], json.dumps(ld, ensure_ascii=False), 1)
     # head
-    s = sub1(r"<title>.*?</title>", f"<title>{esc(p['title'])} | DRIVENOTE</title>", s, "title")
+    s = sub1(r"<title>.*?</title>", f"<title>{esc(p['title'])} | 그렙머니 오토</title>", s, "title")
     w, h = img_size(p["img"])
     for attr, key, val in (("name", "description", p["summary"]), ("property", "og:title", p["title"]), ("property", "og:description", p["summary"]),
                            ("property", "og:image", imgs[0]), ("property", "og:image:width", w), ("property", "og:image:height", h),

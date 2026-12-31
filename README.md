@@ -1,4 +1,4 @@
-# 드라이브노트 (car.grepmoney.com)
+# 그렙머니 오토 (car.grepmoney.com)
 
 Cloudflare Pages 정적 사이트. 글 원고는 posts/에 마크다운으로 관리하고,
 빌드하면 글마다 개별 URL이 생기는 구조로 확장한다.

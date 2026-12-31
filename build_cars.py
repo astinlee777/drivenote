@@ -158,7 +158,7 @@ main h2.ch{margin-top:34px}.car-hero img,.gallery img{height:auto}.car-tbl td a,
 
 def title_of(i):
     s = (SITE / f"posts/{i}/index.html").read_text(encoding="utf-8")
-    return html.unescape(re.search(r"<title>(.*?)</title>", s)[1]).replace(" | DRIVENOTE", "")
+    return html.unescape(re.search(r"<title>(.*?)</title>", s)[1]).replace(" | 그렙머니 오토", "")
 
 def build(slug, c):
     p = SITE / "cars" / slug / "index.html"
@@ -213,7 +213,7 @@ def build(slug, c):
         b.append(f'<div class="car-act"><a href="https://grepmoney.com/stock/{maker}?utm_source=car_grepmoney&utm_medium=cars" data-track="car_stock_click">{c["name"].split()[0]}자동차 주가·순이익 보기</a></div>')
     b += ['<h2 class="ch">사기 전에 읽어 볼 글</h2>', '<ul class="car-links">' + "".join(f'<li><a href="../../posts/{i}/" data-track="car_post_click">{esc(title_of(i))}</a></li>' for i in c["posts"]) + "</ul>",
           f'<p class="meta car-src">기준일 {ASOF_KO}. 출처: ' + " · ".join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>' for n, u in c["src"]) + ". 가격과 구성은 바뀔 수 있으니 계약 전에 공식 가격표를 확인하세요.</p>",
-          '<a class="back" href="../../">← DRIVENOTE 홈으로 돌아가기</a>']
+          '<a class="back" href="../../">← 그렙머니 오토 홈으로 돌아가기</a>']
     crumbs = [("홈", BASE + "/"), ("차종별 가격", BASE + "/cars/"), (c["name"], url)]
     page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": "ko", "dateModified": ASOF, "primaryImageOfPage": og}
     p.write_text(fill(s, b, title, desc, url, og, [page], crumbs, slug), encoding="utf-8", newline="\n")
@@ -222,7 +222,7 @@ def build(slug, c):
 def fill(s, b, title, desc, url, og, nodes, crumbs, slug):
     """페이지 틀 s에 본문·제목·설명·구조화 데이터를 채운다"""
     s = re.sub(r"<main[^>]*>.*?</main>", lambda m: "<main>\n" + "\n".join(b) + "\n</main>", s, count=1, flags=re.S)
-    s = re.sub(r"<title>.*?</title>", f"<title>{esc(title)} | DRIVENOTE</title>", s, count=1)
+    s = re.sub(r"<title>.*?</title>", f"<title>{esc(title)} | 그렙머니 오토</title>", s, count=1)
     def meta(s, attr, key, val):
         s, n = re.subn(rf'(<meta {attr}="{re.escape(key)}" content=")[^"]*', lambda m: m[1] + esc(val), s); assert n == 1, (slug, key, n); return s
     s = meta(s, "name", "description", desc)
@@ -230,7 +230,7 @@ def fill(s, b, title, desc, url, og, nodes, crumbs, slug):
     for k, v in (("twitter:title", title), ("twitter:description", desc), ("twitter:image", og)): s = meta(s, "name", k, v)
     s = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m[1] + url, s)
     s = re.sub(r'<meta property="(?:og:image:(?:width|height)|article:[a-z_]+)"[^>]*>\n?', "", s)
-    nodes[0]["publisher"] = {"@type": "Organization", "@id": BASE + "/#org", "name": "DRIVENOTE", "url": BASE + "/"}
+    nodes[0]["publisher"] = {"@type": "Organization", "@id": BASE + "/#org", "name": "그렙머니 오토", "url": BASE + "/"}
     ld = {"@context": "https://schema.org", "@graph": nodes + [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]}]}
     blocks = re.findall(r'<script type="application/ld\+json">.*?</script>', s, re.S); assert blocks
     s = s.replace(blocks[0], '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", 1)
@@ -274,7 +274,7 @@ def build_index():
          f'<div class="car-act"><a href="../tools/car-tax/" data-track="car_tax_click">자동차세 계산하기</a><a href="../tools/car-cost/" data-track="car_cost_click">첫해·월 비용 계산하기</a></div>',
          '<h2 class="ch">함께 볼 글</h2>', '<ul class="car-links">' + "".join(f'<li><a href="../posts/{i}/" data-track="car_post_click">{esc(title_of(i))}</a></li>' for i in (33, 14, 9, 27)) + "</ul>",
          '<p class="meta car-src">가격과 연비의 출처는 각 차종 페이지 아래에 있습니다. 가격은 바뀔 수 있으니 계약 전에 공식 가격표를 확인하세요.</p>',
-         '<a class="back" href="../">← DRIVENOTE 홈으로 돌아가기</a>']
+         '<a class="back" href="../">← 그렙머니 오토 홈으로 돌아가기</a>']
     s = (SITE / "cars/kia-ray/index.html").read_text(encoding="utf-8").replace("../../", "../")
     og = f"{BASE}/images/hyundai-tucson-n01.jpg"
     nodes = [{"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": "ko", "dateModified": ASOF, "primaryImageOfPage": og},
