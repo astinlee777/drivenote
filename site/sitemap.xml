@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://car.grepmoney.com/category/car-info/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -59,6 +59,11 @@
     <loc>https://car.grepmoney.com/calculator/</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://car.grepmoney.com/posts/39/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://car.grepmoney.com/posts/38/</loc>
