@@ -48,7 +48,7 @@ posts, _ = json.JSONDecoder().raw_decode(_src[_start:])
 posts.sort(key=lambda p: (p["date"], p["id"]), reverse=True)
 
 CSS = """
-:root{--bg:#faf6ec;--surface:#fff;--surface2:#f1ead9;--text:#111827;--muted:#64748b;--border:#e7ddc8;--accent:#2563eb;--accent-soft:#e8effe}
+:root{--bg:#faf6ec;--surface:#fff;--surface2:#f1ead9;--text:#111827;--muted:#526074;--border:#e7ddc8;--accent:#2563eb;--accent-soft:#e8effe}
 html[data-theme="dark"]{--bg:#070b12;--surface:#0e141f;--surface2:#151e2c;--text:#f4f7fb;--muted:#9aa8ba;--border:#223047;--accent:#e6d7b8;--accent-soft:#2e281a}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
@@ -747,7 +747,7 @@ def calculator_page():
     rel_html = "".join(
         f'<li><a href="../posts/{p["id"]}/" data-track="next_step_click">{esc(p["title"])}</a></li>' for p in _rel)
     calc_css = """
-:root{--bg:#faf6ec;--surface:#fff;--surface2:#f1ead9;--text:#111827;--muted:#64748b;--border:#e7ddc8;--accent:#2563eb;--accent-soft:#e8effe;--shadow:0 8px 28px rgba(15,23,42,.09)}
+:root{--bg:#faf6ec;--surface:#fff;--surface2:#f1ead9;--text:#111827;--muted:#526074;--border:#e7ddc8;--accent:#2563eb;--accent-soft:#e8effe;--shadow:0 8px 28px rgba(15,23,42,.09)}
 html[data-theme="dark"]{--bg:#070b12;--surface:#0e141f;--surface2:#151e2c;--text:#f4f7fb;--muted:#9aa8ba;--border:#223047;--accent:#e6d7b8;--accent-soft:#2e281a;--shadow:0 10px 30px rgba(0,0,0,.32)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
